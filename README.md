@@ -1,46 +1,34 @@
-# CradleWM: A World Model for Active Falsification of Physical Dynamics
+# CradleWM 1.0.0
 
-**Yuhang Yang** · Independent Researcher  
-English preprints · 17 December 2026
+Reference implementation by Yuhang Yang. The installable module is cradlewm. The stream test uses a small synthetic simulator. The API covers the matched-history experiment. Planar and robot analyses use separate adapters. No JEPA is required for the model.
 
-## R4 research update
+## Run from this directory
 
-[Testing physical predictions with matched observations (PDF, 3 pages)](CradleWM-R4-Preprint.pdf)
+Use Python 3.10+ and NumPy 1.26+ (NumPy 2.x recommended). No model downloads, package installation, network access, or GPU are required for the core.
 
-With the same twelve observations per simulated table, R3c achieved a mean absolute endpoint error of 1.068 mm versus 3.050 mm for a task-specific JEPA baseline. R3c performed better on five of six families and worse on history-dependent drag. Both methods reached every target at the preset tolerance. Training exposure and physical priors differed.
+    python -m unittest discover -s tests -v
+    python demo.py
+    python -m stream.run
 
-The note also reports an ablation of the rule-selection procedure and a separate reanalysis of archived FetchSlide predictions from earlier systems.
+An optional installation in an existing Python environment is available via pip install . with setuptools. The stream simulation writes its own objects.csv and summary.json. Run in a copy to preserve the included outputs. Floating point libraries can change selections near ties. Keep numerical libraries at one thread for these small solves.
 
-## Original v0.6 preprint
+## Contract
 
-[CradleWM: A World Model for Active Falsification of Physical Dynamics (PDF, 10 pages)](CradleWM-v06-Preprint.pdf)
+The state predictor returns the endpoint contrast in mm at 240 ms after release for two histories. A path is a sequence of 41 scalar velocities in m/s sampled at 50 Hz. The measurement callback receives one path and returns the coast displacement in mm. Paired paths match trapezoidal displacement and the last two velocities. Alternate sign conventions require simultaneous changes to both prediction and target.
 
-## Why CradleWM?
+CradleWM.update takes eight warm paths, a pool of at least eight paired histories (256 in the study), four new challenge pairs, and a measurement callback. It first checks a local affine fit to visible endpoints. When triggered it selects and measures eight pairs sequentially, fits a compact recurrence, freezes its prediction and the incumbent prediction, then measures all four challenges. Review exposes both predictions, observations, scores, selected indices and the decision. A missing decision means no alarm. Only an accepted candidate replaces the persistent predictor. The caller supplies independent designs on each invocation. Exact duplicates are rejected within an instance. The core cannot detect shared noise, hidden dependence, or prior use by other processes. Do not reuse challenge data for selection. Use separate test paths to measure generalization.
 
-A child pushes a block, watches it slide, and tries again with a gentler push. The name **CradleWM** reflects the idea that physical intuition can grow from early encounters like these. Our goal is to build a world model that can seek experiences that challenge its own predictions.
+The function decide also accepts external prediction vectors as in the adapter studies. On the matched-history protocol the single-path noise standard deviation is 0.35 mm. For candidate p, incumbent b and observations y, require (i) a trigger, (ii) normalized alignment above 3.5, (iii) a squared-error reduction above 20% relative to zero, and (iv) above 20% relative to b. Both inequalities are strict. A perfect incumbent stays. The zero-gain denominator has a small numerical floor. The legacy confirm helper only reproduces the zero-reference diagnostic. It does not modify a deployed predictor.
 
-The paper asks how a model should test its equations when it can run only a few experiments. CradleWM fits competing explanations, looks for an experiment where they predict different outcomes, and checks the result against its current model. We study when this strategy helps and when it misses an error. A separate visual experiment asks whether preserving distances is enough to preserve decisions.
+## Scope
 
-All experiments use simulated data. This repository hosts English preprints only. The project was previously called HWM. The name change leaves the v0.6 experiments and results unchanged.
+Each instance covers one object. It keeps the current predictor and a review history in memory. Retain the instance across encounters. No new challenge means no replacement. A change to a different physical law can make retained knowledge stale. Four challenge pairs offer no general guarantee. Other time scales, sensors and units require new calibration. This is an experimental model, with no hardware control interface or safety certification.
 
-## Citations
+The stream regression study includes a simulated brake and an aggregate reference output. Its four encounters compare retaining a learned predictor, replacing it after a zero-only test, and freezing after the first encounter. The third-encounter mean absolute contrast errors were 3.497, 3.640 and 3.755 mm respectively. After an abrupt change of law the values were 4.372, 4.296 and 7.202 mm. These are synthetic, conditional results. See [test plan](stream/PLAN.md) and [reference summary](stream/summary.json).
 
-```bibtex
-@misc{yang2026cradlewmr4,
-  author = {Yang, Yuhang},
-  title = {Testing physical predictions with matched observations},
-  year = {2026},
-  note = {CradleWM R4 research preprint},
-  url = {https://github.com/m4ngod/CradleWM/blob/main/CradleWM-R4-Preprint.pdf}
-}
-```
+## Earlier preprints
 
-```bibtex
-@misc{yang2026cradlewm,
-  author = {Yang, Yuhang},
-  title = {{CradleWM}: A World Model for Active Falsification of Physical Dynamics},
-  year = {2026},
-  note = {Preprint, CradleWM v0.6},
-  url = {https://github.com/m4ngod/CradleWM/blob/main/CradleWM-v06-Preprint.pdf}
-}
-```
+* [Testing physical predictions with matched observations, R4](CradleWM-R4-Preprint.pdf)
+* [CradleWM, v0.6](CradleWM-v06-Preprint.pdf)
+
+The earlier studies describe earlier models. Their results are retained for historical context. This repository publishes the 1.0 core, tests and English preprints. Raw records and model checkpoints remain private.

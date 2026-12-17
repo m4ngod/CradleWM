@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cradlewm"
+version = "1.0.0"
+description = "Paired experiments and incumbent-relative model revision for history-dependent dynamics"
+authors = [{name = "Yuhang Yang"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[tool.setuptools]
+packages = ["cradlewm"]
