@@ -1,18 +1,30 @@
 # CradleWM 1.0.0
 
-**[When Should a World Model Revise Its Predictions? Active Experiments and Model Selection in CradleWM](CradleWM-1.0-Preprint.pdf)**  
+**[CradleWM: Learning Physical Dynamics through Active Experiments and Selective Revision](CradleWM-1.0-Preprint.pdf)**  
 Yuhang Yang · Independent Researcher · English preprint · 18 December 2026
 
-CradleWM tests whether a candidate model predicts new evidence better than the predictor already in use. In 512 simulated objects under stable dynamics, the third encounter reduced mean absolute contrast error from 3.640 to 3.497 mm. After a change of law, the new rule trailed the previous one by 0.076 mm. The paper includes the costs of rejected updates, crossed comparisons with a task-specific joint-embedding model, planar pushing and offline video analyses.
+A slider stops short. Did the actuator weaken, did the surface change, or did earlier motion change the object itself? CradleWM tests these possibilities by choosing interventions, fitting predictive variables and comparing proposed changes with the predictor already in use.
 
-The [1.0.0 implementation](https://github.com/m4ngod/CradleWM/tree/ee172b300f69b9e3ceff197d4e9fc3c6f0281c5e) is the code revision used in this preprint. The manuscript has not been peer reviewed.
+The [system paper](CradleWM-1.0-Preprint.pdf) connects the earlier equation-search studies, learned state and model revision to three-push adaptation, planar control and robot video. Selected results follow.
+
+| Evaluation | CradleWM system | Comparator |
+| --- | --- | --- |
+| Twelve shared observations, endpoint MAE | R3c, 1.068 mm | Trajectory JEPA, 3.050 mm |
+| Held-out mechanisms with state fixed at release, contrast MAE | 1.0, 3.509 mm | Trajectory JEPA, 4.382 mm |
+| Three pushes with a fixed actuator, goal MAE | Signed adapter with C3 probes, 15.621 mm | J1 with its own probes, 20.717 mm |
+| FetchSlide, new goals reached | R1, 123/200 | LeWM, 33/200. With physics calibration, 49/200 |
+| PushT, cross-trajectory goals reached | 1.0 adapter, 52/75 | LeWM, 22/75. With physics calibration, 36/75 |
+
+The trajectory baselines use task-specific training. The neural predictor led on familiar braking laws. The three-push gain was concentrated in decreases in resistance and missed the prespecified minimum-effect criterion. Planar comparisons use released weights and equal search budgets with different priors. The geometric predictor alone also reached 52/75 on PushT. V-JEPA 2-AC and RoboJEPA each led the 1.0 motion adapter by 26 to 3 top-ranked matches in 64 DROID windows.
+
+The [1.0.0 implementation](https://github.com/m4ngod/CradleWM/tree/ee172b300f69b9e3ceff197d4e9fc3c6f0281c5e) covers the matched-history learner and its update rule. Earlier systems and task-specific adapters are identified separately in the paper. This preprint expands the [earlier draft on model revision](https://github.com/m4ngod/CradleWM/blob/bf7c7a5fc9258d2d26c746b9e8b290834a497802/CradleWM-1.0-Preprint.pdf). It has not been peer reviewed.
 
 ## Cite the preprint
 
 ```bibtex
 @misc{yang2026cradlewm1,
   author = {Yang, Yuhang},
-  title = {When Should a World Model Revise Its Predictions? Active Experiments and Model Selection in {CradleWM}},
+  title = {{CradleWM}: Learning Physical Dynamics through Active Experiments and Selective Revision},
   year = {2026},
   note = {CradleWM 1.0 preprint},
   url = {https://github.com/m4ngod/CradleWM/blob/main/CradleWM-1.0-Preprint.pdf}
