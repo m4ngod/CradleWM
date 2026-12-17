@@ -1,5 +1,26 @@
 # CradleWM 1.0.0
 
+**[When Should a World Model Revise Its Predictions? Active Experiments and Model Selection in CradleWM](CradleWM-1.0-Preprint.pdf)**  
+Yuhang Yang · Independent Researcher · English preprint · 18 December 2026
+
+CradleWM tests whether a candidate model predicts new evidence better than the predictor already in use. In 512 simulated objects under stable dynamics, the third encounter reduced mean absolute contrast error from 3.640 to 3.497 mm. After a change of law, the new rule trailed the previous one by 0.076 mm. The paper includes the costs of rejected updates, crossed comparisons with a task-specific joint-embedding model, planar pushing and offline video analyses.
+
+The [1.0.0 implementation](https://github.com/m4ngod/CradleWM/tree/ee172b300f69b9e3ceff197d4e9fc3c6f0281c5e) is the code revision used in this preprint. The manuscript has not been peer reviewed.
+
+## Cite the preprint
+
+```bibtex
+@misc{yang2026cradlewm1,
+  author = {Yang, Yuhang},
+  title = {When Should a World Model Revise Its Predictions? Active Experiments and Model Selection in {CradleWM}},
+  year = {2026},
+  note = {CradleWM 1.0 preprint},
+  url = {https://github.com/m4ngod/CradleWM/blob/main/CradleWM-1.0-Preprint.pdf}
+}
+```
+
+## Model and tests
+
 Reference implementation by Yuhang Yang. The installable module is cradlewm. The stream test uses a small synthetic simulator. The API covers the matched-history experiment. Planar and robot analyses use separate adapters. No JEPA is required for the model.
 
 ## Run from this directory
