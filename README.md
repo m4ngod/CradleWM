@@ -1,39 +1,46 @@
 # CradleWM 1.0.0
 
-**[CradleWM: Learning Physical Dynamics through Active Experiments and Selective Revision](CradleWM-1.0-Preprint.pdf)**  
+**[CradleWM: World Models as Experimenters](CradleWM-1.0-Preprint.pdf)**  
+*Learning What to Remember from Matched Histories*  
 Yuhang Yang · Independent Researcher · English preprint · 18 December 2026
 
-A slider stops short. Did the actuator weaken, did the surface change, or did earlier motion change the object itself? CradleWM tests these possibilities by choosing interventions, fitting predictive variables and comparing proposed changes with the predictor already in use.
+Two sliders reach the same point at the same speed. One has just accelerated and the other has slowed down. Will they coast equally far?
 
-The [system paper](CradleWM-1.0-Preprint.pdf) connects the earlier equation-search studies, learned state and model revision to three-push adaptation, planar control and robot video. Selected results follow.
+CradleWM turns this question into an experiment. Inspired by how infants explore surprising events, the model tests what its current state representation discards. It chooses pairs of motion histories that agree at release, learns a recurrent state from the difference in travel and checks that state against its current predictor on fresh trials. A single paired difference both reveals missing information and provides a training target.
 
-| Evaluation | CradleWM system | Comparator |
+## Experimental results
+
+On 1,536 new simulated objects from four held-out brake families, the [released learner](https://github.com/m4ngod/CradleWM/tree/ee172b300f69b9e3ceff197d4e9fc3c6f0281c5e) reduced mean absolute error in predicted displacement differences by **19.9%** relative to a task-trained trajectory JEPA. CradleWM led in all 12 pools. The paired reduction was 0.873 mm (95% bootstrap interval 0.766 to 0.978 mm). Neither learner adopted extra state on any of 768 visible-state controls.
+
+| Study | System and result | Comparison |
 | --- | --- | --- |
-| Twelve shared observations, endpoint MAE | R3c, 1.068 mm | Trajectory JEPA, 3.050 mm |
-| Held-out mechanisms with state fixed at release, contrast MAE | 1.0, 3.509 mm | Trajectory JEPA, 4.382 mm |
-| Three pushes with a fixed actuator, goal MAE | Signed adapter with C3 probes, 15.621 mm | J1 with its own probes, 20.717 mm |
+| Matched histories, 61,440 test pairs | CradleWM 1.0, 3.517 mm | Trajectory JEPA, 4.390 mm |
+| Third encounter under the same law | CradleWM 1.0, 3.497 mm | Review against zero alone, 3.640 mm |
+| Six pushes, equation composition | Earlier prototype, 191/192 term sets recovered and 943/1,536 goals reached | Restricted library, 728 goals. Discrete action ceiling, 944 |
+| Twelve shared observations, endpoint error | R3c, 1.068 mm | Trajectory JEPA, 3.050 mm |
+| Three pushes with a fixed actuator, goal error | Signed adapter with C3 probes, 15.621 mm | J1 with its own probes, 20.717 mm |
 | FetchSlide, new goals reached | R1, 123/200 | LeWM, 33/200. With physics calibration, 49/200 |
 | PushT, cross-trajectory goals reached | 1.0 adapter, 52/75 | LeWM, 22/75. With physics calibration, 36/75 |
 
-The trajectory baselines use task-specific training. The neural predictor led on familiar braking laws. The three-push gain was concentrated in decreases in resistance and missed the prespecified minimum-effect criterion. Planar comparisons use released weights and equal search budgets with different priors. The geometric predictor alone also reached 52/75 on PushT. V-JEPA 2-AC and RoboJEPA each led the 1.0 motion adapter by 26 to 3 top-ranked matches in 64 DROID windows.
+Exchanging the selected experiments between the two learners located the main advantage in how CradleWM used the evidence. A strong fixed design remained competitive. The neural predictor led on familiar brakes. In the three-push study the gain concentrated in decreases in resistance and missed the prespecified minimum-effect criterion. The planar studies use released weights and equal search budgets with different priors. Geometry alone also reached 52/75 on PushT.
 
-The [1.0.0 implementation](https://github.com/m4ngod/CradleWM/tree/ee172b300f69b9e3ceff197d4e9fc3c6f0281c5e) covers the matched-history learner and its update rule. Earlier systems and task-specific adapters are identified separately in the paper. This preprint expands the [earlier draft on model revision](https://github.com/m4ngod/CradleWM/blob/bf7c7a5fc9258d2d26c746b9e8b290834a497802/CradleWM-1.0-Preprint.pdf). It has not been peer reviewed.
+The [paper](CradleWM-1.0-Preprint.pdf) distinguishes the 1.0 replication from the earlier prototypes and task-specific adapters. It also examines how the model responds when motion order changes, a physical law switches or a demonstration comes from another environment. This is a preprint.
 
 ## Cite the preprint
 
 ```bibtex
 @misc{yang2026cradlewm1,
   author = {Yang, Yuhang},
-  title = {{CradleWM}: Learning Physical Dynamics through Active Experiments and Selective Revision},
+  title = {{CradleWM}: World Models as Experimenters},
   year = {2026},
-  note = {CradleWM 1.0 preprint},
+  note = {Learning What to Remember from Matched Histories. CradleWM 1.0 preprint},
   url = {https://github.com/m4ngod/CradleWM/blob/main/CradleWM-1.0-Preprint.pdf}
 }
 ```
 
 ## Model and tests
 
-Reference implementation by Yuhang Yang. The installable module is cradlewm. The stream test uses a small synthetic simulator. The API covers the matched-history experiment. Planar and robot analyses use separate adapters. No JEPA is required for the model.
+Reference implementation by Yuhang Yang. The installable module is cradlewm. The stream test uses a small synthetic simulator. The API covers the matched-history experiment. Planar control studies use separate adapters. No JEPA is required for the model.
 
 ## Run from this directory
 
