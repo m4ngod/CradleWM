@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-20T02:57:59.113482+08:00",
+  "hashes": {
+    "exam/__init__.py": "c784c800f6d770ba4b4f96c126e5080bf6d36a2362e8d522d19f8fbf8e9b731c",
+    "exam/check.py": "93b5de8e62b121588fe22bf2418d62047850a3e1740908fa149ffe86f4ea4fa2",
+    "exam/README.md": "85060420d26896a1f31ab8337f2e8b7bdb56d4f3a96ea9417cb7d1048591a9a2"
+  },
+  "prior": {
+    "frozen.json": "b537fc66a59cb6ff1fe0346bd70e2dc316de048dd44238cda4a2b4ad0aebc7cf"
+  }
+}

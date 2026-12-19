@@ -1,0 +1,3 @@
+domain,contrast,mae_gain,low,high
+source,generic_minus_uniform63,-0.117255205,-0.128425138,-0.106661763
+target,generic_minus_uniform63,0.800417139,0.755813002,0.845393238

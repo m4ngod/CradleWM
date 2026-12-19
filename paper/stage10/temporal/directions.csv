@@ -1,0 +1,5 @@
+law,proposal,n,right_channel,mean_cosine,median_cosine,cosine_gt_099
+rotor,update,32,32,0.999563547,0.999666858,32
+rotor,fixed,32,32,0.990009514,0.993580126,18
+echo,update,32,32,0.998965035,0.999010204,32
+echo,fixed,32,32,0.903764549,0.918561523,0

@@ -1,0 +1,147 @@
+\section{Which image should a robot acquire?}
+\label{app:vision}
+A planner must locate the object, rank actions and judge whether a surprising outcome calls for a change in its dynamics model. We test each decision in simulation by extending the FetchSlide R1 and PushT 1.0 adapters with new sensing and diagnostic rules. Comparisons on the same goals are paired within settings.
+
+\subsection{An image fault can dominate a planning result}
+In FetchSlide, the arm strikes a disk once. A stationary endpoint within 30 mm of the goal counts as success. R1 uses a fixed start and a calibrated camera model. We trained it with simulator coordinates. At planning time it receives images, including a goal, and in the conditioned comparison an independent demonstration with actions. The archived 75 tasks cover five goals in each of 15 settings. A second set covers 40 settings with five goals each.
+
+\paragraph{An input-level control.}
+Adding a stationary red disk to every image changed the archived R1 outcome from 50 hits (29.04 mm mean distance) to zero (316.86 mm). A separate CPU rerun reached 51 goals on clean inputs, zero with corruption of the goal alone, 26 with corruption of the demonstration alone and zero with both. The CPU replan and archived GPU search differed on two actions. Filtering a stationary chromatic patch on the bright table recovered images identical to the clean inputs. Reusing predictions for those identical arrays gives the original 50, 12 and 16 hits for R1, LeWM and LeWM with PhysiCal \citep{legacyBlewm,legacyBphysicalworld}.
+
+\paragraph{Which frame to inspect.}
+We changed exposure, channel order, translation and the position of a red distractor on the 200 tasks. Registration and color correction recovered most clean-image hits. We then added an occluding band. A reread removes only the band from a stored frame, preserving all other disturbances. Each trial permits requests from a goal and twelve demonstration frames. The selection rule flags a missing disk or a detection near the occluder. All three policies reread exactly as many images on each task as this rule requests. The fixed order uses the goal followed by the demonstration in reverse time. The random order samples without replacement. Actions are fixed before physical scoring.
+\begin{table}[!htbp]
+\centering\small
+\caption{One-strike FetchSlide performance. The last three rows use 869 extra images on the same 153 tasks. Every row includes all 200 tasks. Distances include misses.}
+\label{tab:reads6}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Image condition & Processing or reread order & Hits & Distance (mm)\\
+\midrule
+Clean & Original &123&32.35\\
+Multiple disturbances & Original &1&257.86\\
+Multiple disturbances & Registered &103&49.60\\
+With added band & Registered, no reread &69&109.96\\
+With added band & Random &77&98.02\\
+With added band & Goal first &86&81.95\\
+With added band & Flagged detections &97&60.02\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The flagged rule gained 5.5 percentage points over goal first $[2.0,9.0]$ and 10.0 over random $[3.5,16.0]$. Mean distance fell by 21.93 mm $[9.82,37.86]$ against goal first. Intervals are paired 95\% bootstrap intervals from 20,000 resamples of whole settings. We added both matched controls after inspecting the initial results. Matching the reread count on every task isolates the contribution of frame selection. The hand-designed rule sets the observation budget in all three arms.
+
+\clearpage
+\subsection{Shared image features and common candidate actions}
+\label{app:shared6}
+To measure how performance depends on the visual interface, we gave both planners the same frozen 192-dimensional image encoder. We calibrated a coordinate readout on 2,880 training trajectory frames and 1,920 training endpoints rendered after executing actions. In the demonstration condition the R1 development score progressed from 0 to 16 to 31 hits out of 75 when replacing a static readout with temporal calibration and then adding the executed endpoint calibration. We froze the interface before the 200-task check on a second set with known aggregate scores from the original experiment. Both planners use eight search rounds of 64 candidates. We compare against LeWM without a demonstration and LeWM with PhysiCal when a demonstration is available. Each planner retains its own coordinate supervision and planning objective.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Shared encoder. The hit difference is R1 minus the neural baseline in percentage points. Intervals resample paired settings 10,000 times. Each distance column is a mean in mm.}
+\label{tab:shared6}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrcrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Hits}&&\multicolumn{2}{c}{Distance}\\
+Tasks & Demo & Neural & R1 & Difference [95\% interval] & Neural & R1\\
+\midrule
+75 & No &12&24&$+16.0\ [1.3,30.7]$ &96.10&83.43\\
+75 & Yes &16&31&$+20.0\ [4.0,37.3]$ &71.34&57.82\\
+200 & No &33&46&$+6.5\ [-1.0,14.0]$ &81.54&86.20\\
+200 & Yes &49&69&$+10.0\ [-0.5,20.5]$ &59.89&62.29\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+R1 reached more goals in all four comparisons. On the second set, both hit difference intervals included zero and the neural planner achieved lower mean distance. Restoring geometric calibration raised the count to 123 hits. The original gap of 123 versus 49 hits therefore reflects a substantial contribution from the visual interface.
+
+\paragraph{Holding the candidate set fixed.}
+We executed the same 64 first-round candidates for each of 75 tasks, giving 4,800 counterfactual branches. Regret is the realized distance for the selected candidate minus the smallest realized distance in the set. For the original geometric R1, LeWM and LeWM with PhysiCal, rank correlations were 0.9862, 0.4906 and 0.5643 and regrets were 12.92, 62.82 and 47.13 mm, respectively.
+
+With the shared encoder, a demonstration, a common prediction horizon and the same coordinate readout and objective, R1 and the neural planner gave 54.93 and 146.63 mm mean endpoint prediction error. Regret was 26.69 and 62.84 mm. Using the neural model's native score brought its regret back to 47.13 mm. To test how the readout treated predicted latents, we repeated the comparison using temporal calibration alone. Prediction errors were 54.93 and 80.73 mm. Regret reversed to 60.18 and 45.74 mm. The adapter predicted endpoints more accurately under both calibrations. The calibration determined which planner selected better actions.
+
+\paragraph{A second strike with a reset.}
+On 200 clean tasks we rendered the actual endpoint of the geometric R1 strike and reset the disk to the original start. Repeating the action, adding a random perturbation, applying proportional visual feedback and using an R1 local Jacobian gave 123, 126, 158 and 160 second-strike successes. The corresponding mean distances were 32.35, 30.85, 21.64 and 20.39 mm. The Jacobian controller recovered 45 misses and lost eight first-strike hits, reaching 168 goals at least once. Its second-strike advantage was 18.5 points $[11,26]$ over repetition and 1.0 $[-4.5,6.5]$ over proportional feedback. Proportional feedback captured most of the improvement on the second strike.
+
+\clearpage
+\subsection{When two cameras make the same mistake}
+\label{app:correlated6}
+We introduced three independent switches in a modified MuJoCo FetchSlide environment. For a marked history $h\in\{-1,1\}$ and controls $a,b\in[-1,1]$, M scales the friction coefficient by $1+mh$. E changes the commanded action to $(0.6+0.12a+eab,0.51b)$. The inactive switch sets its coefficient to zero. O adds a moving red patch to the first camera. The simulator renders views at elevations of $-46^\circ$ and $-56^\circ$. The learner observes the history marker and must infer its effect.
+
+There are 24 settings with $m=0.30$ and $e=0.092$ when active, and another 24 with weaker effects drawn in $[0.03,0.18]$ and $[0.012,0.065]$ and a smaller distractor. Each setting contributes all eight switch combinations. Four trusted prior corner images calibrate the incumbent. The controller compares histories at an identical command and checks an alternating four-corner residual against the old response. It begins with five commands and can complete all eight corners. A history discrepancy above 35 mm or an interaction residual above 45 mm can trigger review. Red-pixel dispersion above 61 mm triggers the other view. A cross-view discrepancy over 25 mm signals an observation fault. Excessive dispersion in both views can veto revision.
+
+The controller diagnoses the active switches using the supplied basis $(1,a,b,ab)$, optionally crossed with $h$. Four further commands test a candidate change against zero with the original adoption rule. The evaluator holds out the outcomes of eight query commands. Repeated identical commands share physical results when M is inactive.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Predicting endpoints after diagnosis. Separate columns show strong and weak interventions. Cost excludes prior calibration. Extra views are counted separately from strikes. Full regression fits all eight corners without review.}
+\label{tab:camera6}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Error (mm)}&\multicolumn{2}{c}{Commands}&\multicolumn{2}{c}{Extra views}\\
+Policy & Strong & Weak & Strong & Weak & Strong & Weak\\
+\midrule
+Frozen prediction &108.15&72.49&0&0&0&0\\
+First camera only &92.76&69.80&10.70&10.23&0&0\\
+Without history in predictor &103.40&69.65&9.53&9.17&4.65&4.32\\
+Fixed twelve &60.50&62.32&12&12&5.82&5.64\\
+Full regression &60.57&62.16&8&8&3.86&3.79\\
+Managed &60.51&62.73&9.53&9.17&4.65&4.32\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The managed policy identified all switches in 192 of 192 strong and 160 of 192 weak cases. In the weak set M, E and O were correct in 188, 164 and 192 cases. Thus 28 of 32 errors concerned expression. With O alone, the first camera produced 5 and 2 harmful physical adoptions out of 24 opportunities per set. The second view reduced both counts to zero. Full regression used fewer commands and extra views, with comparable error under strong interventions and lower error under weak ones.
+
+\paragraph{A common failure mode.}
+We applied the same moving patch at the same screen location to both views in the 96 cases per set with O present. Exact diagnosis fell to 23 and 29 out of 96. The veto blocked all 72 real changes in each set. Correlated sensor errors reversed the effect of the cross-camera check. The rule prevented spurious updates under a single-camera fault and vetoed genuine changes under a shared fault.
+
+\paragraph{Score verification.}
+After correcting a file path that initially selected strong-intervention predictions for the weak set, we verified 5,760 prediction arrays against their case records.
+
+\clearpage
+\subsection{Does a new observation improve a plan in progress?}
+In PushT \citep{legacyBdiffusionpolicy} a cursor must place a T-shaped body at the target pose. These 150 tasks in 15 groups use 25 steps and require both a position error below 20 pixels and an angular error below $20^\circ$. We use the 1.0 adapter and a geometry-only planner with identical image processing. The earlier 75-task cohort appears in Appendix~\ref{legacyB:planning}.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{PushT successes out of 150. The revised reader compares the start and goal to remove persistent distractors. White balance alone corrects the channel attenuation control.}
+\label{tab:pusht6}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{CWM adapter}&\multicolumn{2}{c}{Geometry only}\\
+Condition & Original & Revised & Original & Revised\\
+\midrule
+Clean &89&89&103&103\\
+Static second T &35&59&40&71\\
+Moving second T &41&45&42&48\\
+Channel attenuation &3&89&4&103\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The revised reader improved the adapter by 16.0 points $[11.3,20.7]$ against the static distractor. Across 2,400 common branches, positional prediction error fell from 87.96 to 29.37 pixels. With identical image processing, geometry led by 8.0 points $[3.3,13.3]$. Intervals resample paired groups.
+
+\paragraph{Keeping the original observation.}
+A known 68-pixel image translation can separate a screen-fixed interference pattern from an object. Overwriting the original start image loses evidence that the distractor is common to start and goal. At equal observation cost and with the same start estimate, retaining the original for matching increased hits from 44 to 61 and, under a second overlay seed, from 53 to 65. The respective controls using the original views alone achieved 59 and 60. Both intervals for the gains from adding a view included zero. Applying a digital translation to both images recovered 89 hits against screen-fixed distractors. The strategy failed when distractors moved with the scene.
+
+\paragraph{A fresh rendering during execution.}
+We then executed the first ten actions in Pymunk, rendered the current scene and replanned the remaining fifteen actions. Replay of the prefix was checked against the intermediate observation. The original search used 30 rounds of 300 candidates. Both replan variants spent ten additional rounds of 300, received the current cursor and kept the original goal estimate. They used either a predicted object pose or the newly rendered image. A revised suffix required a predicted cost reduction above 20\%.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Successes out of 150 after a common prefix. The last two columns match the additional search budget. The only extra observation in the final column is the current RGB image.}
+\label{tab:online6}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Controller & Condition & Open loop & Predicted pose & Fresh RGB\\
+\midrule
+CWM adapter & Clean &89&93&101\\
+CWM adapter & Static distractor &59&57&59\\
+Geometry only & Clean &103&104&113\\
+Geometry only & Static distractor &71&67&71\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At equal search cost, the fresh image improved both controllers on clean scenes. The adapter gained 5.33 points $[1.33,10.00]$ and its mean position error fell from 24.54 to 20.52 pixels. Geometry gained 6.0 points $[2,10]$ and retained its lead. Under persistent visual interference, the adapter gained two hits and the interval for that difference included zero. A new frame provided little protection when the same distractor remained visible.

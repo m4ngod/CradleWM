@@ -1,0 +1,143 @@
+\section{Testing the edit language on new mechanisms}\label{app:eleven}
+
+\subsection{A prospective test with a fixed interpreter}
+
+We froze the search code before a separate AI agent constructed the test mechanisms.
+The commitment was internal. Four designated families (slider, backlash, exchange
+and valve) across 16 groups gave 64 source--target pairs. A pair preserved the mechanism
+and changed the observation map. Two familiar families, a zero response and an
+unidentifiable response were scored separately. Each history contained eight
+steps with three independent inputs uniform on $[-1,1]$. We used the same first
+48 noisy histories per object for fitting, 16 new noisy histories for review and
+256 fresh noiseless histories for scoring. The displacement noise had standard
+deviation $0.35\sqrt{2}$\,mm.
+
+\paragraph{Proposing an edit.}
+The incumbent selected among the previous program, curve and projection models
+and zero. CWM searched three generations of graphs built from 14 unary and five
+binary operations with sparse readouts. A qualifying fork combined two distinct
+derived arguments and included a temporal operation. The alarm required incumbent
+validation RMSE on 12 of the 48 histories above both 1.75 noise
+standard deviations and 15\% of response RMS. A graph also had to lower validation
+RMSE by more than 2\%. Scratch offered the graph directly. The common review
+first checked the incumbent against zero, then evaluated each challenger against
+the same fallback on the same 16 labels. Acceptance required $z>3.5$, a reduction
+in squared error above 20\% against both zero and the fallback, and a positive
+advantage after removing the most favorable example.
+
+\paragraph{A matched HOUDINI adaptation.}
+We implemented a finite enumerative variant of HOUDINI \citep{houdini} in NumPy.
+The 27 well-typed trees used at most three arrows drawn from map, padded width-three
+convolution, first difference, flatten and folds. Each tree learned one width-eight
+$\tanh$ network with an affine skip. Three-fold validation within the 48 histories
+selected a tree and an Adam training duration (12, 32 or 64 epochs) before refitting.
+Transfer froze the network and fitted a scalar output under six channel permutations
+or a scalar adapter in the original order. The comparison matches new observations,
+review, fallback and scoring. It leaves compute, program capacity and prior experience
+unmatched. The incumbent had access to 8,448 earlier labels. We did not pretrain the
+neural library or implement evolutionary search.
+
+\begin{table}[htbp]
+\centering
+\caption{Eight prespecified contrasts on the four designated families. Entries are
+mean absolute errors in mm. Negative differences favor the left method. Intervals
+use 20,000 paired resamples of whole groups with Bonferroni correction for 95\%
+familywise coverage. Differences use unrounded means. H denotes the adaptation.}
+\label{tab:eleven-a}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Object & Left & Right & Left MAE & Right MAE & Difference [interval] \\
+\midrule
+Source & CWM & Incumbent & 0.8158 & 0.8215 & $-0.0057\;[-0.0199,0.0038]$ \\
+Source & CWM & Scratch & 0.8158 & 0.7831 & $0.0327\;[-0.0081,0.0891]$ \\
+Source & CWM & Kernel & 0.8158 & 0.7953 & $0.0205\;[-0.0231,0.0892]$ \\
+Source & CWM & H & 0.8158 & 0.7560 & $0.0598\;[0.0131,0.1120]$ \\
+Target & CWM reuse & CWM cold & 0.6796 & 0.6865 & $-0.0069\;[-0.0173,0.0000]$ \\
+Target & CWM reuse & Wrong source & 0.6796 & 0.6865 & $-0.0069\;[-0.0173,0.0000]$ \\
+Target & CWM reuse & H reuse & 0.6796 & 0.6501 & $0.0296\;[-0.0430,0.1183]$ \\
+Target & H reuse & H cold & 0.6501 & 0.6552 & $-0.0051\;[-0.0187,0.0028]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What transferred?}
+Only the source comparison favoring H excluded zero in Table~\ref{tab:eleven-a}.
+The broad reuse policy allowed any source graph or network that passed standalone
+review against zero (59 and 58 of 64, respectively). CWM froze each graph, tried
+six input permutations and refitted the readout. Reuse had to improve validation
+error over cold fitting by 2\%. The wrong-source control substituted another family
+in a fixed cycle. Both CWM and H retained zero on all 32 null objects.
+
+\subsection{Separating useful calls from useful new rules}
+
+Two separately adjusted secondary tests sent available graphs directly to review.
+Correct sources beat wrong sources by 0.0363\,mm (left minus right interval
+$[-0.0749,-0.0087]$), yet averaged 0.6599\,mm against 0.6227 for scratch
+(difference interval $[-0.0237,0.1019]$). A stricter audit tracked newly installed
+forks. Of 64 sources, 38 triggered alarms, ten nominated edits and four installed
+forks. Only one target used such a fork and improved over cold fitting. On that
+exchange object, error fell from 0.2985 to 0.2378\,mm. Rebinding alone reached
+0.1802 and scratch reached 0.0812. This case gives little reason to attribute
+the improvement to the new structure.
+
+\paragraph{Follow-up after inspecting the first test.}
+We fixed a second plan and drew 32 new groups with fresh parameters and noise
+from the same four disclosed families (128 pairs). Open removed the alarm and
+the 2\% prescreen while keeping the independent review. Auto used a 36/12
+fit/validation split to choose between full graph search and a simpler search
+restricting the right operand of a binary operation to a raw input. It refitted
+on all 48 histories. Auto started cold on each object.
+
+\paragraph{Inducing a rule.}
+For each accepted Open source expression we bypassed the context around a
+nontrivial subtree, feeding the subtree directly to the original readout and
+recentering the intercept. The largest positive increase in training squared
+error selected a context and an argument position to retain. The target supplied
+computed arguments from its own draft. CWM tried six input bindings and refitted
+the readout. Closed rebound the entire frozen source tree. Rewired changed the
+last input of the inserted term. All three policies fell back to Open when the
+source supplied no rule.
+
+\begin{table}[htbp]
+\centering
+\caption{Follow-up on the disclosed families, in mm. The same paired procedure
+adjusts separately for these nine contrasts. H starts cold. The last three rows
+include every target, including those without a source rule.}
+\label{tab:eleven-b}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Object & Left & Right & Left MAE & Right MAE & Difference [interval] \\
+\midrule
+Source & Open & CWM & 0.8435 & 0.8817 & $-0.0383\;[-0.0740,-0.0101]$ \\
+Source & Auto & CWM & 0.8230 & 0.8817 & $-0.0587\;[-0.0983,-0.0265]$ \\
+Source & Auto & H & 0.8230 & 0.8504 & $-0.0273\;[-0.0791,0.0212]$ \\
+Target & Open & CWM & 0.6601 & 0.6994 & $-0.0393\;[-0.0836,-0.0069]$ \\
+Target & Auto & CWM & 0.6492 & 0.6994 & $-0.0502\;[-0.0953,-0.0156]$ \\
+Target & Auto & H & 0.6492 & 0.6964 & $-0.0472\;[-0.0819,-0.0176]$ \\
+Target & Induced & Closed & 0.6549 & 0.6464 & $0.0085\;[0.0000,0.0420]$ \\
+Target & Induced & Rewired & 0.6549 & 0.6720 & $-0.0171\;[-0.0655,0.0003]$ \\
+Target & Induced & Open & 0.6549 & 0.6601 & $-0.0051\;[-0.0561,0.0192]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Where the gain arose.}
+Auto beat H on targets in this follow-up (Table~\ref{tab:eleven-b}).
+The simpler branch alone averaged 0.6485\,mm, slightly below Auto. Only 20 of
+128 sources supplied a rule, 12 with forks. Four actual rule calls passed target
+review, none with forks. None beat all three controls. The other 22 admissions
+under the induced policy were Open fallbacks. The evidence supports revising the
+prescreen and testing simpler programs. It leaves the incremental value of an
+induced rule unresolved.
+
+\paragraph{Reproduction.}
+In the Stage~11 package, \texttt{PLAN.md} and \texttt{follow/PLAN.md} specify the
+two designs. Run \texttt{python -B verify.py} to check the release. The paired
+scores are in \texttt{results/objects.csv} and \texttt{results/b\_objects.csv}.
+The call audit uses \texttt{rules.json}, \texttt{b\_edits.csv} and
+\texttt{caller\_controls.csv} in the same directory.
+

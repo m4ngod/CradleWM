@@ -1,0 +1,43 @@
+\section{From revising a program to revising its state}
+\label{sec:newstudies}
+The preceding experiments give the learner a particular kind of edit. We next asked whether it could assemble a useful edit, learn how to reuse a component and discover what a program should remember. Each question requires a different control. The studies below use separate simulators and fit a fresh learner in each group.
+
+\subsection{Did a newly assembled rule help?}
+We froze a search over branching expressions before a separate designer supplied four new mechanism families. A branch can combine two derived streams, making it possible to use two different windows of the same history. On 64 pairs, a finite HOUDINI adaptation \citep{houdini} achieved 0.756 mm source MAE against 0.816 for CWM. Both received the same 48 fitting examples, 16 review readings, fallback and test histories. The difference was 0.060 mm [0.013, 0.112]. On changed readouts the difference was 0.030 mm [$-0.043$, 0.118]. Search cost and prior training differed (Appendix~\ref{app:eleven}).
+
+We then allowed simple serial expressions to compete directly with branches. On fresh targets from the disclosed families, automatic selection scored 0.649 mm against 0.696 for the adaptation. Serial search alone reached 0.6485. To isolate rule reuse, we counted only calls that used a source edit and passed target review. Four of 128 qualified. None beat all three controls. The revised search improved prediction while giving us little reason to keep those four edits.
+
+\subsection{What travels with a component?}
+A screw can use a calibrated response many times in one displacement. We separated the response $F$ from the program $R$ that uses it. Eight demonstration components teach $R$. We then freeze $R$, calibrate a new $F$ and adapt only the gain and offset of the apparatus readout. Substituting an old response tests the value of $F$. Learning a caller on the new device alone tests the value of the demonstrations. A paired kernel receives the demonstration archive as well (Appendix~\ref{app:twelve}).
+
+On a screw and a gauge, CWM lost to the paired kernel by 0.103 mm [0.065, 0.135]. We added sorting to let the learner weight observations by rank. On new draws of the gauge, error fell from 1.147 to 0.491 mm. The learned weights concentrated on the two extremes. On two further unfamiliar apparatuses, a slot and a diaphragm, the component model reached 0.487 mm against 0.582 for the paired kernel. In 39 of 128 uses the adopted model beat the strongest of the prespecified rule, operation and competitor controls by at least 10\% and 0.05 mm. Neither apparatus used sorting. Adding the earlier compiler to the controls left zero qualifying cases. The reusable calculation survived this change of apparatus. Its newest instruction contributed nothing here.
+
+\subsection{Which histories deserve different states?}
+Consider a pottery workshop where painting affects the grade only after firing, glazing and unloading. A short test can make painted and unpainted pots look alike. Let $Y(w)$ be the terminal reading after pressing the buttons in $w$. Two histories $u$ and $v$ share a state while $Y(ut)=Y(vt)$ for every continuation $t$ tried so far. A wrong forecast can expose a new $t$ that breaks this equality. The learner adds the corresponding prediction to its description of the past. It then compiles distinguishing predictions into registers with rules for copying, changing or retaining their values.
+
+\begin{table}[t]
+\centering
+\caption{Exact solutions on resettable simulators. After fitting, we checked every reachable transition. The ten fixed probes were chosen after the first three tasks and frozen before the last two. Both methods could request up to 768 terminal readings per device.}
+\label{tab:reach}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Device & Ten fixed probes & Adaptive\\
+\midrule
+Lamp, queue and dial & 48/48 & 48/48\\
+Dispenser & 14/16 & 16/16\\
+Pottery workshop & 0/16 & 16/16\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The first three tasks used two registers each. Freezing either one at its initial value increased error in all 96 tests. On the memoryless keyboard the same compiler retained none. A cheaper fixed panel solved the initial tasks too (Table~\ref{tab:reach}). In the pottery workshop it missed only 2.44\% of random long sequences, yet every learned machine had a reachable error. Spending the remaining budget on preset random continuations solved 47 of 192 runs across the same 16 variants. These two tests ask different questions. A rare sequence can be unimportant to mean error and decisive for identifying the mechanism.
+
+\paragraph{Does the hidden state affect the next motion?}
+For continuous displacements, an initial scalar memory program lost to a kernel on both springs and hydraulic devices. We added linear recurrences of orders one to four. On fresh springs, 14 of 16 fits selected order two. MAE was 0.052 mm against 0.113 for the kernel and 0.051 for a fixed second-order model. The kernel still won on hydraulics, 0.192 versus 0.286 mm.
+
+To test what the extra state did, we constructed 2,048 pairs of spring histories ending at the same position. We removed the part of each learned state orthogonal to the displacement readout. This left every current prediction unchanged. One step later, the true mean gap was 0.532 mm. The intact model predicted 0.530 mm and the projected model 0.047 mm. Individual MAE rose from 0.032 to 0.267 mm (Appendix~\ref{app:thirteen}).
+
+\paragraph{Which programs are worth keeping?}
+We gave the learner three storage slots and 120 encounters with recurring instruments. When the most common devices changed every 40 encounters, weighting recent use by measured relearning cost required 159.5 readings per encounter. Lifetime frequency required 220.8 and relearning from scratch without an identification charge required 290.9. Keeping the most recent programs required 164.2. The interval for the difference from recency included zero. The scoring rule and storage limit were supplied by the researchers.
+

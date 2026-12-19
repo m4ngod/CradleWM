@@ -1,0 +1,137 @@
+\section{What the learner changed}
+\label{sec:findings}
+We first test the location and shape of a new operation. After examining failures of this version, we test the additional input changes in Figure~\ref{fig:revision}. A third experiment carries the resulting forecasts into a planner. Each study uses its own comparison set.
+
+\paragraph{Evaluation.}
+For each object we measure mean absolute error (MAE) against noiseless responses. We also count an object as recovered if its test RMSE is at most 20\% of the RMS of its true responses. Stable controls have zero response and are scored separately. We resample intact groups, keeping all methods, related objects and shared source functions together. Reported simultaneous intervals use 20,000 paired bootstrap draws with Bonferroni correction within each specified family.
+
+\paragraph{Independent predictor.}
+For this study we built a separate comparator that weights 700 finite-rank kernels on the same observations. These include nonlinear projections, interactions, increments and leaky memory. The reviewed ensemble (\emph{Kernel}) can replace Program without an alarm if it wins the same review. The ensemble fit has no access to stored programs. Kernel inherits access through its fallback. We also report its predictions without this fallback. Observation counts match within each budget. Computational cost and the number of review opportunities vary by method.
+
+\subsection{Does the location of a function matter?}
+A source object averages eight local responses. A paired target reuses the same function in a different calculation. For example, a response to a single signal becomes a local response weighted by squared increments of a second signal. The channel assignments, gains, actions and noise change. A separate challenge tests a light sensor, interacting commands, speed changes and a damped response.
+
+\begin{table}[t]
+\centering\small
+\caption{Local function study. Each column contains 128 changing objects in 32 groups. All methods receive 48 fitting and 16 review contrasts on each object. Targets here have no access to fitted source functions. Entries are MAE in mm.}
+\label{tab:local}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Source & Target & Challenge\\
+\midrule
+Program &1.289&2.490&0.906\\
+Output curve only &1.289&2.484&0.906\\
+Eight fixed shapes &1.117&2.012&0.703\\
+Curve &0.259&0.254&\textbf{0.519}\\
+Kernel &\textbf{0.204}&\textbf{0.214}&0.553\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On targets, allowing an internal curve reduced error by 2.229 mm [2.122, 2.329] relative to fitting the curve at an old program's output. Searching the same locations with eight fixed shapes left 2.012 mm of error (Table~\ref{tab:local}). Curve beat all three structural controls in all three domains. Kernel was more accurate on sources and targets, and the challenge difference included zero. These are the 12 primary comparisons for this study.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{functions.pdf}
+\caption{Local functions inferred from noisy averages. The first group in which all four proposals passed review is shown (group 1, indexed from zero). We standardize and align signs for display only. The model never observes simulator curves during fitting or selection.}
+\label{fig:shapes}
+\end{figure*}
+
+\paragraph{Which locations mattered?}
+We traced 165 locations in earlier programs and supplied 63 generic ones. Nine overlap. On the same 128 targets, using the generic set alone recovered 31 objects. Using the program set alone recovered 127 and reproduced the scores of the union. The three families responsible for the difference reuse the outer forms of stroke, preload or work from earlier tasks (Appendix~\ref{app:sites}).
+
+How much of the gain survives at equal size? We computed the exact expected error over uniformly sampled 63-position subsets of the program set. Relative to the generic set, target MAE fell from 2.219 to 1.419 mm, a gain of 0.800 [0.756, 0.845]. On sources it rose from 0.269 to 0.386 mm. The generic set covers simple averages well. Access to earlier computations helps most when those computations recur in a new task (Table~\ref{tab:equal}).
+
+\paragraph{What did the model recover?}
+Of 128 source objects, 116 adopted a new curve. Across those 116, the median absolute correlation with the simulator function was 0.9987 on a 2,001-point grid. All exceeded 0.99. This audit conditions on adoption and ignores offset, sign and scale (Figure~\ref{fig:shapes}). The transfer test retains the actual fitted functions without alignment to ground truth.
+
+\subsection{Can another computation use the result?}
+Freeze the functions adopted on four source objects in each group. Randomize their order. With 24 fitting and 16 review contrasts per target, the learner chooses a function and a location and fits three calibration coefficients. A second arm circularly shifts every stored curve by 61 of its 513 grid points while preserving the fitting procedure.
+
+Reuse reduced target MAE from 0.463 to 0.393 mm, a paired gain of 0.069 [0.044, 0.097]. The shifted library gave 0.463. Of 47 adopted transfers, 46 selected the corresponding source, 45 improved predictions and two worsened them. Replacing only the local law in the simulator reduced adoption to one of 128 targets.
+
+All pairs shared a candidate pool and per-input noise draws. After 16 common queries the selected inputs diverged in every pair. We therefore replayed each sequence on both mechanisms. On the original query sequences the two adoption counts were 47 and one. On the altered sequences they were 49 and one. The change in adoption persists when the measurements use identical inputs (Appendix~\ref{app:replay}).
+
+This gain has a budget boundary. With 40 measurements Kernel scored 0.368 mm. With 64, Curve alone scored 0.254 mm, beating reuse at 40 by 0.139 [0.058, 0.243]. Each source library cost another 256 measurements. The three simultaneous transfer comparisons cover cold learning at 40 and 64 and the shifted library at 40. They establish a benefit over the same learner at equal target cost.
+
+\subsection{Can the learner choose the missing input?}
+The damped rotor exposed a failure of Curve. Its input depended on the order of previous commands, and each of 32 objects retained the old forecast. We added spatial and temporal projections, then froze the new search before revealing the formulas for three further laws. The learner designer knew that the hidden direction would lie in a coordinate plane. We also sampled new instances of five familiar history laws and four combinations of earlier programs.
+
+\begin{table*}[t]
+\centering\small
+\caption{Changing the input to a learned operation. MAE in mm on 32 groups per row. Only the direction suite has newly withheld formulas. Gain is Kernel minus Full with a simultaneous 95\% interval across the 12 primary comparisons. Counts apply the relative RMSE criterion.}
+\label{tab:frontier}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrlr@{}}
+\toprule
+Suite & Objects & Program & Curve & Kernel & Full & Gain [interval] & Recovered, Program $\to$ Full\\
+\midrule
+Direction &96&1.369&1.213&1.190&\textbf{0.273}&0.917 [0.729, 1.094]&$5\to93$\\
+History &160&0.995&0.682&0.697&\textbf{0.313}&0.383 [0.309, 0.457]&$49\to148$\\
+Recombination &128&1.098&0.767&0.772&\textbf{0.331}&0.442 [0.292, 0.578]&$71\to125$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The direction suite tests unseen formulas within a known geometry. For each object, a new angle mixes two permuted channels. The remaining channel may modulate the result. We initialized the search with 30 directions in coordinate planes and 22 random directions in three dimensions. The angle, channel assignment and mechanism label were hidden. The spatial proposal achieved absolute cosine above 0.99 with the simulated direction on all 96 cases in an offline audit. There were 91 alarms and 85 spatial adoptions. Continuous refinement improved MAE from 0.530 for grid search to 0.273 mm.
+
+Across the three suites, Full improved on Program, Curve, Kernel and the specified one-branch ablation in every primary comparison (Table~\ref{tab:frontier}). The 384 changing objects give a descriptive total of 366 recoveries, compared with 125 for Program and 209 for Kernel. Input changes improved on Curve for 173 objects and hurt five. None of 96 stable controls triggered this extension.
+
+The gains have identifiable sources. For the relative-motion law, a weighted sum over two channels exposes the slip that drives the sensor. Error fell from 2.167 mm with Kernel to 0.441 mm with Full. On two other recombinations the methods agreed exactly. For the light sensor and the speed-change law, Kernel retained an advantage (Figure~\ref{fig:control}). We revisit four earlier benchmarks on fresh objects in Section~\ref{sec:retention}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{outcomes.pdf}
+\caption{Predictive and decision outcomes. (A) Each point compares Full with Kernel on 32 objects. Bars are descriptive pointwise 95\% paired intervals. The two zero differences occur on coupling and mismatch. (B) Mean distance after each decision across 896 simulated episodes on a separate sample. The final decision scores only the first block. The simulator line uses the true response with the same finite candidate sets.}
+\label{fig:control}
+\end{figure*}
+
+\subsection{What survives on earlier benchmarks?}
+\label{sec:retention}
+We froze all predictors and returned to four earlier generators with the same input format. Each supplied 128 new changing objects. All methods saw the same measured histories. This retrospective test includes mechanisms used to build the program library. It measures performance on new instances of familiar problems.
+
+\begin{table}[t]
+\centering\small
+\caption{Return to four earlier suites. Each row covers 32 new groups. MAE in mm. The last column counts recoveries out of 128, from Program to Full.}
+\label{tab:returns}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Suite & Program & Kernel & Full & Recovered\\
+\midrule
+Composition &0.603&0.493&0.264&$94\to126$\\
+Nonlinear &1.209&1.149&1.057&$64\to64$\\
+Hidden state &0.690&0.689&0.690&$86\to86$\\
+Sparse events &0.416&0.416&0.411&$1\to1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Full beat both controls on composition and nonlinear responses under a joint family of eight comparisons (Appendix~\ref{app:retention}). One law explained the entire composition gain. The response averages $c_t|a_t\pm b_t|$ across time. Program and Curve each recovered zero of 32 objects. Full recovered all 32. On the nonlinear suite, lower error left recovery unchanged. Both fatigue and capture remained at zero of 32.
+
+On hidden-state dynamics, every object retained its Program error. Sparse events illustrate why we need both metrics. Only 3,730 of 32,768 test histories had a nonzero response. Predicting zero throughout yielded 0.496 mm MAE. Full reached 0.411 mm but recovered only one object. The 128 stable controls produced no extension alarms.
+
+\subsection{Do the forecasts change the final position?}
+We turn seven response laws into a rolling actuator. On 112 new objects, a planner starts at zero and aims at $+6$ or $-6$ mm. It executes six blocks of three commands. Each block shifts the eight-step buffer and adds the unknown response to position. The planner knows this update and receives the exact position after each executed block. It selects among 16 sampled two-block sequences per decision and never refits its model.
+
+\begin{table}[t]
+\centering\small
+\caption{Six-decision control. Eight episodes per object. Error is mean absolute final distance in mm. Hits are within 1 mm. The final row supplies the simulator to the same planner.}
+\label{tab:control10}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Predictor & Error & Hits / 896 & Rate\\
+\midrule
+Program&1.166&534&59.6\%\\
+Curve&0.901&629&70.2\%\\
+Kernel&0.964&617&68.9\%\\
+\textbf{Full}&\textbf{0.497}&\textbf{809}&\textbf{90.3\%}\\
+\midrule
+Simulator&0.342&843&94.1\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Full reduced terminal error by 0.669 mm [0.546, 0.804] against Program, 0.403 [0.306, 0.514] against Curve and 0.467 [0.317, 0.622] against Kernel. The intervals cover three comparisons and resample 16 groups of seven objects. The light sensor again favored Kernel. These decisions use the updated input model without the cross-object curve library tested above.

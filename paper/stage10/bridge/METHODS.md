@@ -1,0 +1,24 @@
+# Local transduction across contexts
+
+An independent internal designer received the broad transfer question and previous benchmark vocabulary. The designer did not read the learner implementation. This is a synthetic benchmark. It tests whether an empirical, scalar transduction learned from noisy aggregate supervision is callable inside a different response. No external registration is implied.
+
+## Cases and accounting
+
+Call worlds.make(g) for groups 0 through 31 after freezing. Self-tests use only groups 10000 through 10127. Reproducing each group requires NumPy. In each group the source, target and altered lists have the same order of four names. The controls are stable and plain. Use the names and alignment only for reporting. Give the learner only an anonymous collection of learned source functions, without true input assignments, response labels, test scores, source-target matching, role, noise or gains. Shuffle or otherwise anonymize source order before evaluation. Never use the index of an operator as a target hint. Keep the altered condition paired to the corresponding target, not as an additional independent replication. For uncertainty estimates resample whole groups, each with its own random library. Charge source data separately from each target experiment.
+
+Each history contains eight steps of three commands with independent uniform entries from -1 to 1. The ordinary acquisition pool occupies rows 0 to 191, with the first eight ordinary samples available for a mandatory opening. Reserve rows 192 to 207 for independent review, 208 to 463 for ordinary testing and 464 to 511 for higher-amplitude testing. In that last set raise the magnitude to the power 0.55, preserving the sign. The paid observations are contrasts in millimetres with independent Gaussian noise of standard deviation 0.35 times the square root of two. Score against clean expectations. Each object receives a random permutation of raw channels and a signed gain of absolute value uniformly sampled from 4 to 4.9. Source and target have separate input assignments, actions, noise, polarity and gain.
+
+## Local functions
+
+The local function is deterministic conditional on group and family. Two parameters per function are independently sampled from -1 to 1. Center and normalize each raw response with a fixed midpoint quadrature of 4096 points on the unit interval from -1 to 1, independent of any command bank or response measurements. Outside that range use the same expression and constants. The function worlds.curves(g,u) supplies the four local functions on a vector of scalar inputs for evaluator-only audits after fitting. Signs and units can be absorbed into the outer gain. Pure shape agreement alone cannot ensure correct offset or scale in another computation.
+
+For independent channels a and b, define D as the sequence of seven successive differences of a. A source uses the time mean of f on a single channel scaled by sqrt(8). Targets use the identical function in a different location, as follows.
+
+- Wave is a phase-shifted, frequency-dependent oscillatory response with a smaller higher harmonic and a tilt. Travel of a from start to end multiplies the time mean of f(b). Unit factor sqrt(12).
+- Snap is a localized derivative of a Gaussian with varying center and width. Mean preload a multiplies f of the terminal b. Unit factor sqrt(24).
+- Notch is a smooth local depression in a tilted response. Average D squared times the contemporaneous f(b), using steps two to eight. Unit factor sqrt(105/16).
+- Relay is a smooth pair of saturating transitions at varying locations. Average f(D) times the contemporaneous b over steps two to eight. Unit factor sqrt(21). D can extend to -2 and 2, so this condition also measures extrapolation beyond the source command range. About one-quarter of ordinary increments exceed unit magnitude.
+
+Altered responses use the exact same actions, measurements' noise, external structure and gains as the corresponding targets. They substitute separately sampled functions outside the source collection, respectively a faster oscillation, a symmetric soft threshold about an offset, a damped sinusoid and an asymmetric rise and fall. Only the replaced function changes. An altered function may still resemble a source over a finite range. Negative transfer should be measured against independent learning on the same altered object. Stable has no true response. Plain uses a standard preload, the mean of a times terminal b, with unit factor sqrt(72). Choices of unit factors use input moments or fixed analytical approximations, never observed test statistics.
+
+The placement of each family in the external computation is fixed. Results compare joint family-and-placement conditions and do not separately identify the effects of curve and placement. Comparing source and target budgets or testing different learning policies is left to the main protocol.

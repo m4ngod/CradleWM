@@ -1,0 +1,65 @@
+\section{Learning how an apparatus uses a component}\label{app:twelve}
+
+The same component can drive a pointer or advance a screw. We separate its calibrated response $F$ from the program $R[F]$ that calls it. Replacing $F$ while holding $R$ fixed tests whether the new numerical operation matters. Replacing $R$ while retaining $F$ tests whether the demonstrations taught a useful way to call it.
+
+\paragraph{Measurements.}
+Each of 16 groups contains eight demonstration components, four held-out nonlinear components, a linear control and a zero control. Two apparatuses per group each use a common rule across components. A third generates unrelated responses. Each history has eight steps and three channels in $[-1,1]$. Two known terminal dials calibrate $F$. For each demonstration we spend 48 fitting and 16 review measurements on calibration, then 48 measurements per apparatus. This costs $8(64+48)=896$ readings for one apparatus, with the calibrations shared across apparatuses. Each new component costs another 64 shared readings and each use costs 48 fitting and 16 review readings. Noise has standard deviation $0.35\sqrt{2}$ mm. We evaluate on 256 fresh noiseless histories per use. The main sample comprises $16\times4\times2=128$ component--apparatus pairs per trial.
+
+\paragraph{Installing an operation.}
+Leave-one-out error selects a smooth response on one dial, an additive response, a joint response or a mixture. We interpolate a $33\times33$ grid. To replace the stage 11 expression, the candidate must reduce calibration review MAE by more than both 10\% and 0.05 mm, retain a positive advantage after dropping its largest gain and pass signal and grid-difference checks. Each group starts with an empty library. In trial F, 36 of 64 new nonlinear components acquired an operation. Across all 64, calibration test MAE fell from 0.467 to 0.245 mm. One of 16 linear components and no zero component acquired one.
+
+\paragraph{Learning the caller.}
+We fit candidates on six demonstrations, select structure on two more, refit the readout on all eight and freeze the program before calibrating any new component. Only a final gain and offset adapt to the new use. The paired kernel receives the same eight demonstration pairs and can fit each surface with all 64 source readings. It selects up to 14 of 2,271 historical features, then fits a target residual kernel. Each method submits one forecast for review against the same stage 10 fallback. Compute varies. Stage 11 and the enumerative HOUDINI adaptation lack this archive. Their transfer arms have one source component. The cold HOUDINI arm fits only the target.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Reviewed test MAE in mm. Old $F$ replaces the applied component alone. Cold $R$ fits the current caller family from target data alone. H is the cold HOUDINI adaptation. Differences subtract the paired kernel from CWM.}
+\label{tab:twelve-error}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Trial & Apparatuses & CWM & Old $F$ & Cold $R$ & H & Paired & Difference [interval]\\
+\midrule
+A & Servo, flexure &0.975&1.040&1.109&1.042&1.002&$-0.027$ [$-0.077$, 0.023]\\
+C & Same families &0.384&0.551&0.631&1.064&1.000&$-0.616$ [$-0.697$, $-0.553$]\\
+D & Screw, gauge &0.730&0.872&1.022&1.103&0.627&0.103 [0.065, 0.135]\\
+E & Same families &0.440&0.660&0.726&1.153&0.685&$-0.245$ [$-0.328$, $-0.161$]\\
+F & Slot, diaphragm &0.487&0.637&0.557&1.253&0.582&$-0.095$ [$-0.119$, $-0.070$]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Which designs were new?}
+In A, D and F a separate agent designed apparatuses after the learner freeze. C and E use new draws of disclosed mechanisms. The four held-out component families recur across trials. In A, residual search over 1,548 initial call sites produced 43 rule successes on the servo and one on the flexure. We then allowed learned channel projections and temporal filters. On the same C samples the original caller scored 0.971 mm. On D the new caller lost to the paired kernel in 15 of 16 groups. The gauge accounted for most of the deficit (1.125 versus 0.898 mm).
+
+\paragraph{Ordering readings.}
+After D we introduced optional sorting. The model learns input modulation and eight rank weights. Sorting requires over 10\% lower mean squared error and over 0.05 mm lower RMSE on the two validation components. All 16 E gauges selected sorting. Mean weights at the two extremes were 0.979 and 1.019. Each interior mean had magnitude below 0.040. Gauge MAE fell from 1.147 to 0.491 mm. No E screw or F primary apparatus selected sorting. On F, before any target fitting or review, CWM and the paired kernel scored 0.490 and 0.551 mm.
+
+\paragraph{Attributing gains.}
+We count a pair only after adoption and a reduction of at least 10\% and 0.05 mm in test MAE relative to the best member of the indicated set. The rule set ($R$) contains direct binding, cold search over the original sites, shuffled demonstrations, rewired inputs, stage 11 automatic search and its transferred edit. The operation set ($P$) substitutes the old expression, a single-input or additive fit, or another component. Strict adds the paired kernel and cold HOUDINI to both sets. The ten primary mean comparisons use $R$, $P$ and the paired kernel. We resample 16 whole groups 20,000 times per trial, using two-sided 95\% percentile intervals with Bonferroni correction within each family. C, E and F satisfy the joint criterion of ten negative upper endpoints and at least 32 strict pairs.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Gains per 128 pairs and separate operational decisions. Extended adds four comparisons to Strict. The last two columns give the number accepted and the MAE under a tighter review rule. B tests retrieval on A.}
+\label{tab:twelve-count}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Trial & Adopted & $R$ & $P$ & Both & Strict & Extended & Wins of 10 & Accepted & MAE (mm)\\
+\midrule
+A &52&44&24&22&13&---&9&---&---\\
+C &120&120&61&61&58&32&10&96&0.538\\
+D &88&76&44&42&12&0&9&59&0.888\\
+E &110&107&53&52&39&15&10&69&0.769\\
+F &97&92&52&51&39&0&10&45&0.891\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Additional comparisons.}
+All four-way families include the preceding compiler and current cold search. C and D add fixed input coordinates and a kernel given the learned frame. E adds the same weights without sorting and the paired kernel, with inference restricted to the gauge. F adds the unsorted version and the kernel given the frame. In F the preceding compiler and unsorted version both tie CWM, so no pair clears the extended margin. Against the other two controls the mean differences are $-0.070$ [$-0.102$, $-0.037$] and $-0.097$ [$-0.121$, $-0.073$] mm.
+
+\paragraph{Review and reuse.}
+The tighter rule demands both margins on 16 review readings against the incumbent and five alternatives (direct, both cold searches, shuffled and rewired). F admitted 45 pairs, of which 32 retained the margin against those reviewed alternatives on test data. We also required two approvals among the first three new components before storing a rule. In F, 12 of 32 rules qualified. On the fourth component nine met $R$ and three met Strict under ordinary review. Tighter review allowed three uses, all meeting $R$ and one meeting Strict. No unrelated rule entered storage. We set this retention test before F and replayed earlier cohorts retrospectively.
+
+\paragraph{Anonymous retrieval.}
+Trial B hides the pairing among 12 calibrated components and two frozen callers. With eight noisy probes from 192 histories, disagreement sampling identified both indices in 81/128 cases versus 78 for the first eight probes. On 256 independent histories the MAE difference was $-0.056$ [$-0.118$, $-0.004$] mm. In the descriptive F replay, identification reached 127 versus 123, but the interval included zero. Removing the true component raised MAE from 0.494 to 2.093 mm.

@@ -1,0 +1,21 @@
+\section{What a pair of histories reveals}\label{sec:pair}
+Let $f(h)$ denote the expected response after history $h$ and a fixed continuation. Experiment $i$ returns two readings
+\begin{equation}
+ Y_i^\pm=f(h_i^\pm)+b_i+\epsilon_i^\pm .
+\label{eq:instrument}
+\end{equation}
+The two histories match on designated visible quantities. The target for new histories $h,g$ is $f(h)-f(g)$. An encoder that maps the histories to a common state must predict zero contrast under a deterministic readout. Independent side errors have variance $\sigma^2$. The shared offset $b_i$ cancels in each difference, even if it depends on the pair.
+
+\subsection{Testing three explanations}
+Write a history as $(p,a,b)$ with an earlier prefix $p$ and two recent actions $a,b$. The initial model assumes a score $u(a)+v(b)$. We test three restrictions separately. Multiple tests can fire on one object.
+
+\paragraph{Memory (M).} Compare $(p,a,b)$ and $(p',a,b)$. A nonzero expected contrast establishes that predicting this response requires information from before the last two actions.
+
+\paragraph{Expression (E).} Hold the prefix fixed and cross two values of each recent action. With $F_{ab}=f(p,a,b)$, form
+\[
+ D_E=(F_{ab}-F_{ab'})-(F_{a'b}-F_{a'b'}).
+\]
+Every additive rule cancels. On a complete grid, vanishing of all such contrasts is sufficient for additivity since $F_{ab}=F_{ab_0}+F_{a_0b}-F_{a_0b_0}$. This contrast isolates interactions even when the individual action effects are poorly estimated.
+
+\paragraph{Observation (O).} Repeat a history with a different partner. The response of a repeatable object cancels, leaving $b_i-b_j+\epsilon_i(h)-\epsilon_j(h)$. Stable resets isolate changes in the instrument. With a deterministic bias $r(h)$ tied to each history, the data identify the sum $f+r$. Separating the two terms requires another source of evidence.
+

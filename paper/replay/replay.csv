@@ -1,0 +1,5 @@
+policy,mechanism,n,adoptions,cold,warm,better,worse
+target,target,128,47,0.462705873,0.393314387,45,2
+target,altered,128,1,0.571981893,0.575985117,0,1
+altered,target,128,49,0.398202316,0.324200998,46,3
+altered,altered,128,1,0.556957626,0.55331315,1,0

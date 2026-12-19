@@ -1,0 +1,287 @@
+\input{history5}
+\section{Separating the continuous predictor from the experiment selector}
+\label{sec:brakes}
+We evaluated the first continuous predictor on the original objects from the previous preprint and on two independent draws. These comparisons preceded the addition of bounded memory and the frozen evaluation in Table~\ref{tab:motion}.
+\subsection{Cohorts and comparison models}
+Each cohort contains 12 independently randomized design pools, with 32 objects per pool from each of four brake families and from each of two visible-state control families. The four families store filtered speed in two reservoirs, rectify velocity changes, accumulate a periodic phase, or integrate squared speed in a spatial window. Their internal response is latched at release. Each object has 20 held-out cosine pairs at the design release state and 20 spline pairs at varied releases. This shift changes both the path generator and release condition. We average absolute errors over both strata, including every case in which the incumbent remains in use.
+
+The designers knew the initial cohort from earlier work. Before scoring the revised estimator we fixed its code, original support sequence, review rule and comparison criteria. We replicated the experiment with the same estimator and mechanisms on two fresh draws of commands, objects and noise. The four brake families are excluded from neural pretraining. We report paired 95\% percentile intervals using 20,000 resamples of complete design pools, conditional on the families and trained weights. Intervals are unadjusted.
+
+Our trajectory JEPA baseline learns to predict an embedding of future displacements from a path and its within-object context. It uses auxiliary reconstruction and prediction losses. Both systems use at most 32 paths per encounter. CWM reads at most 32 scalar responses. The trajectory model reads $8+16\times12+8=208$ because each support path has 12 observations. We also compare both systems using identical single-endpoint information. Here JEPA denotes the trajectory predictor trained for this task. It applies the joint-embedding principle of image and video models \citep{ijepa,vjepa2} to displacement traces.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mean absolute travel error in mm. Each column covers 1,536 simulated memory objects. The last two columns use new seeds. The initial continuous reader uses the original adaptive support.}
+\label{tab:cohorts}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Original & Rep.~1 & Rep.~2\\
+\midrule
+Trajectory JEPA &4.390&4.394&4.497\\
+CWM 1.0 &3.517&3.530&3.703\\
+CWM 1.0, fixed design &3.489&3.530&3.685\\
+Waveform GP &3.673&3.697&3.816\\
+CWM, fixed design &2.442&2.480&2.477\\
+CWM, JEPA design &2.334&2.367&2.362\\
+\textbf{CWM, continuous} &\textbf{2.413}&\textbf{2.415}&\textbf{2.484}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Where the improvement comes from}
+\input{benefit}
+The continuous protocol improved on CWM 1.0 by 1.104 mm [0.994, 1.210] and on its strong fixed-design variant by 1.076 mm [0.928, 1.220] in the original cohort. Both intervals remained positive in both replications (Table~\ref{tab:cohorts}). It improved on both references in both release strata in all three cohorts and accepted no update on 2,304 controls. It adopted 1,379, 1,364 and 1,345 proposals among the 1,536 memory objects per cohort. The comparison with trajectory JEPA gives a 45.0\% reduction in the original cohort and 45.0\% and 44.8\% on the two replications.
+
+\begin{table}[htbp]
+\centering\small
+\caption{What changes at fixed experimental cost? Original cohort, mm. The last column is the paired difference from the continuous model. A negative difference favors the alternative.}
+\label{tab:ablate}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Reader & MAE & Difference [95\% CI]\\
+\midrule
+Short window &5.949&3.536 [3.323, 3.740]\\
+Short and additive &3.702&1.289 [1.195, 1.388]\\
+Waveform GP &3.673&1.260 [1.172, 1.350]\\
+GRU with both channels &4.219&1.806 [1.599, 2.021]\\
+JEPA with both channels &4.382&1.969 [1.763, 2.192]\\
+Differences only &3.095&0.682 [0.610, 0.754]\\
+Assume zero drift &2.403&$-$0.010 [$-$0.034, 0.013]\\
+Continuous model &2.413&Reference\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Same paths and readings.}
+First replace the recurrent reader with the new kernel library while discarding the levels. Error falls by 0.422 mm [0.334, 0.520]. Retaining the levels lowers it by a further 0.682 mm [0.610, 0.754]. In this order of substitution, the levels account for roughly 62\% of the improvement. Under stable measurements, setting $\tau=0$ gives similar accuracy (Table~\ref{tab:ablate}).
+
+\paragraph{Which representation?}
+With the observation model, support paths, both endpoints and review rule held fixed, the continuous CWM features yield lower error on these brakes than the frozen GRU and JEPA features. The phase clutch contributes about 79\% of the improvement over CWM 1.0 across the four equally weighted families. It has a periodic response to residence time near a preferred speed. The nonlinear occupancy features are well suited to this structure. On the two-reservoir and thermal-stripe families a generic waveform GP has slightly smaller error (Appendix~\ref{app:details}).
+
+\paragraph{Exchanging experiments.}
+Using the JEPA selector for CWM yields 2.334 mm, while the trajectory JEPA on CWM's pairs yields 4.721 mm. Averaging the two orders of exchanging selector and predictor assigns $+2.182$ mm [2.081, 2.295] of the 1.977 mm advantage to the prediction pipeline and $-0.205$ mm [$-0.337,-0.087$] to selection. The pipeline includes the representation, response format and resulting review decisions. The JEPA selector also improves the continuous reader on both new draws. Against the fixed design, the CWM selector yields lower error on the original cohort and first replication and slightly higher error on the second.
+
+\subsection{A contact that evolves after release}
+We next use 384 simulated contacts governed by a Dahl friction law \citep{dahlorig,dahl}. A moving belt makes relative slip reverse during preparation. The internal friction state continues changing during coast, unlike the four brakes. The design and shifted strata give markedly different rankings.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Evolving contact. The shifted test changes the release and input distribution. All values are MAE in mm.}
+\label{tab:contact}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method&Design&Shifted&All\\
+\midrule
+Trajectory JEPA&9.732&\textbf{2.415}&6.073\\
+CWM 1.0&4.931&3.214&4.073\\
+CWM, continuous&2.981&3.054&3.018\\
+Waveform GP&3.870&3.603&3.736\\
+GRU with both channels&2.200&3.023&2.612\\
+JEPA with both channels&\textbf{2.181}&2.927&\textbf{2.554}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The continuous reader improves on its predecessor by 1.055 mm [0.682, 1.518] overall. Trajectory JEPA achieves the lowest shifted error. Transferring the two-channel observation model to JEPA features yields the lowest overall error, improving on continuous CWM by 0.463 mm [0.083, 0.839]. The strongest combination thus depends on the release condition.
+
+
+
+\section{Fixed-label diagnostic study}
+\label{app:tests}
+The following tests, bounds and results apply to the earlier K/L design. That study allowed 32 pairs per object and froze its diagnosis before spending the final two pairs. Section~\ref{sec:allocate} changes both decisions.
+\subsection{Designing the tests}
+Each action is one of four smooth nine-sample commands of equal integral and matched terminal values. A four-interval ramp precedes the four actions. All $4^4$ histories are partitioned before measurements. We reserve 32 ordinary test pairs and 24 pairs formed from six prefix comparisons crossed with four continuations. The remaining 144 histories form the investigation and fitting pool.
+
+We first measure 20 diverse pairs. A ridge probe scores each word using four position-specific one-hot vectors and a joint feature of the last two actions. The probe ranks admissible prefix swaps and rectangles by predicted absolute contrast, with a penalty for reuse. We favor distinct suffixes for M and distinct prefixes for E. Four pairs test M. Four more form two E rectangles. Two pairs rearrange four preassigned anchors to test O. Anchor identity is fixed before measuring the pilot responses.
+
+For Gaussian side noise, standardize each M difference by $\sqrt{2}\sigma$, each E rectangle by $2\sigma$, and each O repeat by $\sqrt{2}\sigma$. Let $T_j$ be the sum of squared standardized contrasts for $j\in\{M,E,O\}$. The respective thresholds are 12.2, 8.2 and 12.2. Record every exceedance. The largest ratio $T_j/c_j$ above one selects two further pairs, giving two more prefix swaps, one rectangle, or four re-paired anchors. When all tests pass, request more coverage. These last two pairs adjust the predictor and leave the recorded first-pass labels unchanged.
+
+\subsection{What an adaptive test identifies}
+\textbf{Proposition A (first-pass error).}
+Under independent Gaussian side errors of known scale, the probability of at least one spurious detection on a completely null object is at most 0.04843. The pilot can rank M and E tests using arbitrary functions of its observations.
+
+\emph{Proof.} Conditional on the pilot, each fresh M contrast has independent standardized Gaussian noise. The same statement holds for the two E rectangles, each using four fresh readings. Under the respective nulls, the two statistics have $\chi^2_4$ and $\chi^2_2$ distributions. The O test reuses noisy pilot anchors. Marginally, the four repeat differences involve disjoint errors at preassigned positions, so its null statistic is $\chi^2_4$. We require no independence across tests. Summing their three tail probabilities gives
+\[
+2e^{-6.1}(1+6.1)+e^{-4.1}<0.04843 .
+\]
+The bound covers the first pass. We interpret follow-up statistics descriptively because the choice of question can depend on earlier anchor readings. \hfill$\square$
+
+\textbf{Proposition B (design and power).}
+Consider a chosen M or E panel with $k$ independent contrasts, true effects $\mu_j$ and noise standard deviations $s_j$. Set $\lambda=\sum_j(\mu_j/s_j)^2$. At cutoff $c$, the miss probability is at most $\Phi(\sqrt{c}-\sqrt{\lambda})$ for $\lambda>0$.
+
+\emph{Proof.} Conditional on the pilot, the standardized vector is $Z+\nu$ with $Z\sim N(0,I)$ and $\|\nu\|^2=\lambda$. The event $\|Z+\nu\|\le\sqrt{c}$ implies that its projection on $\nu/\|\nu\|$ is at most $\sqrt{c}$. The projected noise is standard normal. \hfill$\square$
+
+For $k$ repetitions of an effect of magnitude $d$ with noise scale $s$, a sufficient condition for miss probability at most $\beta<1/2$ is
+\[
+ k(d/s)^2\ge(\sqrt{c}+\Phi^{-1}(1-\beta))^2 .
+\]
+At a fixed panel size the bound favors large standardized effects. Pilot coverage therefore matters. A pilot that misses the informative region can systematically underrank its contrasts.
+
+\paragraph{An observational limit.}
+Suppose the instrument can instead add an arbitrary reproducible bias $r(h)$ to an individual history. A world with physical response $f+r$ and an unbiased instrument gives exactly the same observations as one with response $f$ and sensor bias $r$. Induction over adaptive queries preserves equality of the transcript distributions. With equal prior odds, no decision based on the transcript can distinguish the two worlds with probability above one half. Separating physical response from sensor bias requires a second calibrated measurement or a restriction on $r$. The diagnostic labels identify which observable restrictions the data violate.
+
+
+\label{sec:diagnosis}
+\subsection{Factorial interventions}
+We generate all eight combinations of M, E and O, including intact objects. A remote component responds to the earlier prefix. A local component is a centered interaction table over the last two actions. Observation distortion is common to each pair and can depend on the two commands. We toggle each component independently and hide the intervention flags and simulator parameters from the learner.
+
+Two draws, K and L, each contain 12 independent action pools, eight conditions and six objects per condition per pool. A fixed comparison uses the same 20 initial pairs, selects eligible tests for coverage without estimated effects, and spends the final two pairs on coverage. Exact recovery requires every binary decision to be correct. Recording the flags before the final two pairs isolates the effect of first-pass design on exact recovery. Prediction scores also reflect the follow-up choice.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Diagnostic accuracy in percent. M, E and O are balanced accuracies. Exact requires the complete set. Optical repeats the experiment on new objects using a simulated imaging sensor.}
+\label{tab:diag}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Draw & M & E & O & Exact & Fixed exact\\
+\midrule
+K &99.1&98.6&97.2&95.0&85.4\\
+L &99.1&98.8&97.4&95.3&83.5\\
+Pooled &99.1&98.7&97.3&95.1&84.5\\
+Optical &99.3&98.8&98.8&96.9&86.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+CWM identifies the complete set of violations on 1,096 of 1,152 objects, compared with 973 for fixed tests. The improvement is 9.5 percentage points [6.3, 13.2] in K and 11.8 [7.3, 16.8] in L. The primary requirements were balanced accuracy above 80\% for each restriction and an observed alarm rate below 10\% on intact objects in each draw. False alarms occur on 6 of 72 intact objects in K and 4 of 72 in L. The pooled false alarm rate is 6.9\% [3.5, 11.1] across the intact objects. Proposition A bounds its repeated-sampling probability under the Gaussian model.
+
+\paragraph{One investigation.}
+Consider the first object in the all-active condition of the first pool in K. We write each command as its symbol index. The histories $0210$ and $1110$ share a suffix. Their different prefixes produce an observed contrast of $-8.58$ sensor units. On a new prefix the comparison $2120$ versus $2121$ gives $4.34$, whereas $2130$ versus $2131$ gives $-16.43$. The last action has reversed its effect. One repeated anchor moves by $8.59$ units. All three tests fire. The interaction statistic is the largest relative to its cutoff. CWM therefore selects another rectangle from the available test designs. The last two pairs confirm that the interaction recurs.
+
+\paragraph{An optical instrument.}
+In a third draw we test the original thresholds under non-Gaussian errors from a simulated eight-bit image of two phase tracks. A fixed Fourier decoder converts 2,048 pixels per reading into a scalar displacement between tracks for CWM. Calibration over 26,624 frames gives an RMSE of 0.348 units. CWM identifies the complete set of violations in 558/576 cases, compared with 497/576 for the fixed design.
+
+\subsection{Prediction after diagnosis}
+A second evaluation covers ten systems with unknown memory and interaction structure. The last two, an elastic mount and an orientation sensor, were supplied separately. The learner designer first inspected them after locking the study code. We independently induce pair-common offsets on half the objects in each system, giving ground truth for O alone. CWM detects O with 98.5\% balanced accuracy across 1,440 objects.
+
+Across heterogeneous systems we divide each family's MAE by its own mean absolute true contrast and average the ratios equally. Always predicting zero scores one. Models train on four actions. We test 32 ordinary pairs, 24 pairs sharing continuations, and 24 each at six and eight actions. Longer tests also change duration and total input.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Normalized prediction error on the K/L draws. Lower is better. The first column averages the eight controlled conditions. The remaining columns cover ten systems. The final two columns extrapolate from four actions.}
+\label{tab:diagpred}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Controlled & Four & Six & Eight\\
+\midrule
+Local additive &0.654&0.843&0.898&0.940\\
+Attention, coverage &0.187&0.277&0.529&0.596\\
+Attention, targeted &0.202&0.283&0.535&0.601\\
+Prior protocol &0.197&0.250&0.512&0.573\\
+Fixed tests &0.114&0.278&0.504&0.565\\
+CWM, diagnostic &0.120&0.276&0.498&0.562\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The attention comparator has 1.315 million parameters. We trained it on 614,400 independent synthetic episodes. It receives the symbols and both scalar readings. CWM also sees the continuous commands underlying the symbols. We report the neural model on both the targeted pairs and the preceding coverage design. The earlier protocol uses 24 diverse pairs and eight review pairs to decide whether to retain levels before refitting on all 32 pairs.
+
+\paragraph{The cost of targeted tests.}
+The diagnostic model reduces prediction error on the controlled block. On the ten systems it misses the original improvement criterion. Ordinary error rises by 0.027 [0.017, 0.037] in K and 0.024 [0.017, 0.032] in L relative to the earlier protocol. The prediction differences between fixed and adaptive tests remain unresolved in both draws. CWM deliberately repeats inputs, covering 49--60 distinct histories in 64 executions. These repeats trade coverage of other histories for evidence about a specific restriction.
+
+\paragraph{Recovering information from drifting measurements.}
+The initial O policy discards all levels when repeatability fails. To preserve information in the means after an alarm, we replaced this switch with drift averaging after K/L, retained the older feature library and added separate two-action blocks. We kept the experiments unchanged and drew two further cohorts M and N from the same generators. The revised reader reduces ten-system error from 0.269 to 0.248. The paired reductions are 0.0209 [0.0137, 0.0282] and 0.0217 [0.0177, 0.0259]. The earlier coverage protocol gives the lowest error at 0.237. The revised reader scores 0.2483 with diagnostic weighting removed and 0.2478 with it enabled. Most of the gain survives this ablation, directing our next experiment toward the allocation of observations.
+
+
+\section{Experimental specification}
+\label{app:details}
+\subsection{Continuous protocol}
+The experimental unit is a resettable object. The warm-up regresses terminal travel on an intercept, release position and release speed on eight paths. If the residual sum of squares divided by $\sigma^2$ is at most 15.09, keep the zero-contrast incumbent and stop. Otherwise, each new path starts from reset. Within a pair the position at release is the trapezoidal integral of velocity. The supported release is 0.48 m at 0.60 m/s. Shifted queries span 0.31--0.66 m and 0.35--0.85 m/s. The predictor evaluates each query independently of the other query responses.
+
+\paragraph{Acquisition.}
+Let $s$ and $d$ be interval speed and velocity increment. Construct six inputs from $s$, four thresholds $0.72\max(0,s-u)$ with $u\in\{0.32,0.64,0.96,1.28\}$, and $1.2|d|$. Subtract paired features to obtain $X_i\in\R^{40\times 6}$. With first and second time differences $D_1,D_2$, use the two kernels
+\[
+ C=(I+16D_1^\top D_1+32D_2^\top D_2)^{-1},\quad
+ G_{ij}=\operatorname{tr}(X_i^\top C X_j),\quad K_{ij}=\operatorname{tr}(X_i^\top X_j).
+\]
+Choose the largest diagonal of $G$ first. On later queries let $U$ be the indices already observed. Fit two kernel ridge regressions with penalty 0.12 on their signed differences. With $a_i$ the squared disagreement and $v_i=\max(0,G_{ii}-G_{iU}(G_{UU}+0.12I)^{-1}G_{Ui})$, select the unused pair maximizing
+\[
+ v_i/(\max_j v_j+10^{-10})+0.24a_i/(\max_j a_j+0.25).
+\]
+The maxima include all 256 pairs. Feeding zero responses produces the fixed coverage design. Only the selector uses the six features above. The continuous reader receives both readings and the original 41 samples per path. The original CWM 1.0 used the same selection and a comparison between a scalar decay and a one-to-three-dimensional realization fitted to the differences.
+
+\paragraph{Continuous candidate set.}
+The short group retains the last eight intervals of $s$, $|d|$ or their concatenation. The full group includes the complete traces, low cosine modes, and time filters with coefficients $\rho^j(1+j)^k$ at lag $j$, with $\rho\in\{0.52,0.73,0.85,0.92,0.965,1\}$ and $k\in\{0,1\}$. It applies them separately or jointly to speed and absolute velocity changes. Nonlinear alternatives include soft saturation, second moments, positive-part responses and time spent around support-derived quantiles of speed and absolute increments. Occupancies use 12 knots at quantiles from 0.05 to 0.95, bandwidth 0.12 times their range, and retention 0.9 or 1. Linear similarities of these features are augmented on selected representations by Gaussian similarities with rates 0.125 and 1. We compute all norms and knots from training data alone. The waveform comparison uses a linear kernel, a quadratic kernel and six Gaussian rates, 0.01, 0.1, 0.3, 1, 3 and 10.
+
+The prior grids are uniform over $\alpha\in\{0\}\cup\{0.12\cdot2^i:i=0,\ldots,9\}$ and $\tau\in\{0,0.35,1,3,10,30,100\}$. The signed difference of two predictions is invariant to a global constant because $T\mathbf{1}=0$. The pure difference reader is also invariant to an arbitrary pair-specific common offset. In the full continuous protocol, conditioning on the alarm, the adaptive selection sequence remains invariant under common offsets on later pairs because only differences enter selection. Pair-specific shifts can change the fitted full reader and its adoption decision through the level channel. We separately checked invariance to a global shift and the stronger invariance of the difference ablation.
+
+\paragraph{Bounded extension in Table~\ref{tab:motion}.}
+The clipped states use $a\in\{.04,.07,.11,.15,.20,.26,.34,.45,.60\}$, initialized at zero. For input $x$ normalized by support root mean square, an accumulator uses $r=(1+\lambda |x|)^{-1}$ and $z_t=rz_{t-1}+(1-r)\tanh(4x)$, with $\lambda\in\{.03,.075,.16,.32,.64,1.28\}$. Inputs are centered speed, signed increment and centered absolute increment. Oscillators sum centered speed with lag coefficients $(\rho e^{i\omega})^j$ for $\rho\in\{.82,.91,.968\}$ and $\omega\in\{.12,.24,.36,.48,.62,.85,1.18\}$ radians per sample. Both real and imaginary parts are used. Grouped linear kernels on the added features keep equal total prior mass per group. Validation uses familiar blocks 54811--54822, latched seed 80376423 and contact seed 91653251. The three comparisons in each of the three primary domains use whole-pool percentile intervals with tail probability $.025/9$ on each side. Ablations and the two-law challenge are exploratory.
+
+\paragraph{Training and measurement parity.}
+The trajectory comparison uses three independently initialized 3,209-parameter models. A 24-unit GRU encodes interval speed, signed increment and its absolute value. A linear layer gives 16 path features. Ridge regression on their paired differences predicts an eight-dimensional embedding of a 12-sample response trajectory. A 12--32--8 network encodes this target and a linear layer decodes it. The losses include an endpoint smooth absolute loss, a trajectory loss, embedding and reconstruction losses, and a characteristic-function penalty. Each network uses 1,152 pretraining objects with 24 pairs each. Training samples eight support pairs and four queries per episode. AdamW runs for 560 steps with batches of 56, cosine learning rate decay from 0.005 to 0.00025, weight decay 0.002 and gradient norm limit 1. The pretraining generators use speed, spatial pattern, filtered speed, binding, resonant and hysteretic mechanisms. The three training seeds are 17, 31 and 59. The endpoint GRU ensemble uses scalar target supervision. For the common-readout comparisons we average each ensemble's three feature Gram matrices, then fit the same two-channel observation model with the same 16 scalar support readings. This comparison varies the reader at inference with the pretrained feature maps held fixed.
+
+
+\section{Evidence by mechanism and acquisition policy}
+\begin{table}[htbp]
+\centering\small
+\caption{Original cohort, mean absolute error in mm. Each row includes 384 objects. The last column is the paired reduction relative to the earlier model. Per-family analyses are descriptive.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Brake & CWM 1.0 & Trajectory JEPA & Waveform GP & Continuous CWM & Reduction [95\% CI]\\
+\midrule
+Twin reservoir &1.210&2.829&0.881&0.929&0.281 [0.136, 0.457]\\
+Rectifier &1.059&2.679&2.619&0.773&0.286 [0.089, 0.480]\\
+Phase clutch &9.362&9.609&9.327&5.865&3.496 [3.180, 3.907]\\
+Thermal stripe &2.437&2.444&1.864&2.085&0.352 [0.224, 0.470]\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{Same and varied release conditions in three draws of the brake benchmark. The six columns share the same underlying four mechanism families.}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Original}&\multicolumn{2}{c}{Replication 1}&\multicolumn{2}{c}{Replication 2}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Reader & Same & Varied & Same & Varied & Same & Varied\\
+\midrule
+Zero &7.943&4.698&7.854&4.597&8.077&4.653\\
+Trajectory JEPA &4.849&3.931&4.886&3.902&5.059&3.934\\
+CWM 1.0 &3.467&3.566&3.519&3.540&3.811&3.594\\
+Fixed design, CWM 1.0 &3.446&3.533&3.540&3.521&3.808&3.562\\
+Differences only, new library &2.882&3.308&2.889&3.249&3.011&3.254\\
+Continuous CWM &1.946&2.880&1.974&2.855&2.114&2.854\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Separating measurement from design.}
+For a selector $s$ and reader $r$ write their deployment error as $L(s,r)$, with $C$ and $J$ indicating CWM and the trajectory model. Exchanging the selector first changes the error by $L(J,J)-L(C,J)$. Exchanging it last changes the error by $L(J,C)-L(C,C)$. Their average gives the reported selection contribution. The remaining difference between the two diagonal cells is the prediction contribution. Each contribution measures the change for this pair of alternatives, including the effect of accepting or rejecting proposals.
+
+\paragraph{Distribution shift.}
+The original three brake cohorts use a bounded internal quantity at release to set the braking force throughout the coast. In the Dahl experiment a moving belt at 0.60 m/s drives the contact. The characteristic distance is log-uniform between 0.020 and 0.080 m. Relative slip can change sign, and friction continues to evolve during the 240 ms observation period. On the varied releases trajectory JEPA improves on continuous CWM by 0.639 mm [0.526, 0.753]. A fixed release speed leaves an ambiguity. Adding $(u(h)-u_0)r(h)$ to any score preserves all predictions at design speed $u_0$ and allows arbitrary changes in contrast at another speed. Here $r$ can be chosen to vanish on the finitely many warm-up paths as well.
+
+\paragraph{Replication.}
+For the continuous study we used seeds 74621033, 18439617 and 37120591, with 8704651 for the contact cohort. The within-cohort pool bootstrap uses the seed plus one. The first cohort and the contacts are known benchmarks. All continuous candidates were fixed before opening independent review responses in the replay. Reconstructing the original two readings from the simulator and its recorded noise stream reproduced the earlier chosen histories, decisions and deployed forecasts. The two later cohorts rerun acquisition with the same neural weights and fresh objects. Our team implemented the brake equations separately and reproduced all three sets of aggregate errors to within $2\times 10^{-14}$ mm. A second covariance calculation integrating out an unknown intercept agrees with the centered-level calculation on synthetic inputs to within $2\times10^{-13}$.
+
+
+\section{Design and evaluation of the fixed-label study}
+\paragraph{Generating controlled violations.}
+Draw independent standardized four-entry vectors for the most recent and penultimate actions. Their respective gains are uniform on $[1,3]$ and $[0.6,2]$. The M component is a further vector indexed by earlier actions, accumulated with geometric decay in $[0.53,0.95]$. A subset uses a saturating transform. The E component is a two-way table with row and column means removed, constructed from a Gaussian matrix or an outer product. Both M and E receive gains in $[0.65,3.3]$. All eight on/off combinations with O have equal weight. When O is present, a trial has a common Gaussian shift of standard deviation 2.5 or an input-dependent shift derived from a random projection of both paths with independent noise. All side errors have standard deviation 0.35 except in the optical experiment. These amplitude ranges define the recovery experiment.
+
+\paragraph{Selecting inputs.}
+Choose 20 pairs greedily by variance over position indicators and adjacent products. The ridge penalty is 0.22 and the last-two-action feature scale is 0.85. Divide absolute pilot effects by the larger of the candidate maximum and 0.9. Subtract 0.20 per reused pilot history. Prefer distinct suffixes for M and prefixes for E, relaxing overlap constraints to fill the panel. Fixed tests omit the effect term. O re-pairs the left histories from pilot pairs 1--4, then 5--8 if selected. All readings enter refitting.
+
+\paragraph{Follow-up outcomes.}
+On K/L the follow-up statistic passed in 383/387 prefix tests, 409/416 interactions and 202/208 anchor checks. The respective cutoffs on squared standardized contrasts were 5.992, 3.842 and 9.489. The other 141 objects received coverage pairs. These counts measure recurrence conditional on selection. The first-pass diagnosis remains fixed during this check.
+
+\paragraph{Candidate weighting.}
+The first diagnostic reader compares decaying traces, damped oscillatory features, gated filters, recent action symbols, additive lags, and products of action similarities. The M and E flags each multiply the prior weight of a compatible representation by nine. Confirmation of the dominant M or E test multiplies that factor by three, while a failed repeat divides it by three. This initial reader fits differences alone when O is present and otherwise assumes zero common drift. In the revised version a match to each diagnosis multiplies the candidate weight by three. The dominant confirmed or unconfirmed finding changes the factor by two in the corresponding direction. For O a match means that a drift scale of at least one is paired with a positive flag, or a lower scale with a negative flag. Both measured levels and differences remain available in this version. The earlier library retains some coincident Gram matrices from standardized position features. Their multiplicities affect prior mass. We preserve them in the reference comparison.
+
+\paragraph{Sensor and mechanism transfer.}
+The ten systems are a photochromic solution, a spring-guided float, an optical film, a fluid queue, inductive braking, a slider with loose cargo, an RC filter, a thermistor, a two-mode elastic mount and a directional sensor undergoing noncommuting rotations. Two systems involve photochromism. The last two generators were written independently of the diagnostic learner by a separate AI assistant instance. The designer inspected those equations after the internal lock for K/L. The later M/N study uses all ten as known generators. The optical stress study is a separate controlled experiment. An upper and lower track vary in relative phase, brightness and contrast. Quantized frames are decoded by the phase difference at a fixed spatial frequency.
+
+\paragraph{Attention comparator.}
+The 1,315,058-parameter neural kernel uses three six-head attention blocks of width 192 on four action tokens summarizing support statistics. A hypernetwork produces a lag basis and inputs to a recurrent encoder. It estimates a ridge penalty and a relative weight for centered means. Training uses 4,800 batches of 128 synthetic episodes, a scale-normalized smooth absolute loss and a single final checkpoint. The generator is separate from the evaluation software. Only symbol identities and scalar readings are passed to this comparator.
+
+\paragraph{Analysis record.}
+K, L, optical, M and N use seeds 18071261, 53309209, 80143271, 77831039 and 97317655. Each uses 12 pools. Confidence intervals resample whole pools with replacement 20,000 times, recomputing the denominator in each family, with seed plus 220. Pooled estimates resample the combined pools. The difference in exact-set accuracy and the release-specific attribution are additional analyses. We used K/L to develop the revised reader and froze it before M/N. The team recorded these simulation protocols internally. Aggregate tables for the subsequent studies accompany the public implementation.
+
+
+

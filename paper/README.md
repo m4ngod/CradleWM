@@ -1,0 +1,60 @@
+# Beyond JEPA · CradleWM and a New Generation of World Models
+
+Yuhang Yang · Independent Researcher
+
+The current English preprint extends the [19 December edition](https://github.com/m4ngod/CradleWM/blob/8d118d82093ce154ff64cdca604f5aa0f41926c7/CradleWM-1.0-Preprint.pdf). Its editable sources are in [source](source/). The historical program experiments and the equal-size comparison use the archived code and aggregate evidence in this directory. The [three subsequent studies](../research/README.md) have separate simulators, fitted programs, tests and instructions.
+ 
+The equal-size comparison averages over uniform subsets of 63 out of 165 program-derived locations, with a single proposal per review. The expected recovery fraction differs from the observed fraction for the complete set. The motion study separates the matched JEPA comparison from the trajectory predictor. The new material follows changes of grammar, experiment design and memory capacity, including the outcomes that motivated each revision.
+
+## Build the paper
+
+From source/ in a fresh extraction, use pdfLaTeX (tested on TeX Live 2026) with the standard LaTeX packages. A prebuilt bibliography and vector figures are included.
+
+```text
+pdflatex -interaction=nonstopmode -halt-on-error article.tex
+bibtex article
+pdflatex -interaction=nonstopmode -halt-on-error article.tex
+pdflatex -interaction=nonstopmode -halt-on-error article.tex
+```
+
+Existing ICML preprint formatting and bundled style dependencies are retained. The manuscript is a research preprint. To regenerate only the three Stage 10 vector figures, use Python with ReportLab and run python -B scripts/figures.py from the paper directory. This is optional.
+
+## Audit the evidence
+
+Use a fresh extraction. The data checks need only the standard library. The experiments use Python 3.13.7 and NumPy 2.4.6, with assertions enabled and BLAS limited to one thread per worker. A new rerun can replace aggregate files in ablate/ and replay/. Use a separate checkout to preserve the published reference results.
+
+```powershell
+$env:PYTHONUTF8 = '1'
+python -B scripts/check.py
+python -B stage10/reproduce.py check
+```
+
+The following are separate optional reruns. They generate detailed records on the local drive.
+
+```powershell
+python -B stage10/reproduce.py replication
+python -B ablate/sites.py stage10
+python -B replay/replay.py stage10
+python -B matched/verify.py
+python -B matched/counts.py
+```
+
+The simulator-based experiments run on CPU. Floating point differences across builds can change discrete choices. Source tables and figures have no dependency on these reruns. The earlier Stage 8 and 9 holdout generators are excluded. For those historical retests we provide the reported group comparisons and retention tables. Stage 10 starts from the archived templates. The public repository contains the earlier research modules, and evidence/historical/ contains selected previously published tables. The package does not regenerate historical neural training, individual robot episodes or the original stage-seven runs.
+
+## Read the result files
+
+| Question | Main files |
+|---|---|
+| What changed from the preceding article? | source/opening.tex, newstudies.tex, motionbrief.tex, closing.tex, equal.tex, part11.tex, part12.tex, part13.tex |
+| Which predecessor was used? | source/methods.tex and evidence/stage7 through evidence/stage9 |
+| Local functions and reuse | stage10/out/results.csv, pairs.csv, shapes.csv, portability.csv and allocation_pairs.csv |
+| Projection and planning | stage10/out/frontier.csv, frontier_pairs.csv, control.csv and control_pairs.csv |
+| Retrospective removal of program-derived locations | ablate/PLAN.md, site_means.csv and site_pairs.csv |
+| Equal count of 63 locations | matched/PLAN.md, lock.json, means.csv and gains.csv |
+| Historical JEPA denominators | evidence/historical/brakes.csv and scripts/check.py |
+| Return to previously studied generators | retest/reference/contrasts.csv and retest/reference/retention.csv |
+| Fixed action sequences after a function change | replay/PLAN.md, replay.csv and intervals.csv |
+
+In the input and planning studies, v9 denotes Program, grow denotes Curve, gp denotes the reviewed kernel and full denotes Full. The location ablation restricts only Curve sites. In that directory full denotes the full list of sites, without input rewiring. In a few earlier studies the label full denotes their own most complete version. Consult each module's protocol. Recovery is an object-level threshold on predictions. Adoption counts a change of model. The two can differ.
+
+Use a fresh copy for each optional rerun. The equal-count scripts require the unchanged ablate/ and stage10/ directories and NumPy. The verification script compares 96 direct subset fits with the shortcut. The full rerun uses eight processes, writes per-group results locally to matched/private/ and regenerates matched/means.csv and matched/gains.csv. Its lock is a local integrity record for this retrospective computation. The input and output files and the original aggregate tables are included. Earlier neural weights and original per-object logs are excluded.

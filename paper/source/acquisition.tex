@@ -1,0 +1,16 @@
+\subsection{Acquisition, reuse and the cost of experience}\label{app:acquisition}
+Which gains come from choosing a better experiment, and which come from reusing its result? We vary the selection policy, the available library and the range of allowable trials separately.
+
+\paragraph{Choosing a query.}
+In the function study, we took each of the four source families and put it in each of the three remaining calculations, giving 384 new targets. We isolated acquisition and reuse from the old predictor and its alarm. After eight common probes, a policy chose eight further probes and reserved 16 for review. The active policy with reuse scored 0.718 mm against 0.961 on exactly the same actions without reuse. Fixed coverage with reuse scored 0.736. The active advantage over fixed coverage was 0.018 mm [$-0.032$, 0.068], with five simultaneous comparisons. The clearest gain here came from what the predictor retained.
+
+\paragraph{Paying for prior experience.}
+Reusing a complete program within its original task family can save more than moving a local curve to a different calculation. On 192 new within-family objects, a fixed archive with 40 target contrasts scored 0.622 mm against 1.647 at 40 and 0.911 at 64 for cold learning. The gain against 64 was 0.289 [0.179, 0.404]. The archive cost 1,024 measurements. Saving 24 per target offsets that cost after 43 targets, conditional on this archive and mean error criterion. The recovery counts were 95 versus 106 for cold learning at 64. The library and task distribution differ from those in Table~\ref{tab:local}.
+
+\paragraph{Changing the experimental domain.}
+A separate study allowed a controller to revisit uncertain diagnoses of memory, interaction and observation faults. It raised joint accuracy from 1,099 to 1,129 of 1,152. On a later block of four new systems, reallocating budgets helped mainly across systems. Matching the system and drift before exchanging budgets almost eliminated this gain (Appendix~\ref{sec:allocate}).
+
+Changing what a trial could reveal had a larger effect. A process driven by the first four commands agrees with one driven by the last four on every four-command experiment. At 128 commands per side, allowing four longer calibration pairs reduced normalized eight-command error from 1.1832 to 0.7382 for CWM and from 1.1590 to 0.7640 for JEPA on the second block of four systems. Both selected the correct window on all 96 flow meters. Appendix~\ref{app:length} gives the indistinguishability argument and the results for the other systems.
+
+\paragraph{Changing the sensor.}
+The historical FetchSlide planner faced an analogous choice when an obstruction hid the disk. A policy trained on executed actions chose three of 13 frames to reread and reached 94 of 200 goals, against 81 for a hand-designed rule under the same masks. The two policies shared the original goals and physical configurations. This experiment tests visual acquisition, while Table~\ref{tab:control10} tests response prediction with exact position feedback (Appendix~\ref{app:sensor7}).

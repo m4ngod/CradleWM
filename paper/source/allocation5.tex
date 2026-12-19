@@ -1,0 +1,66 @@
+\section{How CradleWM manages its experiments}
+\label{sec:allocate}
+The motion study fixed the number of observations after an alarm. We now let the learner decide which restriction to revisit and whether the next batch is worth its cost. To isolate the second decision we compare identical acquisition trajectories with different stopping times.
+
+\subsection{An experiment with a price}
+We draw four smooth commands with matched integral and terminal values. After a common ramp, the system executes four commands. Of the 256 possible histories we set aside 32 ordinary test pairs and 24 pairs that share a continuation within each pair. The learner can choose among the remaining 144 histories. One pair costs one unit, including repeats. Each side returns one scalar with independent noise of standard deviation 0.35. Some instruments add a shared random offset to each pair.
+
+\paragraph{Opening.}
+The initial 24 pairs comprise six prefix swaps, three rectangles (six pairs), ten diverse pairs and two pairs that rearrange previously measured anchors. Four standardized repeat differences give a sum of squares for O. Above 12.2, the M and E tests use differences. Otherwise they use both measured levels. On the first 22 pairs, project onto a full model $g(p)+h(a,b)$ and two restrictions, $h(a,b)$ alone for M and $g(p)+u(a)+v(b)$ for E. Each test divides the reduction in noise-normalized residual sum of squares by a $\chi^2$ cutoff at upper tail $0.05/3$ with degrees of freedom equal to the rank gain.
+
+\paragraph{Selective review.}
+Write $r_j$ for each statistic divided by its threshold. If $\min_j|\log r_j|\leq 0.84$, the closest decision gets two more pairs. For M and E, the learner seeks large predicted effects with a penalty for reusing commands. Each trial supplies a fresh reading, including on a repeated path. For O, the learner repeats four other anchors. A weighted vote can reverse an earlier decision (Appendix~\ref{app:controller}). All paid readings enter prediction. We evaluate the adaptive decisions by their joint accuracy on the controlled systems. Appendix~\ref{app:tests} derives finite-sample bounds for the earlier fixed tests.
+
+\paragraph{Deciding to stop.}
+Let $\mu,C$ be the fitted mean and covariance over the 144 feasible histories. For each possible unused pair $J$, compute
+\[
+ Q_J=C_{:,J}(C_{J,J}+\sigma^2 I+\widehat{\tau^2}\mathbf1\mathbf1^\top)^{-1}C_{J,:}.
+\]
+Select the pair maximizing $\operatorname{tr}(Q_J)/144$, subtract $Q_J$ from $C$ and repeat four times without observing outcomes. If $V_0$ and $V_4$ denote the average diagonal before and after this calculation, the estimated value per pair is
+\[
+ w=\frac{\sqrt{V_0}-\sqrt{V_4}}
+ {4\sqrt{\|\mu\|^2/144+V_0+\sigma^2}}.
+\]
+At 24 or 28 pairs, stop if $w\leq0.004$ and no review is pending. A pending review replaces two pairs in the first batch. Refit after each batch and always stop by 32. The Gaussian approximation to the mixture prices uncertainty over feasible inputs. We evaluate the resulting stopping policy on withheld inputs.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Ordinary prediction on unseen four-action pairs. Lower normalized MAE is better. A zero forecast scores one. The first five numeric columns compare spending at the managed mean cost. Reassigned uses the expected error under random reassignment of observed lengths. Coverage mixes fixed budgets in hindsight. Same JEPA sees the exact observations used by the managed learner. The final two columns spend all 32 pairs on the controller path or on a coverage design for JEPA. Each row averages over a separate block of mechanisms.}
+\label{tab:alloc}
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Draws & Mechanisms & Pairs & Managed & Reassigned & Coverage & Same JEPA & CWM 32 & JEPA cov. 32\\
+\midrule
+U/V & Controlled & 28.65 & .0906 & .1017 & .0949 & .2111 & .0832 & .1958\\
+ & Known ten & 29.64 & .2398 & .2476 & .2391 & .2932 & .2344 & .2841\\
+ & First four & 28.72 & .1928 & .1981 & .1872 & .1888 & .1886 & .1657\\
+\midrule
+W/X & Controlled & 27.88 & .0860 & .0971 & .1008 & .2043 & .0775 & .1933\\
+ & Known ten & 29.05 & .2305 & .2375 & .2383 & .2807 & .2253 & .2763\\
+ & First four (seen) & 27.20 & .0627 & .0632 & .0647 & .2170 & .0558 & .1860\\
+ & Second four & 30.28 & .3363 & .3434 & .3482 & .4214 & .3315 & .4128\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation in two stages}
+Our primary experiment (U/V) covers 3,168 objects. It crosses eight controlled combinations of M, E and O, ten known systems and four additional systems with 24 independent command pools and six objects per condition per pool. The first four additional systems implement backlash, transport delay, interferometry and limiting. A subsequent revision (W/X) uses four objects per cell, retains all 22 conditions and adds echo, inventory, rebound and a cumulative flow meter, giving 2,496 objects. For each stage, a separate internal design process supplied four new laws under the same task conventions. We froze the controller before revealing those laws to its designer.
+
+The controlled conditions supply ground truth for all three labels. For prediction, we divide MAE by mean absolute true contrast within each family and weight families equally. We resample complete pools in pairs across methods, recomputing the denominators on each of 20,000 draws. The resulting pointwise 95\% intervals condition on the simulated laws and trained models.
+
+A separate action-conditioned JEPA learns to predict a 24-dimensional embedding of a normalized scalar contrast. The predictor has 1.34 million parameters and trains on 614,400 synthetic episodes. The same-input comparison holds test commands, readings and budget fixed across the two predictors, each with its own training distribution and structural assumptions.
+
+\subsection{When is a second look useful?}
+On U/V, selective review increases the number of fully correct diagnoses from 1,099 to 1,129 of 1,152, a gain of 2.60 percentage points [1.39, 3.82]. Review corrects 43 individual decisions and introduces 11 errors. Four of 144 intact controls trigger an alarm. The previous fixed-label controller reaches 96.79\% and a 32-pair projection test tailored to the controlled generator reaches 97.66\%. Both paired intervals against the new 98.00\% include zero. The clearest separation comes from testing instrument stability on the first four additional laws. Repeating anchors gives the controller 98.78\% balanced accuracy for O, compared with 77.95\% for the projection test. A repeated history controls for the physical response directly.
+
+\input{reassign}
+\subsection{Who benefits from extra observations?}
+For evaluation we continue every acquisition path to 32 pairs and record predictions at all three possible endpoints. Let $e_i(k)$ denote an object's error contribution at length $k$, scaled by its family's denominator. If $p_k$ is the frequency of that length in its pool and block, $\sum_k p_k e_i(k)$ is the expected contribution under uniform reassignment. This preserves total cost and holds the selection rule fixed. The deployed callback stops before obtaining unused measurements.
+
+On U/V, reassignment increases error by .00786 [.00656, .00926] on the known systems and .00533 [.00339, .00740] on the first four. A fixed continuation of the same opening, truncated at each object's chosen length, gives .2547 and .2013. A separate coverage design mixing lengths at the same average cost scores .2391 and .1872, slightly ahead of the managed policy on both blocks (Table~\ref{tab:alloc}). The paired intervals include zero for both comparisons and for the change from .2364 to .2344 against the earlier joint reader at full budget on known systems. The U/V policy meets the prespecified stopping criterion on both blocks. The protocol also required an advantage over static coverage at equal cost and, for replacement, over both earlier readers at full budget on each draw and block. U/V met neither additional criterion.
+
+\subsection{Changing the representation and the opening}
+After U/V we added features of action counts and nonlinear functions of path totals. We then replaced the opening with 18 coverage pairs, two rectangles and two anchor pairs. On new draws of the now familiar interferometer, error falls from .5054 to .0260 after the feature change and to .0256 after changing the opening. Across the second four systems the corresponding scores are .3463, .3455 and .3363. The intervals for both incremental changes include zero. Exact controlled diagnosis falls from 97.66\% to 96.22\%.
+
+On the second four systems, the revised learner beats the same-input JEPA by .08515 [.07098, .09869]. Reassigning budgets costs .00708 [.00496, .00918]. Holding the family fixed reduces this to .00066 [$-.00053$, .00212]. Holding drift status fixed as well gives $-.00002$ [$-.00063$, .00063] with two objects per cell (Figure~\ref{fig:reassign}). The allocation gain on this block comes primarily from assigning different budgets to different systems.

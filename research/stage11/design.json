@@ -1,0 +1,28 @@
+{
+  "id": "CWM11-A",
+  "groups": 16,
+  "fit": 48,
+  "review": 16,
+  "score": 256,
+  "pool": 192,
+  "channels": 3,
+  "length": 8,
+  "design_seed": 11734016,
+  "shared": "first 48 iid uniform",
+  "noise": "N(0,2 * 0.35^2) mm",
+  "source_target": true,
+  "kind_order": [
+    "familiar",
+    "familiar",
+    "recombine",
+    "recombine",
+    "joint",
+    "joint",
+    "null",
+    "hidden"
+  ],
+  "blind": "Formula generators to be assigned after learner freeze. No existing task formula requested.",
+  "preassigned_replicates": 16,
+  "assumed_group_diff_sd_mm": 0.4,
+  "anticipated_effect_mm": 0.4
+}

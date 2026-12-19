@@ -1,0 +1,11 @@
+{
+  "hashes": {
+    "locked.json": "5161bd9858484f1b7378b35eeb9ac6a18dc99c4abfca824d04946067cc6feebd",
+    "allocation.py": "ed2097fb8d7d9b5578559eb77dcffb11b4964e87a220aaabb9400e30c7f85703",
+    "query.py": "977872372c2052d950ac36410df34c9ab82f8e5eb2cdba9dab065272b39912ce",
+    "allocation.md": "99b9e751608574b875c88ecbd0e9ebcff81195b502e069efd3ae915fa23e66f7"
+  },
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "time": 1797698265.105929
+}

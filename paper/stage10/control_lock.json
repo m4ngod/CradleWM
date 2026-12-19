@@ -1,0 +1,10 @@
+{
+  "hashes": {
+    "frontier_lock.json": "76f4c545cfff9f159b40fd4f35fadff92980d7daa9f598c7666cf5eb1fc8b566",
+    "control.py": "267a9b5c83d9f8d98b3abd1d96fda748a285761737bfb7776866b410080bf9d2",
+    "control.md": "a4627a8ca4455d175d5bdee3abe3f92dce775ec85abe0f12931a0a6aad1b5c6d"
+  },
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "time": 1797698558.261519
+}

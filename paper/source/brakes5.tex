@@ -1,0 +1,49 @@
+\subsection{Motion prediction against JEPA}
+\label{sec:motion}
+The previous experiments changed a program under a fixed scalar interface. A complementary experiment holds the inference procedure fixed and changes the representation. It uses the earlier bounded reader, whose state families we specified by hand. Here we can match its observations to a joint-embedding predictor and isolate the effect of the two representations with their respective priors.
+\paragraph{A fixed budget of 32 paths.}
+For each simulated object, we prescribe a velocity sequence of 41 samples at 50 Hz. A pair matches the trapezoidal integral of speed and both final samples. We predict the difference in coast displacement 240 ms after release. Each measured endpoint has independent Gaussian noise with $\sigma=0.35$ mm. We reserve 20 matched pairs at the design release state and 20 at varied releases. The latter also change the waveform generator. All test labels are clean. We report mean absolute error (MAE) over all objects, including failures to adopt a model.
+
+Eight warm-up paths test an affine forecast from visible release position and speed. If it fails, we choose eight pairs from 256 by coverage and disagreement between two temporal filters. We then freeze the proposed prediction vector $p$ and the current one $b$ on four unused pairs. The noisy review contrast vector $y$ must satisfy both
+\begin{align*}
+ p^\top y &>3.5\sqrt{2}\sigma\|p\|_2,\\
+ \|y-p\|_2^2 &<0.8\min\{\|y\|_2^2,\|y-b\|_2^2\}.
+\end{align*}
+The incumbent predicts zero on first encounter. We fit the candidate before observing the review labels and retain the incumbent whenever either test fails. This rule excludes every constant predictor from adoption. A constant score gives $p=0$, making both sides of the first inequality zero. The guarantee concerns the predicted contrast. Appendix~\ref{legacyA:collapse} examines variation in the learned representation separately.
+
+\paragraph{The cost of discarding pair means.}
+The original recurrent implementation, CWM 1.0, fits only differences. A continuous reader compares three families of kernels on the same support. They encode short windows, additive filters over the entire history and nonlinear responses such as time spent near a given speed. On the original four-brake cohort, replacing the recurrence with this library reduces error from 3.517 to 3.095 mm. Retaining centered pair means (Appendix~\ref{app:reader}) reduces it further to 2.413 mm. That second step accounts for 62\% of the gain in this order of changes. Two new draws reproduce the overall advantage (Appendix~\ref{sec:brakes}).
+
+Two experiments identified which memories the initial reader needed. On mechanisms familiar to the neural baseline, the reader scored 1.099 mm against 0.873 for trajectory JEPA. One hysteresis law accounted for 91\% of the gap, which persisted when we exchanged the chosen experiments. On a moving-belt Dahl contact \citep{dahlorig,dahl}, a matched solver scored 2.554 mm with JEPA features and 3.018 mm with CWM features. These results motivated a revision of the memory model.
+
+\paragraph{Memory that persists inside a band.}
+A slowly decaying trace forgets even when the input stays still. A mechanical clearance can retain a displacement indefinitely. We add a bank of bounded increments
+\[
+ s_t=\operatorname{clip}(s_{t-1}+v_t-v_{t-1},-a,a).
+\]
+Setting $z_t=v_t-s_t$ gives $z_t=\operatorname{clip}(z_{t-1},v_t-a,v_t+a)$. Thus one candidate is algebraically equivalent to a play operator. We also add accumulators whose damping varies with the input and oscillatory filters with paired sine and cosine responses. The resulting six groups share prior mass equally. Within a group each kernel has equal prior mass. We designed these operators from the earlier errors and froze the resulting bank before evaluating fresh objects from the same mechanism classes. The learner evaluates all 142 candidates on each object using that object's support observations alone.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Frozen motion predictor on fresh simulated objects. Lower MAE in mm is better. Each primary cohort contains 12 randomized design pools. The matched JEPA uses the same paths, endpoints, Gaussian solver and review as CWM. The last column reports matched JEPA minus bounded CWM with a Bonferroni-adjusted interval across nine primary contrasts. The additional challenge uses a pointwise 95\% interval.}
+\label{tab:motion}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Mechanisms & Objects & Prior CWM & Bounded CWM & Traj. JEPA & Matched JEPA & Gain [interval]\\
+\midrule
+Familiar & 1,536 & 1.076 & \textbf{0.613} & 0.852 & 0.824 & 0.212 [0.149, 0.281]\\
+Four latched brakes & 1,536 & \textbf{2.359} & 2.379 & 4.354 & 4.145 & 1.766 [1.571, 2.034]\\
+Evolving contact & 384 & 2.694 & \textbf{0.576} & 5.732 & 2.489 & 1.913 [1.639, 2.160]\\
+\midrule
+Two additional laws & 768 & \textbf{7.220} & 7.233 & 8.483 & 8.143 & 0.910 [0.385, 1.517]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Isolating the effect of memory.}
+Trajectory JEPA predicts an embedding of a 12-point response using the input path and within-object context. It receives up to 208 scalar readings over the same 32 paths for which CWM receives 32. To equalize the observations, we also substitute the frozen JEPA feature Gram matrix into the two-channel solver on CWM's own paths. Both methods then use the same readings, solver and adoption test. The matched JEPA averages three trained Gram matrices. CWM weights its physical kernels by the evidence on the object. The comparison captures the representation, its prior and its training history.
+
+The bounded reader outperforms both JEPA comparators in all 36 design pools across the three primary domains (Table~\ref{tab:motion}). Using the unrounded MAEs, the reductions against the Gaussian solver with frozen JEPA features (Matched JEPA) are 25.7\%, 42.6\% and 76.9\%. Against the separately trained trajectory predictor (Traj. JEPA) the reductions are 28.1\%, 45.4\% and 90.0\%. Each percentage divides the MAE difference by the corresponding comparator's MAE. Removing the clipped integrators raises familiar-domain error from 0.613 to 0.953 mm. Removing the variable-damping accumulators raises contact error from 0.576 to 2.745 mm. On the shifted contact subset, the bounded model scores 0.674 versus 2.275 mm for trajectory JEPA. Of 1,536 visible-state controls, 92 triggered the shared alarm and none passed review.
+
+The earlier CWM retains a 0.0199 mm advantage [0.0025, 0.0608] on the latched brakes across all 12 pools. The new groups alone score 3.926 mm there. The original groups therefore supply much of the accuracy on this domain. In a subsequent internal challenge, two additional laws model a wet braking band and a rectifying generator. The prior and bounded readers remain close. Trajectory JEPA leads by 0.148 mm on the shifted subset, with an interval spanning zero.

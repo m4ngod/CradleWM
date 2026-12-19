@@ -1,0 +1,62 @@
+\section{Design history and experimental units}
+\label{app:precursors}
+We froze code and analysis plans internally at successive points during development. The edit language evolved after we observed failures. Task designers knew the broad questions and data format. Where a formula was withheld, the learner designer saw it after the corresponding freeze. A follow-up on a previously revealed formula uses different objects. The distinction matters because we used earlier failures to decide which operations to make available. Table~\ref{tab:map} maps the models in the paper to the studies that evaluate them.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Identifying the implementation behind each result. Budgets are per object unless stated otherwise. A direct contrast is one simulated noisy difference. The planning studies count actions or readings separately.}
+\label{tab:map}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}@{}}
+\toprule
+Study & Interface & Question the comparison addresses\\
+\midrule
+Recurrent and bounded motion & Up to 32 paths, one endpoint per CWM path & Value of the representation, access to pair means and a matched JEPA substitution (Table~\ref{tab:motion})\\
+Managed commands & 24--32 pairs, two readings per pair & Diagnosis, stopping and longer histories (Tables~\ref{tab:alloc} and~\ref{tab:clock})\\
+Visual planning & FetchSlide images, task-specific recalibration & Effects of the observation rule and calibration (Appendices~\ref{app:sensor7} and~\ref{app:vision})\\
+Coordinate study (7--8) & Four command values, 16 fitting and eight review pairs & Dependence of a finite expression search on the coordinate system\\
+Dynamics and expressions (8--9) & Eight steps, three channels, 48 fitting and 16 review contrasts & State dimension, expression search and reuse of approved programs\\
+Curve (10) & Same interface, 64 or 40 contrasts & Where a learned function acts and whether it transfers (Table~\ref{tab:local})\\
+Full (10) & Same interface, 64 contrasts & Choice of spatial or temporal input, return to prior tasks and planning (Tables~\ref{tab:frontier}--\ref{tab:control10})\\
+Graph search (11) & 48 fitting and 16 review contrasts & Prospective comparison with a HOUDINI adaptation and separate follow-up (Appendix~\ref{app:eleven})\\
+Components (12) & Eight demonstrations, 64 readings per new calibration and 64 per use & Exchanging the component and its caller in isolation (Appendix~\ref{app:twelve})\\
+State (13) & Resettable instruments or continuous displacement histories & Probe discovery, register updates, continuous motion and retention cost (Appendix~\ref{app:thirteen})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Coordinates.}
+In a four-input precursor, the search expanded a 30-term library within a 114-term grammar. On 384 in-grammar objects, MAE fell from 1.755 to 0.117 mm. Exhaustive access to the grammar on the same actions gave 0.118. This result establishes a benefit from access to the larger grammar. A separate isotropic test exposed its dependence on coordinates. For 384 cases, MAE was 0.304 in the aligned basis, 0.304 after a signed permutation and 1.410 after a rotation. Learning directions on another 48 groups reduced rotated error from 1.336 to 0.688 mm, a gain of 0.648 [0.564, 0.737] under four comparisons. Providing the true coordinates on the same actions gave 0.437 mm. These four-input tasks differ from the direction experiment in Table~\ref{tab:frontier}.
+
+\paragraph{State dimension.}
+In the eight-step interface, the original integrated dynamics model recovered zero of 48 circulation objects. We added a second-order transition on successive commands, inferred candidate subspaces of dimensions one through three and used a conditional prediction score to choose a dimension. On 64 new circulation objects, MAE fell from 3.990 to 0.299 mm. Forcing dimension one gave 3.992 and forcing three gave 0.422 mm. The model chose two dimensions for 61 objects and recovered all 64 responses. The subsequent program learner inherited this expanded family.
+
+\paragraph{Expressions and their limits.}
+The two original expression studies each used 48 groups and four changing laws. Starting from the expanded dynamics model, program search reduced MAE from 2.592 to 0.811 mm for compositions and from 2.417 to 1.229 mm for nonlinear responses. The simultaneous gains were 1.781 [1.637, 1.923] and 1.189 [1.098, 1.290]. Of ten comparisons, eight supported the full search. On the nonlinear suite the intervals for scrambling parent guidance and for using response correlation alone included zero. Fatigue prompted a separate learned function experiment. It lowered MAE from 3.312 to 0.803 mm on 32 new fatigue objects but left the mean unchanged at 1.407 mm across 96 objects from three other laws. This isolated variant was never part of the Program baseline.
+
+\paragraph{Where the prior came from.}
+We reused groups 0--11 from each expression study, including controls. Those 132 objects each cost 64 contrasts. Clustering the 71 accepted programs at absolute correlation above 0.9999999 gave six recurrent templates with 12, 7, 4, 2, 2 and 2 supporting programs. We removed duplicate bindings. In a separate 128-object recombination test, expression search alone gave 2.050 mm, static calls 1.821, rotated bindings 1.914 and composable calls 1.075. The gain over static calls was 0.745 [0.652, 0.838] under three comparisons. Recovery rose from 7 to 66. This is the origin of the fixed library used by Program. The smaller 1,024-measurement library in Section~\ref{sec:price} was built for a separate within-family study.
+
+\section{Fitting an edit from aggregate observations}
+\label{app:edits}
+\paragraph{Acquisition.}
+The main Curve and Full studies draw candidate and ordinary test histories with independent uniform components on $[-1,1]$. The historical retest preserves the input design of each generator. Each object's 512 histories split into 192 selectable, 16 reserved for review, 256 for evaluation and 48 for a distribution shift. The first eight queries are fixed. At each subsequent batch the initial learner uses the residual variance of its coverage design. After at least 16 observations and a signal alarm, three selections in every four use normalized predictive leverage plus $0.32$ times committee disagreement and $0.18$ times coverage, with each score normalized by its mean. The fourth uses coverage. Budgets of 40 and 64 include the same number of review measurements. Neither clean responses nor evaluation histories enter proposals.
+
+\paragraph{Constructing the design.}
+Start from mean or terminal reductions of stored programs. At a product, descend into one operand and multiply its weights by the other operand. For a linear temporal map move its transpose to the weights. At addition or subtraction drop the sibling and keep the appropriate sign. At a nonlinear segment one candidate bypasses the old nonlinearity. Thus an edit can replace part of an expression. We also supply univariate streams and pairwise sums, differences and products, their increments and running sums, and selected weighted or terminal reductions. The output-only control operates on 30 complete calls. The fixed-shape control selects among identity, square, absolute value, hyperbolic tangent at two input scales, cube, signed square and square root of absolute value, with fitted gain and level.
+
+For Curve we divide the input by its empirical RMS, floored at $10^{-4}$. Gaussian centers are equally spaced on $[-2,2]$, with counts and widths $(5,1.05)$, $(9,0.55)$, $(13,0.32)$ and $(17,0.208)$. We center each design column and use ridge penalty $0.027$ times mean column variance, with a numerical floor. For the corresponding linear smoother $H$, the search score averages $(e_i/\max(1-H_{ii},0.01))^2$, where $e_i$ is a fitted residual. The score conditions on the design. It can favor a direction chosen using the same outcomes.
+
+\paragraph{Input changes.}
+We identify 54 contexts in which a channel, its increments or its running sum can be replaced by a projection. A degree-four screen starts with 22 pseudorandom unit vectors and ten offset directions in each coordinate plane. The nonlinear fit uses the first three Gaussian grids above. For up to five distinct directions we search 12 tangent directions at angular steps 0.125, 0.054, 0.022 and 0.009 radians. The temporal candidate tests each channel with cosine, coordinate, prefix, suffix and smoothed random initial weights. For each of two widths (0.72 and 1.08), eight distinct starts and three regression starts feed a damped update on the unit sphere. The algorithm fits 16 Gaussian bases with ridge 0.004 and penalizes squared second differences of the time weights at 36 or 220. It takes at most 20 updates. The temporal study on known laws (groups 100--131) reduced MAE from 1.089 to 0.240 on the rotor and 1.345 to 0.295 on the signed two-window response.
+
+\paragraph{Review and comparator.}
+The inherited learner reviews its dynamical candidates in sequence, followed by any generated expression and composed program. Program denotes that entire procedure, including the option to predict zero. The next two challenges are specified in Section~\ref{sec:revision}. Only their forecasts must be fixed before review. Which forecast serves as the incumbent depends on earlier decisions on the same labels. A single-candidate tail probability therefore does not give a family error rate for adoption. In the initial challenge, bypassing the alarm but keeping review reduced Curve MAE from 0.519 to 0.431 mm. The alarm missed useful edits.
+
+The independent ensemble compares two regularization levels per normalized feature block. With response vector $y$ and regularized kernel $K$ it ranks blocks by $\log|K|+(n+2)\log(0.245+y^\top K^{-1}y)$. It averages the best 16 with weights proportional to the exponential of minus one quarter of this score. In the order of Table~\ref{tab:frontier}, standalone MAEs were 1.312, 0.747 and 1.885 mm. The reviewed comparator benefits most from the fallback on recombination.
+
+\paragraph{Freezing a function.}
+For a putative source curve, we compare its whole-program output with the average of outputs for repeated single-channel commands on 48 synthetic probes. If this factorization agrees numerically, we extract the repeated-input response. Otherwise we retain the proposed local curve. Sampling on 513 points of $[-2,2]$ gives a linearly interpolated callable with clipped endpoints. No experiment is purchased for these model queries. A transfer proposal fits a constant and coefficients for $\sum_t w_t$ and $\sum_t w_tg(z_t)$, with the function frozen. It competes against the selected cold Curve predictor. The source shape audit uses $[-1,1]$.
+
+\paragraph{Selection and scoring.}
+Main-study groups 0--31 for the source and target share the four functions within each group. Altered targets reuse the candidate pool, review and scoring inputs and noise at each index. Adaptive acquisition can change which inputs are measured. Challenge groups 0--31 have their own response laws. The Full study uses direction groups 0--31 and history and recombination groups 300--331. These samples distinguish known mechanisms from the three new direction laws. The controlled planning study draws groups 610--625 from the direction and original four-law challenge generators. Names, true parameters and clean responses are confined to evaluation.

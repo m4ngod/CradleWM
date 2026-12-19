@@ -1,0 +1,39 @@
+{
+ "locked": {
+  "exam.json": "5dde3b3d7aeaf8666ff9de7e39eea6ba95516bf1bf483ffc525a2cccf533c6d9",
+  "frozen.json": "b537fc66a59cb6ff1fe0346bd70e2dc316de048dd44238cda4a2b4ad0aebc7cf",
+  "recall.json": "b9c6f102b17028727ee99cde8fc6fd90d42ad6558ca65e3fbc9097fb14a2883d"
+ },
+ "raw": {
+  "private/group00.json": "30922f65c78eee887fb7da9d4c9846351a4acb696250ba070fe5e5e121c6e45f",
+  "private/group01.json": "011cffeab8ef2f102fc6bf8e7895be8e9a1af49787d1bcd7662362c8251684af",
+  "private/group02.json": "12c828919ad71ad9499699ebece435c4ca77b448a8a334fb1fb833c0396a3f60",
+  "private/group03.json": "daf13ac0498009dceb55776ae6a344386b8c908328334764f585d051c64f4ed1",
+  "private/group04.json": "5eae136bf04d464e50780c7514d7f59807429426f80f834397bd6130a8415fa4",
+  "private/group05.json": "16862346982a9115c1a62842397d78176016b57edd18455f59afbfa74f5170bb",
+  "private/group06.json": "1c050aa8ce68a48e68e1c7e76f0dde6efc6f387e45bcf3c42af999dd80255994",
+  "private/group07.json": "991bb5d65944937be16315841bc89b093e4ebc7c286c5d260fe66801da447973",
+  "private/group08.json": "8a2dcb3e8ad961c079d819a52123001abe8bf590994649b9729dd56df77388b1",
+  "private/group09.json": "8c3554f328106e1dfb01be25025cc3f7732f8530e33b8dc234d88f06476bff55",
+  "private/group10.json": "86febb59e6fcc0f8d7d8d858ee7da330ac61d1e5b8741535b065547b6ad32196",
+  "private/group11.json": "aafdf6434db1b327ebd506bb3e857d389d19fa8c0c728fa91c803e91a5ce0fe9",
+  "private/group12.json": "fd7376dd366eb927d9a6262781dd7e8a369cf07a3ac503b8d697982ec59c4b4b",
+  "private/group13.json": "f9af8c6b6ddec858e64815cfe77c9aea15bf4c3f47685cecd5487d9ce5828337",
+  "private/group14.json": "a505f91f8dff336e64cd6bf21539e341cf77b257b208fa63227b9b38de9b3408",
+  "private/group15.json": "d8c90463f9a14672bceda273f2c5bd81424eca203024d4c3fcfbdb1da4f28f19"
+ },
+ "tables": {
+  "results/acquisition.csv": "f2beccb234903ba07e23925991a7d0f29022d31128d73aff0d785d64d25c47da",
+  "results/flags.csv": "67d9006697b141c29925789aebb7089778d1b40daecbb9de425504cc4d3bd49c",
+  "results/growth.csv": "888081af017cff5bdce76ed3b43ce38277892b250152db875c8f346ac989db9a",
+  "results/means.csv": "75a978649123afe0e8688b7ea919c54b0dfe8fe74147688d03b04d2d106cc005",
+  "results/operators.json": "5318dee6fdb70b548f9d73daf2b94d398170b9925e9335ae9f0918adce56fc50",
+  "results/primary.csv": "b3e2871e06c2c96f3fc84ec109fa10bfa00e4fcaee0954527bc2976c0cbe5d19",
+  "results/rates.csv": "485f3c6cd6ae1c53748978ffe4cf10c0b8fb7056eba8efd1ac12f3ee96f3ccf9",
+  "results/recall.csv": "126f99951a113a7ef87c5a491243cdf34c5c0cd31dfc7152d0efe3ebb831831b",
+  "results/recall_means.csv": "110ae2d1811ccfa1813252a97b2ac1c5118af8246a54dc937cdda5052899d115",
+  "results/recall_tests.csv": "e100ea5ba9eb881ce3d61839757f6f725cf2258ea4122a4725106900bcd1cf74",
+  "results/rules.csv": "b4432a6a040f47767aac372e4358f7f8784d8e01c4f28d1f430976f002f4fc7b",
+  "results/scores.csv": "76c2e0f9ef3cd000ceecd7951017d43eaf346b0dbd435aab9cdc932ec04ed6e3"
+ }
+}

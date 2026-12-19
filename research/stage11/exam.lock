@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-20T02:37:53.202046+08:00",
+  "files": {
+    "exam/__init__.py": "9b65c36f53736dbf68a2e7fadf83b2d5596d2bbc61841c71b57e969a18da851d",
+    "exam/check.py": "c3af0ec8e5c72e97fee3371362732a6b0844f1e7d6b93b7a79b090242846276a",
+    "exam/README.md": "9ae86b22832a7dbdf9a31656254c46b56ed2211b03134b16626f563ce46f4ecd"
+  },
+  "prior": {
+    "EVIDENCE.md": "926403f2826ea4d053b8ec3e6c0837da0c00aad77f8bdc77d0e429266a82c221",
+    "lock.json": "ff39f9e742083ed8757629517fbae03fdc4b5177055ce49d37dd089456727df0"
+  }
+}

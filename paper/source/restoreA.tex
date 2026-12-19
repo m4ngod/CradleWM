@@ -1,0 +1,297 @@
+\section{Predictive state in the original recurrent learner}\label{legacyA:state}
+
+Two histories that reach the same visible release expose the cost of a missing state. If the two mean outcomes are $m$ and $n$, a deterministic predictor using only the matched quantities must give both paths a common prediction $q$. Its mean squared error on the two means is
+\[
+ \tfrac12[(q-m)^2+(q-n)^2]
+ =\left(q-\tfrac{m+n}{2}\right)^2+\tfrac14(m-n)^2.
+\]
+The contrast $m-n$ therefore supplies both a lower bound on the cost of merging the histories and a target for learning to distinguish them. The bound is specific to the continuation used to measure the contrast.
+
+\paragraph{Cohort and unit of inference.}
+We replicated the original CradleWM 1.0.0 recurrence on 12 independent design pools, each with 32 objects from each of four held-out memory families and two visible-state controls (seed 74621033). The 1,536 memory objects and 768 controls share designs within pools. Each object received 20 fresh cosine query pairs at the design release and 20 spline pairs at shifted releases. Unless specified, we report mean absolute error (MAE) on clean travel differences in mm, averaged over the memory objects. Paired 95\% percentile intervals resample whole pools 20,000 times (seed 74621034), conditional on the trained checkpoints. Differences use unrounded values. The replays use the same cohort for paired comparisons.
+
+\subsection{From eight experiments to a streaming state}\label{legacyA:stream}
+Starting at rest, each path specifies 41 velocity samples at 50 Hz. Within a pair we match displacement and the final two samples. We measure travel 240 ms after release, with independent endpoint noise of standard deviation $\sigma=0.35$ mm during identification. On eight unpaired initial paths an affine regression on release position and speed triggers an investigation when its residual sum of squares exceeds $15.09\sigma^2$. The alarm detects deviations from affine dynamics, including nonlinear visible effects. It fired for 1,535 memory objects and eight controls. Review rejected all eight controls.
+
+For interval mean speed $s$ and velocity increment $d$, the input consists of $s$, four hinges $0.72(s-u)_+$ for $u\in\{0.32,0.64,0.96,1.28\}$, and $1.2|d|$. Let $X_i$ be the $40\times6$ difference of the two feature histories for pair $i$. With first and second temporal differences $D_1,D_2$, define
+\[
+ C=(I+16D_1^\top D_1+32D_2^\top D_2)^{-1},\quad
+ G_{ij}=\mathrm{tr}(X_i^\top C X_j),\qquad K_{ij}=\mathrm{tr}(X_i^\top X_j).
+\]
+The first choice maximizes $G_{ii}$ among 256 feasible pairs. After observing pairs $U$, compute residual variance $v_i=[G_{ii}-G_{iU}(G_{UU}+0.12I)^{-1}G_{Ui}]_+$ and squared disagreement $a_i$ between ridge predictions under $G$ and $K$, each regularized by $0.12I$. Select the unused pair maximizing
+\[
+ \frac{v_i}{\max_j v_j+10^{-10}}+0.24\frac{a_i}{\max_j a_j+0.25},
+\]
+taking both maxima over the full pool. Stop after eight support pairs. Reserve another four pairs for review.
+
+The matrix candidate starts with a smooth finite impulse response (FIR) fitted to the support contrasts. Reverse its lag coefficients, form a 20-row block Hankel matrix and its one-step shift, and recover transition and input matrices by truncated singular value decomposition. Keep one dimension plus each of the next two singular values above 19\% of the largest. Cap the spectral radius at 0.998 and refit the output on the supports. A second candidate learns a scalar decay and input weights. Nested leave-one-pair-out prediction chooses the scalar if its mean squared error lies within $0.50$ mm$^2$ of the matrix error or improves on it. The FIR penalty grid runs from 0.01 to 10.24 in factors of four. The scalar fit searches 65 decays from $-0.98$ to 0.998, then 41 within 0.034 of the best, clipped to the same interval. Its six ridge penalties start at 0.002 and increase by factors of five. Both candidates start from the zero state and follow
+\[
+ z_{t+1}=A z_t+B f_t,\qquad q(h)=c^\top z_{40}(h),\qquad p(h,g)=q(h)-q(g).
+\]
+Of 1,109 accepted models, 605 used one coordinate, 182 used two and 322 used three. These counts exclude coefficients and the preceding velocity used to construct features. The streaming calculation agreed with batch scoring to within $10^{-12}$ mm across 44,360 query pairs. Of 378 approved rectifiers, 373 used one coordinate. Of 242 approved thermal stripes, 141 used three. The coordinate count measures the order of the fitted predictor.
+
+\paragraph{Can the fitted coordinate guide an intervention?}
+In a separate single-lag simulation, 23 of 32 objects passed review. Including all 32 proposals, the median absolute correlation with the simulated latent contrast was 0.995. Each fit chose both a large-effect pair and a small-effect pair subject to the same root mean square speed separation of 0.35--0.45 m/s. The measured absolute effects averaged 4.483 and 0.216 mm. All 32 orderings held, with a paired gap of 4.267 mm [3.718, 4.841]. In the larger latched study we ranked 20 existing design-state queries post hoc with unrestricted intervention sizes. The large- and small-effect pairs yielded 9.967 versus 6.588 mm, a gap of 3.378 mm [3.245, 3.505].
+
+\subsection{Which part of the system reduced prediction error?}\label{legacyA:budget}
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Prediction MAE in mm. The gap subtracts CradleWM from trajectory JEPA. Each learner uses its own sequential prefix and the same four reserved challenges at each budget. Paths count single executions for a triggered object. The shorter prefixes are research extensions with the eight-pair neural checkpoint frozen.}\label{legacyA:budgets}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Support pairs & Paths & CradleWM & JEPA & Gap [95\%] & Pools led \\
+\midrule
+4 & 24 & \textbf{3.989} & 4.750 & 0.762 [0.494, 1.006] & 11/12 \\
+6 & 28 & \textbf{3.588} & 4.524 & 0.936 [0.787, 1.087] & 12/12 \\
+8 & 32 & \textbf{3.517} & 4.390 & 0.873 [0.766, 0.978] & 12/12 \\
+\bottomrule\end{tabular*}\end{table}
+
+With four support pairs, the recurrent learner reduced MAE relative to the eight-pair neural reader by 0.402 mm [0.243, 0.557]. At the full budget a triggered object required 32 paths in either arm. The recurrence used 32 response readings and the trajectory reader 208, including 12 readings per fitting path. Across memory objects the recurrence used 49,128 response readings against 319,288 for the trajectory reader, a reduction of 84.6\% at equal path count.
+
+\paragraph{Computation.}
+On one CPU thread across 96 triggered objects the median times through 40 queries with a new bank were 15.05 ms for CradleWM and 22.91 ms for trajectory JEPA. With cached bank geometry they were 11.92 and 5.64 ms. Caching also batched predictions and omitted duplicate checks. We timed inference separately from simulation, path generation, training and loading. CradleWM used double precision and the neural reader used single precision.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Replay with identical alarms, eight selected pairs, noise and four reserved challenges. Differences in mm subtract CradleWM. A rejected fit predicts zero. Each estimator faces the same review.}\label{legacyA:estimators}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Estimator & MAE & Difference [95\%] \\
+\midrule
+Ridge & 3.969 & 0.452 [0.394, 0.521] \\
+Gaussian kernel ridge & 3.865 & 0.348 [0.280, 0.412] \\
+Smooth FIR & 3.907 & 0.390 [0.306, 0.469] \\
+Matrix recurrence alone & 3.822 & 0.305 [0.244, 0.363] \\
+Scalar recurrence alone & 3.668 & 0.151 [0.078, 0.220] \\
+Select scalar or FIR & 3.525 & 0.008 [$-$0.032, 0.044] \\
+\textbf{Select scalar or matrix (CradleWM)} & \textbf{3.517} & Reference \\
+\bottomrule\end{tabular*}\end{table}
+
+Ridge drops temporal smoothing. Gaussian kernel ridge uses midpoint speeds with a difference kernel $k(a,c)-k(a,d)-k(b,c)+k(b,d)$ on pairs $(a,b),(c,d)$. Leave-one-pair-out error selects widths 0.15, 0.45 or 1.35 m/s and penalties from 0.001 to 4.096 in factors of four. Selecting scalar or FIR refits the penalty inside each fold with the same scalar preference. The scalar-or-FIR procedure nearly matched CradleWM. On twin reservoirs Gaussian kernel ridge led 0.915 to 1.210 mm. Excluding rectifiers reduced the FIR and Gaussian gaps to 0.040 mm [$-0.047$, 0.116] and $-0.054$ mm [$-0.153$, 0.033].
+
+\paragraph{Selection versus prediction.}
+The reader accounted for most of the gain. With CradleWM choosing the experiments, CradleWM and trajectory JEPA scored 3.517 and 4.721 mm, respectively. With trajectory JEPA choosing, their errors were 3.593 and 4.390 mm. Exchanging selectors and readers attributed 1.001 mm [0.930, 1.075] to the reader including review and $-0.127$ mm [$-0.252$, $-0.004$] to selection. Removing feedback changed 1,320 of 1,535 selected sets. The resulting fixed design scored 3.489 mm, a difference from adaptive selection of $-0.027$ mm [$-0.111$, 0.068].
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Earlier cohort, separate from the replication in Table~\ref{legacyA:budgets}. Each domain contains 1,536 history-dependent objects. Results give MAE in mm under the indicated experiment selector and reader. The evolving domain was exploratory.}\label{legacyA:earlier}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Experiment design and readout & Familiar & Latched & Evolving \\
+\midrule
+CWM probes, CradleWM & 1.532 & \textbf{3.509} & 3.171 \\
+Fixed informative probes, CradleWM & 1.536 & 3.612 & \textbf{3.147} \\
+Random probes, CradleWM & 1.726 & 3.834 & 3.371 \\
+Neural probes, trajectory JEPA & \textbf{0.873} & 4.382 & 3.874 \\
+CWM probes, trajectory JEPA & 0.949 & 4.724 & 4.009 \\
+Neural probes, CradleWM & 1.486 & 3.616 & 3.208 \\
+Visible state alone & 2.846 & 6.285 & 5.518 \\
+\bottomrule\end{tabular*}\end{table}
+
+In the original transfer experiment (Table~\ref{legacyA:earlier}), each learner chose its own experiments. CradleWM reduced error by 19.9\% on unfamiliar mechanisms whose brake state stayed fixed at release and by 18.1\% when that state kept evolving. On familiar mechanisms the neural reader led by 0.660 mm [0.622, 0.701]. In this earlier latched sample, the adaptive selector improved on the fixed design by 0.103 mm [0.025, 0.185]. The small selector advantage reversed in the replication, where CradleWM retained its lead over trajectory JEPA with either selector.
+
+\paragraph{Order sensitivity under a constrained perturbation.}
+We intervened on the query sequence seen by the predictor while retaining the original targets. A full reversal of interior samples 1--38 raised MAE from 3.517 to 9.825 mm and the median maximum speed increment from 0.168 to 0.603 m/s. We therefore reversed the longest eligible contiguous segment of at least four samples within indices 2--37 (zero-based, earliest tie). We bounded the largest increment by its original maximum and required the sum of squared increments to stay within 1\%. This preserves initial rest, displacement, terminal samples and the speed multiset. It changed 122,869 of 122,880 paths. The resulting MAE of 5.444 mm rose by 1.928 mm [1.839, 2.020], with an increase in all 12 pools. The predictor thus uses temporal information beyond the speed distribution. The perturbation permits changes in acceleration profiles.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.86\linewidth]{legacy-order.pdf}
+\caption{Order sensitivity in the original replication. The learner scores altered query histories against the unchanged physical targets. The constrained reversal limits two changes in the velocity increments that accompany full reversal.}\label{legacyA:order}
+\end{figure}
+
+\paragraph{Release state reverses the ranking.}
+On 384 simulated Dahl contacts, the original design paired cosine histories with one release and spline histories with shifted releases. To separate those factors we changed the common velocity profile while preserving the pointwise difference between paired velocities. Each learner retained its original probes without refitting. Both history families favored the recurrent reader at the design release and trajectory JEPA after a shift.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Dahl contact MAE in mm over 7,680 query pairs per cell. The gap subtracts CradleWM from trajectory JEPA. Stars mark the two post hoc cells that cross release state and history shape.}\label{legacyA:dahl}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+History shape & Release & CradleWM & JEPA & Gap [95\%] \\
+\midrule
+Cosine & Design & \textbf{4.931} & 9.732 & +4.801 [3.926, 5.699] \\
+Cosine & Shifted* & 5.318 & \textbf{4.315} & $-$1.003 [$-$1.716, $-$0.290] \\
+Spline & Design* & \textbf{3.043} & 3.690 & +0.647 [0.364, 0.948] \\
+Spline & Shifted & 3.214 & \textbf{2.415} & $-$0.799 [$-$1.006, $-$0.624] \\
+\bottomrule\end{tabular*}\end{table}
+
+\section{Invariance, behavioral collapse and independent evidence}\label{legacyA:review}
+
+\subsection{When offsets disappear throughout the adaptive loop}\label{legacyA:invariance}
+\textbf{Claim.} Fix the initial predictor, physical system, feasible paths, random draws and tie rule for the original contrast-based recurrence. Add any affine function of position and speed to the warm-up measurements. Then add an arbitrary scalar to both outcomes of each pair, including the review pairs. The scalar may depend on the pair and on the preceding observations. In exact arithmetic every choice, fitted prediction and review decision remains unchanged.
+
+\textit{Proof.} The warm-up perturbation lies in the regression design's column space, so its projection onto the residual space vanishes. The first pair is a function only of $G$. If the choices agree up to step $j$, their measured differences agree because each pair shares its offset. Hence the variances, disagreements and maximizing index agree at step $j+1$. By induction the two fits see identical support data. The reserved differences agree as well, so the same candidate meets the same incumbent and evidence. This argument applies to subsequent encounters by induction on the retained predictor. \hfill$\square$
+
+The invariance rests on the contrast reader in Appendix~\ref{legacyA:stream}, an affine warm-up perturbation and additive offsets shared within pairs. Absolute levels, nonlinear warm-up distortions, gain changes and within-pair drift can break the cancellation. To test the prediction, we added $70+120x-45v$ mm to each warm-up response ($x$ in m, $v$ in m/s) and $(-1)^{j-1}(11+j)$ mm to both sides of pair $j=1,\ldots,12$. Across 92,160 queries the largest prediction change was below $10^{-9}$ mm. Adding opposite 1 mm errors on the two sides raised MAE to 3.905 mm, an increase of 0.388 mm [0.315, 0.468].
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Changes relative to the original run on all 2,304 objects. The drift column retains the common perturbation and adds opposite errors within each pair. Eligibility counts are from the original run.}\label{legacyA:offset}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Quantity & Eligible & Common offset & Additional drift \\
+\midrule
+Alarm & 2,304 & 0 & 0 \\
+Ordered selection & 1,543 & 0 & 874 \\
+Review decision & 1,543 & 0 & 258 \\
+Accepted to rejected & 1,109 & 0 & 190 \\
+Rejected to accepted & 434 & 0 & 68 \\
+\bottomrule\end{tabular*}\end{table}
+
+A label-free implementation check follows from $p(a,b)=q(a)-q(b)$. Reversing the pair negated its prediction exactly. On 46,080 triples at the design release, the residual $|p(a,b)+p(b,c)-p(a,c)|$ stayed below $10^{-9}$ mm even under drift. These identities check algebraic consistency independently of predictive accuracy.
+
+\subsection{What must a replacement demonstrate?}\label{legacyA:geometry}
+Freeze the proposal $p$ and retained prediction $b$ on four fresh pairs before reading their contrasts $y$. Set $L(r)=\|r-y\|_2^2$ and $\tau=0.20$. After an alarm the original rule requires all three inequalities
+\[
+ \frac{p^\top y}{\sqrt{2}\sigma\|p\|_2}>3.5,\qquad
+ L(p)<(1-\tau)L(0),\qquad L(p)<(1-\tau)L(b).
+\]
+The implementation floors zero denominators at $10^{-12}$. A tie retains $b$. At cold start $b=0$, so testing the incumbent has no additional effect. If all four measurements are 10 mm and $p$ predicts 8 mm on each, it explains 96\% of the loss against zero. An incumbent predicting 9 mm incurs 4 mm$^2$ total squared error, compared with 16 for the proposal. The last comparison blocks this regression.
+
+\paragraph{Fix the measurements.}
+A passing proposal lies within $\sqrt{1-\tau}\|y\|$ of $y$. For nonzero $y$ above the numerical floor, the triangle inequality and expansion of the squared loss yield
+\[
+ 1-\sqrt{1-\tau}<r=\frac{\|p\|}{\|y\|}<1+\sqrt{1-\tau},\qquad
+ \cos(p,y)>\tfrac12(r+\tau/r)\geq\sqrt{\tau}.
+\]
+A path encoder that always gives the same score produces $p=0$ and fails review. The review enforces a minimum response magnitude and alignment on the four challenge pairs, independently of the representation dimension.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.86\linewidth]{legacy-gate.pdf}
+\caption{The original four-pair review at a 20\% improvement threshold. This two-dimensional section shows the open disk of proposals beating zero, centered on the fixed measured contrast vector $y$ with radius $\sqrt{0.8}\|y\|$. The alignment and incumbent tests can restrict it further.}\label{legacyA:gate}
+\end{figure}
+
+\paragraph{Fix the predictions.}
+For reference $r$ write $d=p-r$ and $u=y-r$. The loss comparison is $\tau\|u\|^2-2d^\top u+\|d\|^2<0$. Completing the square gives an open ball in measurement space with center $r+d/\tau$ and radius $\sqrt{1-\tau}\|d\|/\tau$. For $p=r$ it is empty. The full acceptance region intersects the balls for $r=0,b$ with the alignment half-space.
+
+\paragraph{Probability of accepting under noise.}
+Condition on the fitted predictors and the challenge inputs. For $y=\mu+\epsilon$ with $\epsilon\sim\mathcal N(0,2\sigma^2 I)$ independent of fitting, the alignment statistic under $\mu=0$ has a standard normal distribution for nonzero $p$ above the floor. The floor can only reduce its variance. The probability of accepting under this null is at most $1-\Phi(3.5)<0.000233$ per review, where $\Phi$ denotes the standard normal cumulative distribution function. If $p\ne b$ is worse on the clean challenge by $\Delta=\|\mu-p\|^2-\|\mu-b\|^2\ge0$, acceptance requires $2\epsilon^\top(p-b)>\Delta$. Projecting the noise onto that direction gives
+\[
+ \Pr(\mathrm{accept}\mid p,b,\mu)
+ \le \Phi\!\left(-\frac{\Delta}{2\sqrt{2}\sigma\|p-b\|}\right).
+\]
+The bound applies to one fixed four-pair review under independent noise. The improvement margin and additional tests further restrict acceptance.
+
+\subsection{Separating damage to the fit from damage to the test}\label{legacyA:faults}
+We replayed the replication with identical alarms, supports, noise and query inputs. Automatic deployment takes every triggered candidate. Reuse tests the first four fitting pairs a second time. Independent review uses four fresh pairs. All three start at zero.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{MAE in mm and number of adoptions in parentheses across 1,536 memory objects, including one silent alarm. Faults were imposed on the original learner. The intact row measures the cost of selective deployment.}\label{legacyA:faulttable}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Condition & Automatic & Reuse & Independent \\
+\midrule
+Intact & 3.497 (1,535) & 3.508 (1,477) & 3.517 (1,109) \\
+Labels permuted & 7.593 (1,535) & 7.542 (1,308) & 6.311 (316) \\
+Half history erased & 7.059 (1,535) & 4.721 (1,178) & 4.709 (960) \\
+Same terminal state & 6.320 (1,535) & 6.320 (0) & 6.320 (0) \\
+Sign inverted & 10.707 (1,535) & 10.651 (1,477) & 6.409 (53) \\
+\bottomrule\end{tabular*}\end{table}
+
+A random permutation with no fixed points reassigned all eight support labels within each object (seed 87356109 plus pool, family and object indices). Independent review saved 1.231 mm [1.031, 1.449] over reuse and improved every pool. Comparing each adoption with retaining zero, harmful replacements fell from 936 to 159 and helpful ones from 372 to 157. Relative to keeping zero the error difference was $-0.009$ mm [$-0.103$, 0.069].
+
+Resetting the recurrence halfway through each path left 20 of 40 updates intact. Independent review admitted 960 impaired models and reduced MAE by 2.350 mm [1.789, 2.928] relative to automatic deployment. Giving both paths the same terminal state led to rejection of all 1,543 proposals including controls. In the sign test we negated the predictions and the reused labels. Correct independent measurements admitted 53 proposals. When the fresh measurements shared the same sign error, 1,109 passed and MAE rose to 10.047 mm. The sign test separates independence of the trajectories from independence of the measurement errors.
+
+\subsection{Does a learned target retain its variation?}\label{legacyA:collapse}
+The preceding tests impose faults at prediction time. To isolate target contraction during learning we ran a separate linear diagnostic. Each of 12 seeds (818100--818111) supplied four simulated objects, one per memory family, sharing 1,024 training pairs with 0.35 mm endpoint noise and 512 clean test pairs. The four observed contrasts form a vector. Whiten the leading 32 principal components of the 240 path-difference features to obtain $X$ and symmetrically whiten the four targets to obtain $Y$, using training transforms throughout. Initialize $A$ by Gaussian QR with four orthonormal columns in 32 dimensions and $W,B$ at $I_4$. Optimize
+\[
+ \mathcal L=\tfrac12\mathbb E\|XAW-YB\|^2
+             +\tfrac{\lambda}{2}\|B^\top B-I\|_F^2
+\]
+by 2,000 simultaneous full-batch gradient steps of size 0.05. Free and covariance-regularized training learn all three matrices at $\lambda=0$ and $1$ respectively. The measurement arm fixes $B=I$ at $\lambda=0$. A ridge probe on $XA$ predicts the original contrasts in mm, with intercept and penalty $10^{-6}$ times the mean context variance.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Means over 12 linear diagnostic runs. Retained target variance is relative to initialization. Effective rank is the exponential entropy of normalized test target covariance eigenvalues. Probe errors are in mm.}\label{legacyA:rank}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Target encoder & Variance retained & Effective rank & Probe MAE \\
+\midrule
+Learned freely & 1.71\% & 1.346 & 3.085 \\
+Covariance penalty & 84.93\% & 3.896 & 2.934 \\
+Fixed measurements & 100\% & 3.973 & 2.934 \\
+\bottomrule\end{tabular*}\end{table}
+
+Fixing the measurement targets preserved their full variance by construction. Under free training, target variance contracted as alignment loss fell from 4.129 to 0.000422 and probe MAE from 5.994 to 3.085 mm. All runs remained above the near-zero variance ratio of $10^{-4}$. Fixed measurements improved probe MAE by 0.150 mm [0.083, 0.222] relative to free training (20,000 paired seed resamples, seed 818900). A covariance penalty reached the same accuracy to three decimals. This linear experiment isolates the effect of target design on contraction and predictive accuracy.
+
+\section{When should the learner keep its previous prediction?}\label{legacyA:retention}
+
+\subsection{Stable encounters and an unannounced change}
+We gave each policy one predictor per object. In a stream of 512 objects (16 pools, eight objects per family per pool, seed 1460223), three consecutive encounters obeyed the same law and the fourth changed it. Freezing retains the first fit. Both updating policies see identical proposals and evidence on each encounter. Their retained predictors can diverge after their first disagreement. A harmful replacement increases MAE on that encounter's 40 new test pairs relative to keeping the policy's own previous predictor.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Contrast MAE in mm on the four-encounter stream. Switches and harmful switches list the zero-only and incumbent-relative counts in that order. The initial comparison is against zero in both arms.}\label{legacyA:stable}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Encounter & Freeze & Zero-only & Relative & Switches & Harmful \\
+\midrule
+1   Initial & 3.782 & 3.782 & 3.782 & 354 / 354 & 17 / 17 \\
+2   Stable & 3.844 & 3.785 & \textbf{3.680} & 369 / 186 & 188 / 55 \\
+3   Stable & 3.755 & 3.640 & \textbf{3.497} & 385 / 164 & 197 / 68 \\
+4   Changed & 7.202 & \textbf{4.296} & 4.372 & 355 / 349 & 9 / 9 \\
+\bottomrule\end{tabular*}\end{table}
+
+By the third encounter, comparing with the incumbent saved 0.143 mm [0.081, 0.206]. On the 221 decisions where it blocked a replacement, it lowered MAE on 161 objects and raised it on 60. Immediately after the law change it cost 0.076 mm [0.031, 0.125]. All six newly blocked proposals would have helped. Both updating policies substantially outperformed freezing after the change.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.86\linewidth]{legacy-effects.pdf}
+\caption{Change in contrast MAE from adding incumbent competition to the zero-only rule. Both policies start at zero. Negative values favor competition. Intervals use 20,000 paired resamples of whole design pools.}\label{legacyA:effects}
+\end{figure}
+
+\subsection{Is the benefit explained by making fewer replacements?}
+A separate experiment held the incumbent fixed across policies. Each object began with an unscreened FIR predictor fitted to the same eight pairs as its recurrent challenger. We drew 12 new pools of 32 objects per family (1,536 memory objects and 768 controls). The test used 20 original and 20 shifted release pairs per object. In a pool with $m$ proposals beating zero, let $k$ also beat the incumbent. Uniformly choosing $k$ gives each eligible proposal probability $k/m$ for $m>0$, so the expected test loss follows directly from the two potential losses per object. Another control selects the $k$ largest gains over zero. These controls match the observed number of switches within each pool without using test outcomes for selection.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Single replacement decisions on the 1,536 memory objects with a shared FIR incumbent. Harm and benefit denote strictly higher and lower test MAE than keeping that incumbent. Fractional counts are exact expectations under uniform sampling.}\label{legacyA:fir}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Decision rule & MAE (mm) & Switches & Harmful & Beneficial \\
+\midrule
+Keep FIR & 4.070 & 0 & 0 & 0 \\
+Zero-only test & 3.622 & 1,087 & 425 & 662 \\
+Uniform, count matched & 3.815 & 623 & 243.2 & 379.8 \\
+Rank by gain over zero & 3.785 & 623 & 241 & 382 \\
+\textbf{Incumbent-relative} & \textbf{3.576} & 623 & 127 & 496 \\
+\bottomrule\end{tabular*}\end{table}
+
+Of the 464 replacements prevented by the incumbent comparison, 298 would have harmed prediction and 166 would have helped. At equal replacement counts, the relative test admitted 127 harmful changes versus 241 when ranked by gain over zero. Varying only the incumbent margin through 0, 10, 20, 30, 40 and 50\% gave 744, 689, 623, 557, 496 and 442 switches. Their MAEs were 3.5810, 3.5756, 3.5761, 3.5756, 3.5779 and 3.6012 mm. Harmful counts fell from 188 to 41. The original 20\% setting lies in a broad region of similar average performance.
+
+\subsection{Retaining knowledge when a law returns}
+For 480 new objects in 20 pools, each pool included two instances of every ordered transition between distinct memory families (data seed 51720331). We compared A--B--A with a paired A--A--A control. Returning to A restores its exact parameters. The branches share experimental designs and noise by call position. Each pool also has 40 separate nominal-release audit pairs. After B we froze the predictor and evaluated it under both laws on those same pairs, before allowing a return update. The audit responses served exclusively for scoring.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Contrast MAE on 19,200 object-pair predictions per cell. Differences in mm subtract zero-only review from competition. The primary outcome is A immediately after B. Intervals use 20,000 paired whole-pool resamples (seed 51720332).}\label{legacyA:return}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Test law and sequence & Competition & Zero only & Difference [95\%] \\
+\midrule
+A after A--B & 6.383 & 6.530 & $-$0.146 [$-$0.244, $-$0.063] \\
+B after A--B & 4.454 & 4.417 & +0.037 [0.003, 0.078] \\
+A after A--B--A & 4.235 & 4.273 & $-$0.037 [$-$0.076, 0.001] \\
+A after A--A--A & \textbf{3.616} & 3.842 & $-$0.226 [$-$0.311, $-$0.154] \\
+\bottomrule\end{tabular*}\end{table}
+
+After the first A both methods scored 3.811 mm. At B, 330 proposals beat zero and 318 also beat the incumbent. In all 12 disagreements, retaining the prior model helped on A. It hurt on B in ten. Competition improved the primary outcome in nine pools and tied in eleven. After one return update the interval included zero. In the stable control, competition reduced third-round replacements from 364 to 157 and lowered error in all 20 pools. Under competition, the interruption raised MAE on A by 0.620 mm after the return. With a single storage slot, the learner must reconstruct any model it overwrites.
+
+\section{Learning from demonstrations and checking shared causes}\label{legacyA:demo}
+
+\paragraph{Can personal trials expose a misleading demonstration?}
+In a separate R1 prototype, 48 simulated FetchSlide configurations formed 24 matched blocks. Three demonstrations came from the current configuration or its partner. Both sources produced physically valid trajectories. The learner estimated their reliability from its own trials. Nine cyclic orders reused the same personal actions chosen independently of predictions. After zero through nine probes, each model predicted 24 held-out stopping points. Given prediction discrepancy $e$ against personal experience and a training-set scale $t$, the evidence rule weights the source by $w=1/(1+(e/t)^4)$.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{FetchSlide stopping-point MAE in mm for persistent sources. The final column averages the errors measured after each of the first nine personal probes. The nine orders reuse the same actions within a configuration.}\label{legacyA:examples}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Demonstrations and rule & Before probes & After one & After nine & Mean 1--9 \\
+\midrule
+Matched, equal weight & 24.70 & 24.23 & 22.63 & 23.26 \\
+Matched, evidence weight & 24.70 & 24.14 & 22.55 & 23.17 \\
+Mismatched, equal weight & 97.79 & 80.55 & 35.90 & 51.70 \\
+Mismatched, evidence weight & 97.79 & 49.44 & 22.04 & 27.66 \\
+Mismatched, retire after one & 97.79 & 28.07 & 21.82 & 23.28 \\
+\bottomrule\end{tabular*}\end{table}
+
+With matched demonstrations the learner saved 0.926 personal trials [0.604, 1.252] to reach 30 mm error. A persistent mismatch cost 1.056 [0.745, 1.373]. This accounting excludes demonstration cost and assigns ten trials to failures by trial nine. Under persistent mismatch, dropping the source after one trial recovered faster than gradual reweighting.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.86\linewidth]{legacy-social.pdf}
+\caption{Retrospective source exchange in the R1 simulation. At $4^\ast$, before trial five, we replace the three demonstrations with the same commands executed in the paired environment. Both estimates use the same four personal trials. Curves average held-out errors over 48 configurations in 24 matched blocks and nine cyclic orders.}\label{legacyA:social}
+\end{figure}
+
+Swapping sources without another personal trial reduced the weight from 0.901 to 0.227. Stopping error rose 29.167 mm with equal weights and 1.763 mm with evidence weights. The paired difference in increases was 27.405 mm [16.626, 39.505], with the same sign in all 24 blocks. Reversing the swap restored the previous weight. The learner thus reassessed the source immediately using its existing observations.
+
+\paragraph{When is an error evidence about a shared surface?}
+A different prototype required discrepancies on two objects before revising a shared table model. An isolated false reading triggered zero false alarms on 96 tables, compared with 16 for a single-object rule. Both rules detected persistent linear and quadratic drag on all 96 tables for each law. The second object distinguished isolated reading errors from changes shared across objects. Correlated sensor errors can produce the same shared signal.

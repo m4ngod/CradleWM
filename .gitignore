@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+private/
+*.egg-info/
+paper/source/*.aux
+paper/source/*.blg
+paper/source/*.log
+paper/source/*.out
+paper/source/article.pdf
+

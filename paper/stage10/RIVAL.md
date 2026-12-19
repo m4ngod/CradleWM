@@ -1,0 +1,15 @@
+# Structured finite-rank Gaussian process ensemble
+
+The endpoint learner takes only single-object fitting observations. Use `predict = rival.fit(x, y)` and `predict(A)`, where x and A contain eight-step histories with three real command channels and y is a vector of noisy scalar responses. Set single-thread BLAS before importing NumPy. The learner is deterministic and does not import a generator, use a source archive, select queries, or update its state on later calls.
+
+## Covariance families
+
+There are 700 fixed feature blocks. Each block yields one finite-rank kernel. The design favors short histories, the known nominal input range of [-1, 1], the supplied contrast-noise variance of 0.245 and low-dimensional interactions. Both narrow and broad Gaussian basis functions act on scalar levels, transitions and accumulated inputs. Directions include the three observed axes, six planar mixtures and four diagonal mixtures. Other features encode endpoints, average and range statistics, local and lagged interactions, tensor products with summary values, pooled second moments, quadratic interactions between nonlinear coordinates, and leaky histories with three decay factors. The functions and interactions are specified before evaluation. Evidence weighting adapts their contribution per object. No learned local function is extracted or reused in another task.
+
+## Estimation
+
+For a block F, divide every feature by the square root of the mean training row squared norm, with a numerical floor. Append a constant 0.55 to obtain B. Compare two relative regularization settings r. The first is 0.245 divided by the mean observed squared response, clipped to [0.006, 0.6]. The second is the larger of 0.16 and twice the first. For each setting use K = B B-transpose + r I. The criterion is logdet(K) + (n + 2) log(0.245 + y-transpose K-inverse y). The implementation uses a feature-space solve and the determinant lemma. Compare settings on fitting observations only and retain the lower score per block. The 16 leading blocks receive mass proportional to exp(-score / 4). Omit negligible masses below 1e-11. Freeze the resulting coefficients and intercept. This empirical weighting scheme does not produce calibrated posterior intervals.
+
+## Implementation checks
+
+An independent numerical check against direct covariance solves for all 700 blocks gave maximum absolute discrepancy under 3e-13 for scores and coefficients, using seed 66634, 24 observations and r = 0.06. Independent synthetic smoke tests with seed 548403 covered 80 fits evenly divided between 24 and 48 observations. They used single-channel and mixed nonlinearities, local products, increments, lagged interactions and zero responses. Predictions were finite and invariant to removal of unrelated query rows. With a single BLAS thread the mean times for fitting plus predicting 304 histories in two batches were about 56 ms and 46 ms at 24 and 48 observations. These are local implementation timings, separate from study outcomes.

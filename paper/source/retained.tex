@@ -1,0 +1,24 @@
+\section{Which images change a robot's plan?}
+In the historical R1 implementation of FetchSlide, a stationary red distractor reduced the calibrated R1 planner's score from 50 hits in 75 tasks to zero. Removing the distractor recovered the original inputs pixel for pixel. We used this sensitivity to ask which frames a planner should reread when observations are costly.
+
+We added an occluding band on 200 tasks across 40 settings. A hand-designed rule prioritized frames in which the disk disappeared or touched the band. R1 reached 97 goals. We then added two controls that spent exactly the same number of rereads on every task, 869 in total. Reading the goal first reached 86 goals and a random order reached 77. Targeting the obstruction gained 5.5 percentage points (95\% interval $[2,9]$) over goal first and reduced mean distance by 21.93 mm $[9.82,37.86]$.
+
+\paragraph{Controlling visual input.}
+With a shared frozen image encoder and a demonstration, R1 reached 69 of 200 goals and LeWM with PhysiCal reached 49. The hit-rate difference was 10.0 points $[-0.5,20.5]$. The neural planner achieved the lower mean distance (59.89 versus 62.29 mm). The hit criterion counts every landing within 30 mm equally. Distance also measures how far the misses travel.
+
+\paragraph{When cameras agree on an artifact.}
+On a separate set of strong physical interventions, a second camera eliminated all five spurious revisions induced by a fault in the first camera alone. When both cameras shared the distractor, the same review rule blocked all 72 real physical changes. Appendix~\ref{app:vision} traces these decisions and tests feedback during execution. Table~\ref{legacyB:plans} gives the earlier planning comparisons.
+
+\input{sensor7}
+\section{What should survive a revision?}
+CradleWM preserves three kinds of evidence when it updates a prediction.
+
+\paragraph{A fixed target.}
+The two response measurements define a target outside the encoder. Mapping both histories to the same state assigns zero to their contrast and incurs the full measured error. In a separate training study, fixing the target reduced probe MAE by 0.150 mm $[0.083,0.222]$ relative to freely learned targets. A covariance penalty matched that accuracy. All runs retained variance above the near-zero threshold (Appendix~\ref{legacyA:collapse}). In the original motion study, the recurrent learner used 84.6\% fewer response readings than trajectory JEPA at the same full path budget (Appendix~\ref{legacyA:budget}).
+
+\paragraph{The incumbent prediction.}
+After corruption of the fitting labels, independent review reduced harmful replacements from 936 to 159 and helpful replacements from 372 to 157. To isolate the quality of the choices, we held the number of replacements fixed in a separate test with a fixed incumbent. Ranking by gain over the incumbent admitted 127 harmful replacements, compared with 241 for gain over zero. On stable objects in a return study, third-encounter error fell from 3.842 to 3.616 mm. When an earlier law returned, a single memory slot incurred a 0.620 mm penalty relative to uninterrupted exposure (Appendices~\ref{legacyA:review} and~\ref{legacyA:retention}).
+
+\paragraph{The evidence behind a demonstration.}
+Storing evidence about each source lets a learner change how much it trusts a demonstration without taking another physical action. In the R1 study, replacing three demonstrations with the same commands executed in a paired environment increased stopping error by 29.167 mm with equal weights and 1.763 mm with evidence weights (Appendix~\ref{legacyA:demo}).
+

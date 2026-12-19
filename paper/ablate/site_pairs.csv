@@ -1,0 +1,5 @@
+role,restriction,reference,groups,objects,correction,delta,low,high,full_wins,full_losses
+source,generic,full,32,128,4,0.010613743,0.000329934,0.022880196,61,38
+source,program,full,32,128,4,0.0,0.0,0.0,0,0
+target,generic,full,32,128,4,1.964734037,1.882063623,2.041016131,96,1
+target,program,full,32,128,4,0.0,0.0,0.0,0,0

@@ -1,0 +1,14 @@
+suite,law,n,alarm,accepted,new_time,missed_gain
+composition,all,192,182,146,1,4
+composition,stroke,48,48,48,1,0
+composition,fold,48,48,45,0,0
+composition,excursion,48,38,6,0,4
+composition,work,48,48,47,0,0
+composition,stable,48,0,0,0,0
+sealed9,all,192,183,138,1,9
+sealed9,preload,48,48,48,1,0
+sealed9,odd_loss,48,39,37,0,9
+sealed9,fatigue,48,48,8,0,0
+sealed9,capture,48,48,45,0,0
+sealed9,linear,48,1,0,0,23
+sealed9,stable,48,0,0,0,0

@@ -1,0 +1,37 @@
+{
+ "bind": {
+  "exam.lock": "45a0685304b88d330ab6a5fe4331e4edbd6907821f53484b16e77bc0a8cf5158",
+  "lock.json": "ff39f9e742083ed8757629517fbae03fdc4b5177055ce49d37dd089456727df0"
+ },
+ "raw": {
+  "private/group00.json": "b71e069d3519dc7c22f2ef8569e8f59143473314c15bac8944e3fbe5b6a60ede",
+  "private/group01.json": "6d51a1e1b4302c367407acf4168e813baf303e04b9f770b2c0d1cd9ffeee8495",
+  "private/group02.json": "1ad73d89e4c97b074e8e3a2a911f7016f811a6c6e329ef87c5ae8ddef2263f89",
+  "private/group03.json": "409ae1b4d8e91fd878575e4d086fcb997de97517b43e59db1662ed70c284e55f",
+  "private/group04.json": "869d1712611cbd5cb33055e9e19d1f397a7bc0025395c504d57ca2822ab1ac9e",
+  "private/group05.json": "96175a126196b37d57006fffaccf6a71a6f53c6890a528e4a54bb30ee0727bb3",
+  "private/group06.json": "f7a9d8fd3767d88fad48ef673368c595e0e170ea89486cfdea8e334243beaab8",
+  "private/group07.json": "08d819f935fc0dfca18f6b44ff1e2e2d0b41568a4e686517b81e823a9034296d",
+  "private/group08.json": "20660605609593153e0f7a9253581e6dce5a98bb3a650ece70b967b8a4e94ff6",
+  "private/group09.json": "e9c0dd5fa085aa33a75050997525d7f017e97d5541c5c675728430a7158ee4c9",
+  "private/group10.json": "c4401255dcec3b2c83b40c62e469e6f0770f84702760c953893b78134f486b52",
+  "private/group11.json": "de70545dbcefd3192e420f28e15af24398d13da92f1bdf02ed50ec558c50d28b",
+  "private/group12.json": "ba3418affe07c296de1e598a5f52d18c20186b8210a33ac80872281e2aec36c4",
+  "private/group13.json": "df4132d2b7aaf849f6a560a02b7a90ce491f17804a5cfa92e01a4acd69585feb",
+  "private/group14.json": "ae8c8d1f6acdf7921863f335266788015683ed82bd6fdae308a31c542cac4a29",
+  "private/group15.json": "42d63f17ba4f1f64110a5b21e87a04a3f851bb9ea63b34d01397e6659b5af824"
+ },
+ "scores": {
+  "results/audit.json": "37aba5d78ce81bbebf3e3cd93f51aa5e6f5bb07a4241a371a329a63eb511bb02",
+  "results/calls.csv": "e50a771921bac310ba838eead012442593cc26ce3489993e2990f48c503c463e",
+  "results/decisions.csv": "4766c58478ec3b5d581d447f654240b59992f81b773abb11130ad3c5b6507abf",
+  "results/families.csv": "d78209cb71898bc9acc38e388ca1c3ce5e66073bdc2effc26f728ef8e5f18bb8",
+  "results/gates.csv": "ece8f1c844ca8e41e54a050deb38915588c6e243054bf86d0152d82983b342a0",
+  "results/instructions.csv": "03f56dc2c2468178ba32f841485014e9cd344a20c516b520baed5d0f8c444cba",
+  "results/kinds.csv": "3f6da5ad4627ca81053d382eea8b4a3c4094670fc04b962509e5618d018daece",
+  "results/objects.csv": "7f654a526eef350cc27c751ec645a89fdbe2d077f973a13fe393d4af3163dd95",
+  "results/overall.csv": "142bfaf24cf3f3dd5e1932c8a805326034c000bca397c121fae3fe979b56da16",
+  "results/primary.csv": "beb33d3793c51975a7b689882e0a74083b26ca5061676b57efe1e34f3325450d",
+  "results/secondary.csv": "638fc6dd76019dca4ce80b13f7b699e8a23338391bdbb835d51c7008db043889"
+ }
+}

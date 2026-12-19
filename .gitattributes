@@ -1,0 +1,5 @@
+research/** -text
+paper/** -text
+*.pdf binary
+*.zip binary
+

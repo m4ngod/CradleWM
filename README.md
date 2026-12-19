@@ -1,18 +1,31 @@
 # CradleWM
 
 **[Beyond JEPA. CradleWM and a New Generation of World Models](CradleWM-1.0-Preprint.pdf)**  
-Yuhang Yang · Independent Researcher · Expanded English preprint · 19 December 2026  
-[Previous paper](https://github.com/m4ngod/CradleWM/blob/00813e32b0dc2e1689bd3b68cf3802c9a0d83f58/CradleWM-1.0-Preprint.pdf) · [Results and definitions](results/README.md) · [Earlier experiments](docs/earlier.md) · [Changelog](CHANGELOG.md)
+Yuhang Yang · Independent Researcher · English preprint through Stage 13 · 20 December 2026  
+[Paper source](paper/README.md) · [Reproduction guide](research/README.md) · [Previous paper](https://github.com/m4ngod/CradleWM/blob/8d118d82093ce154ff64cdca604f5aa0f41926c7/CradleWM-1.0-Preprint.pdf) · [Results and definitions](results/README.md) · [Earlier experiments](docs/earlier.md) · [Changelog](CHANGELOG.md)
 
 A slider reaches the same place at the same speed after two different journeys. Will it coast equally far? CradleWM chooses journeys whose endpoints match, measures what changes and tests whether its current prediction should be revised. When several explanations fit, it can repeat a measurement, vary the earlier history or change how recent actions are combined.
 
-This research update keeps the original 1.0.0 interface and adds four experimental modules. Each protocol has its own observations and budget. The fitted models run independently of JEPA. The comparisons below concern task-trained joint-embedding predictors in simulation. The expanded paper also tests visual planning under shared input and measurement budgets.
+## What did the model learn to change?
 
-## Results at a glance
+The [20 December preprint](CradleWM-1.0-Preprint.pdf) follows the experiments from paired measurements to learned memory updates. Section 5 covers the three new studies. Appendix Y shows how two pots can give identical readings until the last action. [Replay the fitted programs](research/trace.py) or download and open the [interactive pottery example in Chinese](research/stage13/CradleWM-Stage13-Lab.html) locally.
+
+| Test | What changed | Where to look |
+| --- | --- | --- |
+| Equal-size location search | In a retrospective comparison of 63 sites per method, program-derived sites reduced expected target MAE from 2.219 to 1.419 mm. Source MAE rose from 0.269 to 0.386 mm. | [Estimates](paper/matched/means.csv) · [Paired gains](paper/matched/gains.csv) |
+| Stage 11 · Graph search | The HOUDINI adaptation won the initial source comparison, 0.756 vs 0.816 mm. A later search won on fresh targets from disclosed families. Only 4 of 128 targets accepted an induced rule. | [First test](research/stage11/results/primary.csv) · [Follow-up](research/stage11/results/b_tests.csv) |
+| Stage 12 · Reusable components | Against a kernel with the same demonstrations, CWM lost trial D (0.730 vs 0.627 mm) and won trial F (0.487 vs 0.582 mm). No F case required the latest sorting operation. | [D](research/stage12/results/D/primary.csv) · [F](research/stage12/results/F/primary.csv) · [Additional comparisons](research/stage12/results/F/extra.csv) |
+| Stage 13 · Hidden state | Adaptive probes solved 16/16 pottery variants exactly. Ten fixed probes solved 0/16 under the same ceiling, using fewer readings. On springs, removing memory that left the current prediction intact raised next-step error from 0.032 to 0.267 mm. | [Instruments](research/stage13/results/stress.csv) · [Springs](research/stage13/physical/crossings.csv) · [Retention](research/stage13/results/value.csv) |
+
+Run `python -B research/trace.py` from the repository root for a short example. Run `python -B research/verify.py` for the 22 offline checks and `python -B paper/scripts/check.py` for historical table and file checks. See [the research guide](research/README.md) for requirements and study-specific reruns.
+
+The original 1.0.0 interface and four earlier research modules remain available below. Each study has its own observations, prior experience and budget. New simulators and fitted programs are in separate research directories. The original package runs independently of JEPA.
+
+## Earlier results
 
 ### Which image should a planner reread?
 
-On 200 simulated FetchSlide tasks, the historical R1 adapter reached 97 goals by revisiting frames with poor detections, 86 by starting with the goal, and 77 in random order. Each policy requested the same number of images on each task, 869 in total. The detection rule was designed by hand. In a separate shared-encoder comparison with a demonstration, R1 reached 69 goals and LeWM with PhysiCal reached 49. The paired 95% interval for the difference included zero and the neural planner had lower mean distance. See [aggregate results](results/vision.csv) and the final appendix for the controls.
+On 200 simulated FetchSlide tasks, the historical R1 adapter reached 97 goals by revisiting frames with poor detections, 86 by starting with the goal, and 77 in random order. Each policy requested the same number of images on each task, 869 in total. The detection rule was designed by hand. In a separate shared-encoder comparison with a demonstration, R1 reached 69 goals and LeWM with PhysiCal reached 49. The paired 95% interval for the difference included zero and the neural planner had lower mean distance. See [aggregate results](results/vision.csv) and Appendix V for the controls.
 
 The expanded paper restores the original architecture, representation and review tests, responses to changes of law and demonstrations, equation search, transfer and planning attribution. It reports each version separately.
 
@@ -67,7 +80,7 @@ The optional command `python -m stream.run` regenerates the historical streaming
   author = {Yang, Yuhang},
   title = {Beyond {JEPA}. {CradleWM} and a New Generation of World Models},
   year = {2026},
-  note = {Research preprint, 19 December 2026},
+  note = {Research preprint, 20 December 2026},
   url = {https://github.com/m4ngod/CradleWM/blob/main/CradleWM-1.0-Preprint.pdf}
 }
 ```
@@ -88,9 +101,11 @@ The stream regression study includes a simulated brake and an aggregate referenc
 
 ## Earlier preprints
 
+* [Beyond JEPA, expanded edition, 19 December 2026](https://github.com/m4ngod/CradleWM/blob/8d118d82093ce154ff64cdca604f5aa0f41926c7/CradleWM-1.0-Preprint.pdf)
 * [Beyond JEPA, shorter edition, 19 December 2026](https://github.com/m4ngod/CradleWM/blob/c5aa7c07cd41b439395dcc2f608761270affbf21/CradleWM-1.0-Preprint.pdf)
 * [World Models as Experimenters, 18 December 2026](https://github.com/m4ngod/CradleWM/blob/00813e32b0dc2e1689bd3b68cf3802c9a0d83f58/CradleWM-1.0-Preprint.pdf)
 * [Testing physical predictions with matched observations, R4](CradleWM-R4-Preprint.pdf)
 * [CradleWM, v0.6](CradleWM-v06-Preprint.pdf)
 
-The earlier studies describe earlier models. Their results are retained for historical context. This repository publishes the 1.0 core, research modules, tests, aggregate results and English preprints. Raw records and model checkpoints remain private.
+The earlier studies describe earlier models. Their results are retained for historical context. This repository publishes the 1.0 core, research modules, tests, aggregate results and English preprints. Raw measurement logs and historical neural checkpoints remain private. The later studies include fitted numeric components and executable programs.
+

@@ -1,0 +1,140 @@
+\section{How earlier systems found missing physical terms}
+\label{legacyB:discovery}
+The early CradleWM prototypes separated three design choices. A learner could change its next action, expand its equations or revise its use of existing evidence. Each prototype had its own state variables, training data, commands and error units. The six-push equation search and the three-push adapter ran in different simulators. We report paired 95\% intervals for individual comparisons within each study.
+
+\subsection{Separating a bad experiment from a bad equation}
+\paragraph{Which discrepancy can the learner see?}
+In the v0.6 study \citep{legacyBprior06}, 64 trials established a reference model. A committee proposed a reset on which predicted residuals disagreed. Two large errors of the same sign on repeated measurements triggered an alarm. In a follow-up on 960 worlds, the first pair exposed a weak boundary effect in 84 of 240 cases, versus 43 for coverage. The paired gain was 17.1 percentage points [6.9, 29.0]. With no signal in the initial region the counts were 37 and 38. By four pairs, coverage led 154 to 108. Both methods stayed silent on 240 controls. Disagreement directed the first probes toward weak signals. Coverage found more changes when all proposals missed the mechanism in the initial region.
+
+\paragraph{Finding a command that separates two worlds.}
+Two simulated tables switched resistance at 3.15 and 3.25 N. Their responses agreed on all 31 admissible actions. When we added 3.20 N to the menu, the original selector chose it zero times in 64 paired draws. Prototype R3a interpolated between the informative neighbors at 3.10 and 3.30 N and probed the separating region by trial six in all 64 draws in each world. On four diagnostic commands, the previous predictor missed by 53.387 mm. Refitting the old family with the additional evidence reduced this to 19.418 mm. A piecewise response achieved 0.172 mm before review and 0.384 mm after twelve trials. We used these cases for development. On a separate set of 32 tables with a force hinge, the extended model reduced error from 7.721 to 1.241 mm, a gain of 6.480 mm [5.718, 7.234].
+
+\paragraph{Holding the evidence fixed.}
+Prototype R3c and a trajectory JEPA each received four initial and eight stratified trials per table \citep{legacyBprior4}. The neural baseline predicted a 12-dimensional embedding of trajectory residuals with an auxiliary endpoint loss. Three 90,329-parameter models each trained on 1,600 earlier simulated instances for 2,400 steps with batches of 256. We averaged their predictions. Table~\ref{legacyB:r3} evaluates 64 new commands on each of 192 tables.
+
+\begin{table}[htbp]\centering\small
+\caption{Endpoint MAE in mm on 12,288 commands. All three predictors received identical evidence from these command histories.}
+\label{legacyB:r3}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Response family & Restricted equations & Trajectory JEPA & Expanded R3c\\
+\midrule
+Base & 0.102 & 0.749 & 0.102\\
+Mixed & 3.465 & 4.409 & 1.948\\
+Breakaway & 4.614 & 6.401 & 0.945\\
+Spatial patch & 5.961 & 2.243 & 0.789\\
+Aerodynamic & 1.282 & 3.382 & 1.257\\
+History lag & 1.436 & \textbf{1.119} & 1.369\\
+\midrule
+All families & 2.810 & 3.050 & \textbf{1.068}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+R3c reduced endpoint error relative to the trajectory JEPA on 160 of 192 tables. The mean reduction was 65.0\%, or 1.982 mm [1.757, 2.207]. Expanding the restricted equations reduced error by 1.742 mm [1.541, 1.947] on the same data. We used 10,000 bootstrap draws of tables within family. Both predictors reached all 384 goals within 20 mm. At an exploratory 5 mm tolerance, R3c reached 323 and JEPA 272. JEPA led on history lag.
+
+\paragraph{Which change corrected each error?}
+In related tests, switching the review rule reduced position-transition error from 4.05 to 0.29 mm. Transient braking error changed little (8.67 to 8.60 mm) until we supplied a decaying post-release response, which lowered it to 2.96 mm.
+
+\subsection{How much did the experiment selector contribute?}
+A load-transfer controller used a library of 16,384 simulated experiences to choose two probes after a common first push. On 1,024 nominal cases, its mean goal error was 7.08 mm versus 7.69 mm for a fixed pair. Under linear speed drag missing from the library, this ordering reversed to 19.07 versus 16.66 mm on 512 cases. We then varied the candidate equations and the intervention policy separately.
+
+The v1.2 prototype composed 86 terms into 3,656 structures using a supplied equation of motion. Each of 64 draws contained three previously missing but expressible combinations. After four initial pushes, the learner chose two more from a menu of 27. Scoring used 28 additional commands and eight goals per instance. On the selected records, expanding the original eleven structures reduced endpoint MAE at 0.5 s from 15.199 to 0.126 mm. The paired gain was 15.074 mm [14.432, 15.728]. In the expanded family a fixed design achieved 0.651 mm. The gain from selecting probes was 0.526 mm [0.104, 1.037]. The expanded learner recovered the correct term set in 191 of 192 cases. Review accepted every primary proposal, leaving the fitted predictions unchanged.
+
+Of 1,536 goals, the restricted learner reached 728 within 20 mm. With expanded equations, random, fixed and selected probes reached 929, 936 and 943. The best possible discrete action reached 944. The learner composed new equations from supplied operators. A localized friction patch fell outside this grammar and left 11.204 mm of error.
+
+\paragraph{When a goal metric hides a wrong explanation.}
+A distinct force-calibration study (v1.3A) compared the same six pushes under stable actuator bias. With full force curves and calibration applied to the next push, the learner recovered 191 of 192 term sets, achieved 1.044 mm endpoint MAE and reached 931 of 1,536 goals. Replacing each curve with a constant of equal impulse preserved all 931 hits in aggregate while reducing exact recovery to 68 and increasing MAE to 1.667 mm. Keeping the curves and withholding calibration from the next command preserved 191 recoveries while reducing hits to 833 and increasing error to 7.694 mm. The attainable ceiling was 933 goals. Carrying calibration forward also raised error under independent jitter (4.884 to 5.086 mm) and unannounced bias reversal (7.658 to 15.272 mm). Force history determined recovery of the mechanism. The value of applying the recovered calibration depended on how long the bias persisted.
+
+\section{Three pushes, calibration and transfer}
+\label{legacyB:three}
+\subsection{Changing both actuator and surface}
+The earlier nonnegative R5b adapter B and the endpoint-supervised trajectory JEPA J1 observed three contacts with actuator A on surface X, then selected forces for previously unobserved combinations AY and BX. Across 200 groups, three mechanism tiers, five events and eight target queries per history, B and J1 scored 14.954 and 12.599 mm, with hit rates of 75.90\% and 81.71\%. The paired advantage for J1 was 2.354 mm [2.098, 2.616]. J1 on B's probes scored 14.169 mm. This transfer task requires attributing changes to actuator or surface. The next task holds the actuator fixed.
+
+\subsection{A signed correction with one actuator}
+On an initial fixed-actuator sample, B scored 22.868 mm versus J1's 19.292 mm. B clipped motion shortfalls to $[0,0.65]$, discarding unexpectedly long slides. We widened the response to $[-0.65,0.65]$ and used the C3 selector to distinguish gain from drag. On development records with C3 probes the change reduced error from 19.444 to 14.681 mm. The following experiment fixed both choices before drawing new cases.
+
+Each of 200 groups received 24 noisy calibration trajectories. Six primary conditions crossed drag increases and decreases with constant, speed-dependent and localized changes. A trial provided 51 positions over 0.5 s with 0.6 mm Gaussian noise after the initial sample. After a common first push the selector chose two commands from a menu of twelve. The signed adapter predicted third-contact residuals from the first two contacts and tested the prediction before estimating the allocation of change between hand and surface using all three. For each combination of mass (0.55 or 0.80 kg) and target (80 or 180 mm), the planner chose among 21 forces. All 4,800 primary goals counted, including unreachable ones.
+
+\begin{table}[htbp]\centering\small
+\caption{Fixed-actuator confirmation. Goal MAE in mm and percentage within 20 mm. Ten frozen J1 networks selected actions independently and their scores were averaged. Inversion assumes fixed gain.}
+\label{legacyB:fixed}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Predictor & Probes & Higher drag & Lower drag & Overall & Hits (\%)\\
+\midrule
+Unchanged calibration & --- & 25.856 & 28.338 & 27.097 & 40.00\\
+Nonnegative B & B & 20.635 & 28.338 & 24.486 & 48.98\\
+Signed B & B & 20.635 & 21.246 & 20.940 & 56.29\\
+Nonnegative B & C3 & 13.680 & 28.338 & 21.009 & 61.13\\
+Signed B & C3 & 13.684 & 17.558 & 15.621 & 75.65\\
+J1 & Own & 10.945 & 30.490 & 20.717 & 65.73\\
+J1 & C3 & 10.949 & 31.295 & 21.122 & 64.83\\
+Physical inversion & C3 & 9.684 & 9.349 & 9.516 & 88.60\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Relative to J1, signed B reduced mean error by 5.096 mm [0.392, 10.129] with each method's own probes and by 5.501 mm [0.665, 10.782] with identical C3 records. Both intervals lay above zero and extended below the planned 2 mm lower-bound threshold. We independently resampled groups and J1 initializations in 10,000 replicates. Four of ten individual J1 runs outperformed signed B on their own probes. The improvement came from sustained drag decreases, a regime absent from J1 training. Signed B gained 12.932 mm for decreases and lost 2.739 mm for increases. At fixed C3 probes the signed readout saved 5.388 mm [4.971, 5.832]. At fixed signed readout, C3 saved 5.319 mm [4.931, 5.695]. Each comparison estimates a separate change relative to the same reference.
+
+\paragraph{Testing against an incumbent.}
+An exploratory replay froze the allocation after two pushes. Both policies fell back to a two-push inversion. Comparing a proposal against this incumbent reduced approvals from 1,033 to 83 of 1,200 and lowered error from 14.302 to 9.526 mm, a gain of 4.776 mm [4.444, 5.106]. Keeping the incumbent throughout yielded 9.256 mm. Of the 83 switches, 75 hurt terminal accuracy, six helped and two tied. Improving the third-contact prediction often led to the wrong force choice. This three-contact adapter replay tested the decision rule in isolation. The full state learner uses a 32-path protocol.
+
+\subsection{Changing the information channel}
+In a constructed pair of worlds, position histories at 0.50 kg agree. Two terminal commands yield 115 and 155 mm in one world, 79 and 113 mm in the other. At a 115 mm goal with 20 mm tolerance their success sets are disjoint. For equal priors, any shared command distribution incurs mean absolute error of at least 18 mm. A third intervention at 0.65 kg separates them, as can a force measurement.
+
+\begin{table}[htbp]\centering\small
+\caption{Separate three-contact simulation on 200 fresh groups with possible actuator and surface changes. All methods receive the same two-load probing sequence and access to physical post-processing. Errors are in mm. Hit rates use a 20 mm tolerance.}
+\label{legacyB:force}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Predictor & Position & + Force & + Impulse calibration & Initial \% & Final \%\\
+\midrule
+B adapter & 12.731 & 10.438 & 10.406 & 81.47 & 87.07\\
+J1 & 12.531 & 9.841 & 9.863 & 82.38 & 87.98\\
+C3 & 12.456 & 10.038 & 10.005 & 81.45 & 87.49\\
+Sparse dynamics & 13.253 & 9.530 & 9.520 & 78.85 & 88.12\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Force sensing improved all four methods (Table~\ref{legacyB:force}). With force and impulse calibration, error fell by 2.325 mm [2.139, 2.521] for B and 2.669 mm [2.499, 2.848] for J1. Sparse dynamics achieved the lowest final error.
+
+\paragraph{Longer ranges.}
+A separate simulated foam-ball adapter used quadratic drag in still air. Each of 96 settings supplied four initial throws, eight calibration throws and four checks. The chosen correction was refit on all sixteen trials. At each range we evaluated 32 new throws per setting by radial miss at first ground contact. At 6 m, mean miss fell from 31.86 to 9.88 cm [9.39, 10.44], with 3,009/3,072 hits (97.95\%) within 25 cm. At 10 m, it fell from 75.57 to 15.95 cm [15.15, 16.94], with 2,605/3,072 hits (84.80\%). We resampled settings within bias family 10,000 times. Selected and random calibration gave inconclusive differences at both ranges. Kernel ridge on the selected records achieved 9.51 and 15.28 cm. Higher execution noise reduced the calibrated hit rates to 61.23\% and 32.62\%.
+
+\section{What explains prior planar control results?}
+\label{legacyB:planning}
+Table~\ref{legacyB:plans} compares two open-loop controllers with released LeWorldModel (LeWM) weights, with and without PhysiCalWorld calibration \citep{legacyBlewm,legacyBphysicalworld}. FetchSlide uses a calibrated camera. PushT uses a geometric incumbent. We match search budgets within each task and reuse these cases in the subsequent visual comparisons.
+
+\begin{table}[htbp]\centering\small
+\caption{Historical goal counts and paired differences in percentage points. The last column compares the CWM adapter with calibrated LeWM. Intervals resample physical configurations or center-of-gravity groups. Dashes mark untested cells. The 75-task PushT panels share starts.}
+\label{legacyB:plans}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Task & Cases & LeWM & + PhysiCal & Geometry & CWM & Gap [95\% interval]\\
+\midrule
+FetchSlide, original & 75 & 12 & 16 & --- & 50 & $+45.3$ [26.7, 62.7]\\
+FetchSlide, additional & 200 & 33 & 49 & --- & 123 & $+37.0$ [26.5, 47.0]\\
+PushT, same trajectory & 75 & 35 & 46 & 54 & 53 & $+9.3$ [$-1.3$, 20.0]\\
+PushT, cross trajectory & 75 & 22 & 36 & 52 & 52 & $+21.3$ [9.3, 33.3]\\
+PushT, color distractor & 75 & 12 & 19 & 50 & 50 & $+41.3$ [30.7, 52.0]\\
+PushT, additional & 150 & --- & --- & 103 & 89 & ---\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{FetchSlide}
+The earlier R1 adapter used a calibrated camera and supervised puck coordinates. It fit action-to-trajectory maps on 240 strikes from each of eight training configurations. R1 and calibrated LeWM received twelve frames and a command from a separate demonstration in the test environment. R1 fit temporary weights on samples 1--7 and checked samples 8--11. An improvement above 2 mm in mean position error triggered refitting on samples 1--11. This procedure evaluates the correction on later samples from the same trajectory. The 1.0 state learner uses independent challenges.
+
+Search used eight rounds of 64 candidates with eight elites. MuJoCo executed the selected strike. A hit required a final distance of at most 30 mm. The additional 200 attainable goals comprised five per configuration. Mean miss was 32.35 mm for R1, 59.89 for calibrated LeWM and 81.54 for LeWM. R1 gained 95 hits and lost 21 against calibrated LeWM. The mean distance reduction was 27.54 mm [19.01, 36.20] over 10,000 paired configuration resamples. Removing groups with repeated demonstrations or overlap with other targets left 175 tasks and a gap of 38.3 points [27.4, 49.1]. Removing the demonstration reduced R1 from 123 to 54 hits. A mismatched demonstration gave 50 and always applying the matched correction gave 122. The matched demonstration accounted for most of the gain.
+
+\paragraph{Changing the objective.}
+Of 4,800 executed first-round proposals on the original 75 tasks, 4,693 had readable positions for both R1 and calibrated LeWM. Their mean common-horizon errors were 30.53 and 78.22 mm with equal task weights. Applying a common geometric objective in search changed the hit counts from 50 to 51 and 16 to 37. The gap narrowed to 18.7 points [$-4.0$, 41.3]. Adding a red decoy left R1, LeWM and calibrated LeWM with 0, 0 and 2 hits. This sensitivity also appeared in an earlier rendered point task. A distractor preserved the tested wide-margin distance orderings while invalidating 77.66\% of the previously successful decisions in a 480-world study \citep{legacyBprior06}.
+
+\subsection{PushT}
+In PushT \citep{legacyBdiffusionpolicy}, the geometric incumbent estimates block translation and rotation from pose and cursor position using supplied shape and contact priors. The 1.0 adapter reviews offline replacements separately on three axes for each of 15 held-out center-of-gravity groups. The planner infers motion from the observed pose and cursor position. The evaluator retains the true mass center and future states. Each plan has 25 actions, with 30 search iterations of 300 candidates and 30 elites. A hit requires Euclidean error below 20 pixels across the cursor and block-origin coordinates together, and wrapped angle error below 20 degrees.
+
+In the additional 150 episodes, each group contributed ten attainable goals. We withheld test episodes and the test group from calibration. The study excluded previously selected learning and review episodes, earlier test sources and donors. Calibration pools overlap across folds. Relative review admitted 10 of 45 axes, down from 42 under review against zero alone. Relative review increased success from 57 to 89, a gain of 21.3 points [13.3, 30.0]. Pure geometry reached 103, a lead of 9.3 points [4.0, 16.0]. Intervals use 50,000 paired resamples of groups conditional on the fits.
+
+To separate prediction from planning, we rescored both models on actions already selected. On geometry plans the mean joint position errors were 15.90 pixels for geometry and 23.53 for the adapter. On the adapter's plans the same errors were 17.45 and 22.51. All ten accepted replacements concerned translation. Each increased its coordinate's held-out mean squared error under both action sets. The geometry advantage persisted under both action sets. With four review records per axis, sampling variation and the shift in planned actions remain coupled.

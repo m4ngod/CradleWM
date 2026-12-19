@@ -1,0 +1,19 @@
+{
+  "hashes": {
+    "locked.json": "5161bd9858484f1b7378b35eeb9ac6a18dc99c4abfca824d04946067cc6feebd",
+    "rewire.py": "1d17c7a6ba64f07a6a0f23b0bc711a4f4ca3a34a5b85dce7731f28fe63015621",
+    "integrated.py": "34c8d4ec5dc83d060bce4fe2eb5fefa1141b08b68f05fcf2ca02d1fbd074bdd4",
+    "frontier.py": "2e199376945cbb30f84ac4d13952031061534bc87bdb4e596282ed94f676d1fc",
+    "frontier.md": "b0f92752f224c40066b5eedc9b44668719fdb0c6147814635d58fbec38b2bacf",
+    "temporal/projection.py": "896edf82c3979dbde57a2a59797fbb90dc17ebf8d001ad0fdfcb95a35ae9343f",
+    "temporal/echo.py": "6c231ba93db00596c54741b6f6130a7c514fb38fad4403d5053e724f978e7dbf",
+    "regression/remix/worlds.py": "30fff5ee9c7bd354c9b9489fb07e9f8d61d0c90c8db7ed3e07231a4c259179c5",
+    "rotation/worlds.py": "345d28c99e4422b0ddf8d7e09f33ab04cf60013821167fd329b471e9033bc1db",
+    "rotation/METHODS.md": "84df8642fffdc392855cbca52dc78fbb4d390b80290d07b9892d445756335bb5",
+    "rotation/lock.json": "d542e67bdea57acbe169b8fef1a7532308c8633cc69a4caee4c01d6b83f117d4",
+    "rotation/selftest.py": "12ab1e3f06ec22a0744458cd5c3b2a3481df67065c82cd1133eef040dac21959"
+  },
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "time": 1797698414.1898024
+}

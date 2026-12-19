@@ -1,0 +1,11 @@
+{
+  "source-auto-graph": 40,
+  "source-won-outside": 21,
+  "target-auto-graph": 23,
+  "target-won-outside": 22,
+  "available": 20,
+  "fork": 12,
+  "used": 4,
+  "admitted_fork": 0,
+  "beats_closed_and_random_and_open": 0
+}

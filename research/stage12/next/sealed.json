@@ -1,0 +1,13 @@
+{
+ "time": "2026-12-20T03:01:43.372222+08:00",
+ "hashes": {
+  "exam.json": "5dde3b3d7aeaf8666ff9de7e39eea6ba95516bf1bf483ffc525a2cccf533c6d9",
+  "frozen.json": "b537fc66a59cb6ff1fe0346bd70e2dc316de048dd44238cda4a2b4ad0aebc7cf",
+  "next/__init__.py": "d91ec48f3498d72e775b9597a9aa47eb705e388c0edc09e6dce9cbe1b16d2bd3",
+  "next/fresh.py": "35a9ea663929db32fa1aac617044e10068be7278f5f550b58422e29bdf1db82c",
+  "next/PLAN.md": "3316d9ed9253d710828b71cdd358a09b1ac2648d7855cf106486a98c267b27ef",
+  "next/study.py": "5e32b0e799396aaf38f8c70a1f56efb602c1361a8b5ba875ff94a963845f9540",
+  "next/transport.py": "9eefadebed3625bbdf9e7afe2016ccbff4a263e102adc68dd82d618dfe9ffd21",
+  "trialA.json": "ea204932af373180ff6f19c7be8b6bf123a7e3ad44f39e35037cc68b4cc530b8"
+ }
+}

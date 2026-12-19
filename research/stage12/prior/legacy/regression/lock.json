@@ -1,0 +1,12 @@
+{
+  "hashes": {
+    "run.py": "6452607d5b546d2182624159a44104f28f05e0a0f00a1bb455e1d94cdcb4822b",
+    "PLAN.md": "2dc268016875e47ebaa323d80f0b599d16bf29668be11abe134f20d78e18bc9c",
+    "prior.csv": "b1fc957b424bfeb4cc7828bfd244ae86109a0b5c54a6371855ad4530a9b75139",
+    "remix/lock.json": "c702795511b3abf8c6624a9624f6575952605ce464523dc92240e83723eef34a",
+    "../locked.json": "5161bd9858484f1b7378b35eeb9ac6a18dc99c4abfca824d04946067cc6feebd",
+    "remix/worlds.py": "30fff5ee9c7bd354c9b9489fb07e9f8d61d0c90c8db7ed3e07231a4c259179c5",
+    "remix/selftest.py": "41f1eb4b3af9b4802658a8f05492659911971e07122b34162e6b7d1698bbaa67",
+    "remix/METHODS.md": "226dbb489de8cbc5ac70d92c0eda938e7f1546a0128f884956e38d35159d7e77"
+  }
+}

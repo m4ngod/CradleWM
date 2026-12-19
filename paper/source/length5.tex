@@ -1,0 +1,45 @@
+\section{Which histories separate two memory rules?}\label{app:length}
+A prediction problem can change when the experiment gets longer. On the second four systems, the W/X controller calibrated on four-action evidence scores 1.1929 and 1.1874 at six and eight actions. The same-input JEPA scores 1.1201 and 1.1587. A zero forecast scores 1 and outperforms both. Longer histories change elapsed time and total input along with sequence length.
+
+\paragraph{Indistinguishable time references.}
+Let $f$ be any response on four symbols. Extend it to length $L\geq4$ by two rules, $F(h)=f(h_{1:4})$ and $G(h)=f(h_{L-3:L})$. For a query pair $(h,g)$ write $\Delta_F=F(h)-F(g)$, and likewise for $G$.
+
+\textbf{Proposition (length restriction).}
+For any policy observing only four-action trials with identical noise laws, any contrast estimate $A$ has expected absolute loss under equal prior odds at least
+\[
+ \tfrac12|\Delta_F-\Delta_G|.
+\]
+\emph{Proof.} Couple the randomization of the two policies and their noise. The first query receives identical answers. Inductively, equal transcripts imply the same next query and answer, including the stopping decision. The forecast is therefore the same in both worlds. Apply the triangle inequality to $|A-\Delta_F|+|A-\Delta_G|$ and take expectations. \hfill$\square$
+
+The bound holds for every model size and every number of four-action trials. A longer calibration history can separate the two time references by making the initial and final windows disagree.
+
+\begin{table}[t]
+\centering\small
+\caption{Changing the allowed lengths on fresh draws Y/Z. Each method uses 128 action primitives per side. Short fits on 32 short pairs. Mixed fits on 24 and selects a time reference on four long pairs. All families are now known.}
+\label{tab:clock}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrcrcr@{}}
+\toprule
+ & &\multicolumn{2}{c}{CWM}&\multicolumn{2}{c}{JEPA}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Systems & $L$ & Short & Mixed & Short & Mixed\\
+\midrule
+Known ten &6& .4878& .5065& .5024& .5294\\
+ &8& .5506& .5506& .5556& .5672\\
+First four &6& .1596& .1435& .4255& .3668\\
+ &8& .2853& .2206& .5016& .3757\\
+Second four &6& 1.1753& .6951& 1.1194& .7189\\
+ &8& 1.1832& .7382& 1.1590& .7640\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A change of experimental domain.}
+After inspecting W/X, we allowed four independent eight-action calibration pairs on 1,728 new objects from the same 18 systems. We froze both predictors after the first 24 short pairs and supplied four alternatives. The learner chooses its native forecast, a forecast from the first or last four actions, or zero. For calibration contrasts $y$ write $D(q)=\|y-q\|^2$. Let $b$ be native and $p$ minimize $D$. Switch only if
+\[
+ D(b)-D(p) >
+ \max\{0.2 D(b),1.645\cdot2\sqrt2\sigma\|p-b\|\}.
+\]
+We use the conditional standard deviation for two fixed forecasts as a heuristic noise margin during selection. We apply the same choice at both test lengths and score on fresh long histories. The two schedules have $32\cdot4=24\cdot4+4\cdot8$ actions per side, with 64 versus 56 readings and different reset counts.
+
+Both predictors benefit on the second four systems (Table~\ref{tab:clock}). On the flow meter, both select the first window in 96 of 96 cases. CWM's six-action error falls from 1.6600 to .0886. Excluding this family in a post hoc check, mean improvements remain .1165 [.0743, .1566] and .1292 [.0902, .1666]. Eight-action rebound error remains 1.0791. On the known ten systems the short schedule matches or improves on the mixed schedule. These results identify when to vary trial length. The intervention has greatest value when it makes competing time references disagree.
