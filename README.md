@@ -1,69 +1,72 @@
-# CradleWM 1.0.0
+# CradleWM
 
-**[CradleWM: World Models as Experimenters](CradleWM-1.0-Preprint.pdf)**  
-*Learning What to Remember from Matched Histories*  
-Yuhang Yang · Independent Researcher · English preprint · 18 December 2026
+**[Beyond JEPA. CradleWM and a New Generation of World Models](CradleWM-1.0-Preprint.pdf)**  
+Yuhang Yang · Independent Researcher · English preprint · 19 December 2026  
+[Previous paper](https://github.com/m4ngod/CradleWM/blob/00813e32b0dc2e1689bd3b68cf3802c9a0d83f58/CradleWM-1.0-Preprint.pdf) · [Results and definitions](results/README.md) · [Earlier experiments](docs/earlier.md) · [Changelog](CHANGELOG.md)
 
-A slider reaches the same point at the same speed in two trials. On one trial it sped up early. On the other it sped up late. Will it coast equally far?
+A slider reaches the same place at the same speed after two different journeys. Will it coast equally far? CradleWM chooses journeys whose endpoints match, measures what changes and tests whether its current prediction should be revised. When several explanations fit, it can repeat a measurement, vary the earlier history or change how recent actions are combined.
 
-CradleWM turns this question into an experiment. Inspired by how infants explore surprising events, the model tests what its current state representation discards. It chooses pairs of motion histories that agree at release, learns a recurrent state from the difference in travel and checks that state against its current predictor on fresh trials. A single paired difference both reveals missing information and provides a training target.
+This research update keeps the original 1.0.0 interface and adds four experimental modules. Each protocol has its own observations and budget. The fitted models run independently of JEPA. The comparisons below concern task-trained joint-embedding predictors in simulation. Whether the results extend to pretrained visual world models remains open.
 
-## What a measured target changes
+## Results at a glance
 
-A constant score on every path predicts zero difference and fails the update test. The measurement stays fixed even when the learned representation changes. This removes the option of improving agreement by shrinking the target along with the predictor. Individual features may still lose information, and joint-embedding methods can protect against collapse by other means.
+### Which memories improve predictions?
 
-The paper proves that adding the same offset to both measurements of a pair preserves the complete sequence of adaptive choices, fits and decisions after the alarm. Among 2,304 simulated objects, even large common offsets changed no selection or decision. An additional 2 mm discrepancy between the sides changed 258 decisions. Independent measurement also matters when support labels are corrupted. In a controlled mismatch test, using fresh trials for review cut harmful adoptions from 936 to 159 relative to reusing fitting trials.
+Mean absolute error in millimetres on fresh objects. Lower is better. Each domain contains 12 design pools. The matched JEPA uses the same scalar readings, histories, inference procedure and review as the bounded reader.
 
-## Experimental results
+| Simulated domain | Objects | Previous continuous CWM | Bounded CWM | Trajectory JEPA | Matched JEPA |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Familiar mechanisms | 1,536 | 1.076 | **0.613** | 0.852 | 0.824 |
+| Four latched brakes | 1,536 | **2.359** | 2.379 | 4.354 | 4.145 |
+| Evolving contact | 384 | 2.694 | **0.576** | 5.732 | 2.489 |
+| Additional two-law challenge | 768 | **7.220** | 7.233 | 8.483 | 8.143 |
 
-On 1,536 new simulated objects from four held-out brake families, the [released learner](https://github.com/m4ngod/CradleWM/tree/ee172b300f69b9e3ceff197d4e9fc3c6f0281c5e) reduced mean absolute error in predicted displacement differences by **19.9%** relative to a task-trained trajectory JEPA. CradleWM led in all 12 pools. The paired reduction was 0.873 mm (95% bootstrap interval 0.766 to 0.978 mm). Neither learner adopted extra state on any of 768 visible-state controls.
+The new candidates include clipped integrators, input-dependent damping and oscillatory features. Researchers designed them after inspecting earlier failures. The bounded reader beats both neural comparators in all 12 pools of each primary domain. It loses to its predecessor in every pool of the latched domain. Of 1,536 controls, 92 triggered the initial screen and none passed review. See [all ablations and intervals](results/brakes.csv).
 
-| Study | System and result | Comparison |
+### Can the learner decide when to measure again?
+
+- **Diagnosis.** On 1,152 controlled U/V objects the fraction with all three decisions correct increased from 95.40% to 98.00% after targeted follow-ups. The advantage over a full-budget projection test at 97.66% is inconclusive. The revised opening on W/X sacrifices some diagnostic accuracy.
+- **Allocation.** On the first four unfamiliar U/V systems the controller scored 0.1928 versus 0.1888 for JEPA on identical inputs. On the second four W/X systems the revised controller scored 0.3363 versus 0.4214. Scores are normalized by a zero-contrast forecast within each family. Randomly reassigning the same number of observations across the latter systems increases error to 0.3434. Keeping both family and drift fixed largely removes this difference.
+- **Long histories.** Four-action experiments can leave the relevant time window unidentified. Researchers allowed longer trials on new Y/Z objects. Given 128 actions per side, CWM's eight-action error on the second four systems fell from 1.1832 to 0.7382. JEPA also benefited, from 1.1590 to 0.7640. Other families show smaller improvements or regressions.
+
+See [controller scores](results/learning.csv), [budget reassignments](results/allocation.csv), [individual mechanisms](results/mechanisms.csv) and [time calibration](results/alignment.csv). The internal studies are conditional on the selected tasks and training runs. Public tests exercise the learners and synthetic examples. They cannot reconstruct the complete empirical study without the private records and checkpoints.
+
+## Run from this directory
+
+Use Python 3.10+ and NumPy 1.26+. No GPU, network connection or model download is required to run the following commands with NumPy installed.
+
+```sh
+python -m unittest discover -s tests -v
+python demo.py
+python -m examples.continuous
+python -m examples.learning
+```
+
+The optional command `python -m stream.run` regenerates the historical streaming experiment and writes local results in `stream/`. To install the core and the research subpackages, run `python -m pip install .` in a suitable environment. Pin a commit when citing an experimental module. The package version still identifies the 1.0.0 core.
+
+| Module | Entry points | Protocol |
 | --- | --- | --- |
-| Matched histories, 61,440 test pairs | CradleWM 1.0, 3.517 mm | Trajectory JEPA, 4.390 mm |
-| Moving-belt Dahl contact, 15,360 test pairs | CradleWM 1.0, 4.073 mm | Trajectory JEPA, 6.073 mm. The neural method led on the shifted subset |
-| Identical endpoint observations on four held-out families | CradleWM 1.0, 3.517 mm | Smooth FIR, 3.907 mm. Gaussian kernel ridge, 3.865 mm. Scalar or FIR selection, 3.525 mm |
-| Stable third encounter, 480-object return study | 157 replacements, 3.616 mm | Zero-only review, 364 replacements and 3.842 mm |
-| Third encounter, 512-object stream study | CradleWM 1.0, 3.497 mm | Review against zero alone, 3.640 mm |
-| Six pushes, equation composition | Earlier prototype, 191/192 term sets recovered and 943/1,536 goals reached | Restricted library, 728 goals. Discrete action ceiling, 944 |
-| Twelve shared observations, endpoint error | R3c, 1.068 mm | Trajectory JEPA, 3.050 mm |
-| Three pushes with a fixed actuator, goal error | Signed adapter with C3 probes, 15.621 mm | J1 with its own probes, 20.717 mm |
-| FetchSlide, new goals reached | R1, 123/200 | LeWM, 33/200. With physics calibration, 49/200 |
-| PushT, cross-trajectory goals reached | 1.0 adapter, 52/75 | LeWM, 22/75. With physics calibration, 36/75 |
+| [cradlewm](cradlewm/) | `CradleWM`, `decide` | Persistent incumbent and independent review |
+| [revision](cradlewm/revision/) | `experiment`, `revisit` | Second encounter and a challenge to a learned rule |
+| [guarded](cradlewm/guarded/) | `experiment`, `acquire` | Transition growth and tests of paired levels |
+| [continuous](cradlewm/continuous/) | `learn`, `predict` | Continuous motion and bounded memory, up to 32 paths |
+| [learning](cradlewm/learning/) | `diagnose`, `learn_diagnostic`, `learn`, `learn_revised`, `learn_clock` | Fixed and revised tests, 24–32 pairs or a separate length calibration |
 
-The learner used no cross-object training. With 32 measured paths per investigation it read 32 scalar responses, compared with 208 for the trajectory ensemble. Median CPU latency favored CradleWM for a fresh bank of possible experiments and the neural system for a reused bank. A separate streaming implementation reproduced predictions on all 44,360 accepted-model test pairs with at most three recurrent coordinates, fixed coefficients and the previous velocity.
-
-Exchanging the selected experiments between the two learners located the main advantage in how CradleWM used the evidence. A strong fixed design remained competitive. The neural predictor led on familiar brakes. In the three-push study the gain concentrated in decreases in resistance and missed the prespecified minimum-effect criterion. The planar studies use released weights and equal search budgets with different priors. Geometry alone also reached 52/75 on PushT.
-
-The [paper](CradleWM-1.0-Preprint.pdf) distinguishes the 1.0 replication from the earlier prototypes and task-specific adapters. It also examines how the model responds when motion order changes, a physical law switches or a demonstration comes from another environment. This is a preprint.
+[Continuous example](examples/continuous.py) uses a single-path measurement callback. [Learning example](examples/learning.py) returns two finite readings for each pair. Each path requires a reset of the same object. Measurement scale and noise matter. The command controller assumes a side noise standard deviation of 0.35. The decision to stop uses a heuristic price, and a diagnostic flag alone does not authorize a change in a physical controller.
 
 ## Cite the preprint
 
 ```bibtex
-@misc{yang2026cradlewm1,
+@misc{yang2026cradlewm,
   author = {Yang, Yuhang},
-  title = {{CradleWM}: World Models as Experimenters},
+  title = {Beyond {JEPA}. {CradleWM} and a New Generation of World Models},
   year = {2026},
-  note = {Learning What to Remember from Matched Histories. CradleWM 1.0 preprint},
+  note = {Research preprint, 19 December 2026},
   url = {https://github.com/m4ngod/CradleWM/blob/main/CradleWM-1.0-Preprint.pdf}
 }
 ```
 
-## Model and tests
-
-Reference implementation by Yuhang Yang. The installable module is cradlewm. The stream test uses a small synthetic simulator. The API covers the matched-history experiment. Planar control studies use separate adapters. No JEPA is required for the model.
-
-## Run from this directory
-
-Use Python 3.10+ and NumPy 1.26+ (NumPy 2.x recommended). No model downloads, package installation, network access, or GPU are required for the core.
-
-    python -m unittest discover -s tests -v
-    python demo.py
-    python -m stream.run
-
-An optional installation in an existing Python environment is available via pip install . with setuptools. The stream simulation writes its own objects.csv and summary.json. Run in a copy to preserve the included outputs. Floating point libraries can change selections near ties. Keep numerical libraries at one thread for these small solves.
-
-## Contract
+## Original 1.0 contract
 
 The state predictor returns the endpoint contrast in mm at 240 ms after release for two histories. A path is a sequence of 41 scalar velocities in m/s sampled at 50 Hz. The measurement callback receives one path and returns the coast displacement in mm. Paired paths match trapezoidal displacement and the last two velocities. Alternate sign conventions require simultaneous changes to both prediction and target.
 
@@ -71,7 +74,7 @@ CradleWM.update takes eight warm paths, a pool of at least eight paired historie
 
 The function decide also accepts external prediction vectors as in the adapter studies. On the matched-history protocol the single-path noise standard deviation is 0.35 mm. For candidate p, incumbent b and observations y, require (i) a trigger, (ii) normalized alignment above 3.5, (iii) a squared-error reduction above 20% relative to zero, and (iv) above 20% relative to b. Both inequalities are strict. A perfect incumbent stays. The zero-gain denominator has a small numerical floor. The legacy confirm helper only reproduces the zero-reference diagnostic. It does not modify a deployed predictor.
 
-## Scope
+## Scope of the original persistent learner
 
 Each instance covers one object. It keeps the current predictor and a review history in memory. Retain the instance across encounters. No new challenge means no replacement. A change to a different physical law can make retained knowledge stale. Four challenge pairs offer no general guarantee. Other time scales, sensors and units require new calibration. This is an experimental model, with no hardware control interface or safety certification.
 
@@ -79,7 +82,8 @@ The stream regression study includes a simulated brake and an aggregate referenc
 
 ## Earlier preprints
 
+* [World Models as Experimenters, 18 December 2026](https://github.com/m4ngod/CradleWM/blob/00813e32b0dc2e1689bd3b68cf3802c9a0d83f58/CradleWM-1.0-Preprint.pdf)
 * [Testing physical predictions with matched observations, R4](CradleWM-R4-Preprint.pdf)
 * [CradleWM, v0.6](CradleWM-v06-Preprint.pdf)
 
-The earlier studies describe earlier models. Their results are retained for historical context. This repository publishes the 1.0 core, tests and English preprints. Raw records and model checkpoints remain private.
+The earlier studies describe earlier models. Their results are retained for historical context. This repository publishes the 1.0 core, research modules, tests, aggregate results and English preprints. Raw records and model checkpoints remain private.

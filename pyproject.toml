@@ -10,5 +10,5 @@ authors = [{name = "Yuhang Yang"}]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26"]
 
-[tool.setuptools]
-packages = ["cradlewm"]
+[tool.setuptools.packages.find]
+include = ["cradlewm", "cradlewm.*"]
