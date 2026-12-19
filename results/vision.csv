@@ -1,0 +1,1651 @@
+﻿study,independent_groups,cases,condition,method,metric,unit,estimate,low95,high95
+FetchSlide RGB,40,200,sensor stress,clean,hit,tasks,123.0,,
+FetchSlide RGB,40,200,sensor stress,clean,mm,mm,32.353124,,
+FetchSlide RGB,40,200,sensor stress,clean,extra,images,0.0,,
+FetchSlide RGB,40,200,sensor stress,clean,extra_tasks,tasks,0.0,,
+FetchSlide RGB,40,200,sensor stress,clean,visible,tasks,200.0,,
+FetchSlide RGB,40,200,sensor stress,clean,gate_differs_from_clean,tasks,0.0,,
+FetchSlide RGB,40,200,sensor stress,clean,selective_minus_hits,pp,-13.0,-18.0,-8.0
+FetchSlide RGB,40,200,sensor stress,clean,error_minus_selective,mm,-27.67003,-37.34547,-18.29371
+FetchSlide RGB,40,200,sensor stress,raw,hit,tasks,1.0,,
+FetchSlide RGB,40,200,sensor stress,raw,mm,mm,257.863204,,
+FetchSlide RGB,40,200,sensor stress,raw,extra,images,0.0,,
+FetchSlide RGB,40,200,sensor stress,raw,extra_tasks,tasks,0.0,,
+FetchSlide RGB,40,200,sensor stress,raw,visible,tasks,66.0,,
+FetchSlide RGB,40,200,sensor stress,raw,gate_differs_from_clean,tasks,178.0,,
+FetchSlide RGB,40,200,sensor stress,raw,selective_minus_hits,pp,48.0,40.5,55.5
+FetchSlide RGB,40,200,sensor stress,raw,error_minus_selective,mm,197.84005,182.21238,213.20674
+FetchSlide RGB,40,200,sensor stress,registered,hit,tasks,103.0,,
+FetchSlide RGB,40,200,sensor stress,registered,mm,mm,49.601443,,
+FetchSlide RGB,40,200,sensor stress,registered,extra,images,0.0,,
+FetchSlide RGB,40,200,sensor stress,registered,extra_tasks,tasks,0.0,,
+FetchSlide RGB,40,200,sensor stress,registered,visible,tasks,200.0,,
+FetchSlide RGB,40,200,sensor stress,registered,gate_differs_from_clean,tasks,30.0,,
+FetchSlide RGB,40,200,sensor stress,registered,selective_minus_hits,pp,-3.0,-6.0,0.0
+FetchSlide RGB,40,200,sensor stress,registered,error_minus_selective,mm,-10.42171,-15.97535,-5.45551
+FetchSlide RGB,40,200,sensor stress,blocked,hit,tasks,69.0,,
+FetchSlide RGB,40,200,sensor stress,blocked,mm,mm,109.959795,,
+FetchSlide RGB,40,200,sensor stress,blocked,extra,images,0.0,,
+FetchSlide RGB,40,200,sensor stress,blocked,extra_tasks,tasks,0.0,,
+FetchSlide RGB,40,200,sensor stress,blocked,visible,tasks,158.0,,
+FetchSlide RGB,40,200,sensor stress,blocked,gate_differs_from_clean,tasks,73.0,,
+FetchSlide RGB,40,200,sensor stress,blocked,selective_minus_hits,pp,14.0,7.5,21.0
+FetchSlide RGB,40,200,sensor stress,blocked,error_minus_selective,mm,49.93664,32.24389,69.092
+FetchSlide RGB,40,200,sensor stress,selective,hit,tasks,97.0,,
+FetchSlide RGB,40,200,sensor stress,selective,mm,mm,60.023151,,
+FetchSlide RGB,40,200,sensor stress,selective,extra,images,869.0,,
+FetchSlide RGB,40,200,sensor stress,selective,extra_tasks,tasks,153.0,,
+FetchSlide RGB,40,200,sensor stress,selective,visible,tasks,200.0,,
+FetchSlide RGB,40,200,sensor stress,selective,gate_differs_from_clean,tasks,34.0,,
+FetchSlide RGB,40,200,sensor stress,selective,selective_minus_hits,pp,0.0,0.0,0.0
+FetchSlide RGB,40,200,sensor stress,selective,error_minus_selective,mm,0.0,0.0,0.0
+FetchSlide RGB,40,200,sensor stress,shuffle,hit,tasks,77.0,,
+FetchSlide RGB,40,200,sensor stress,shuffle,mm,mm,98.019144,,
+FetchSlide RGB,40,200,sensor stress,shuffle,extra,images,869.0,,
+FetchSlide RGB,40,200,sensor stress,shuffle,extra_tasks,tasks,153.0,,
+FetchSlide RGB,40,200,sensor stress,shuffle,visible,tasks,175.0,,
+FetchSlide RGB,40,200,sensor stress,shuffle,gate_differs_from_clean,tasks,68.0,,
+FetchSlide RGB,40,200,sensor stress,shuffle,selective_minus_hits,pp,10.0,3.5,16.0
+FetchSlide RGB,40,200,sensor stress,shuffle,error_minus_selective,mm,37.99599,25.89549,51.58302
+FetchSlide RGB,40,200,sensor stress,goal_first,hit,tasks,86.0,,
+FetchSlide RGB,40,200,sensor stress,goal_first,mm,mm,81.953516,,
+FetchSlide RGB,40,200,sensor stress,goal_first,extra,images,869.0,,
+FetchSlide RGB,40,200,sensor stress,goal_first,extra_tasks,tasks,153.0,,
+FetchSlide RGB,40,200,sensor stress,goal_first,visible,tasks,189.0,,
+FetchSlide RGB,40,200,sensor stress,goal_first,gate_differs_from_clean,tasks,46.0,,
+FetchSlide RGB,40,200,sensor stress,goal_first,selective_minus_hits,pp,5.5,2.0,9.0
+FetchSlide RGB,40,200,sensor stress,goal_first,error_minus_selective,mm,21.93036,9.8182,37.86466
+FetchSlide diagnosis,24,192,strong primary,frozen,error,mm,108.15068,101.81096,114.59251
+FetchSlide diagnosis,24,192,strong primary,frozen,minus_managed_mm,mm,47.64016,42.26208,52.94749
+FetchSlide diagnosis,24,192,strong primary,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,192,strong primary,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,192,strong primary,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,192,strong primary,frozen,lt30,fraction,0.083333,,
+FetchSlide diagnosis,24,192,strong primary,front,error,mm,92.7603,86.25779,99.77064
+FetchSlide diagnosis,24,192,strong primary,front,minus_managed_mm,mm,32.24978,26.27809,39.32619
+FetchSlide diagnosis,24,192,strong primary,front,n,new commands per case,10.697917,,
+FetchSlide diagnosis,24,192,strong primary,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,192,strong primary,front,adopt,fraction,0.473958,,
+FetchSlide diagnosis,24,192,strong primary,front,lt30,fraction,0.127604,,
+FetchSlide diagnosis,24,192,strong primary,front,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,192,strong primary,front,M_correct,cases,146.0,,
+FetchSlide diagnosis,24,192,strong primary,front,E_correct,cases,148.0,,
+FetchSlide diagnosis,24,192,strong primary,front,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,192,strong primary,no_memory,error,mm,103.40428,97.03089,109.80914
+FetchSlide diagnosis,24,192,strong primary,no_memory,minus_managed_mm,mm,42.89375,38.07681,47.64895
+FetchSlide diagnosis,24,192,strong primary,no_memory,n,new commands per case,9.53125,,
+FetchSlide diagnosis,24,192,strong primary,no_memory,views,extra images per case,4.651042,,
+FetchSlide diagnosis,24,192,strong primary,no_memory,adopt,fraction,0.5,,
+FetchSlide diagnosis,24,192,strong primary,no_memory,lt30,fraction,0.11263,,
+FetchSlide diagnosis,24,192,strong primary,always,error,mm,60.5427,55.88683,65.326
+FetchSlide diagnosis,24,192,strong primary,always,minus_managed_mm,mm,0.03217,-0.04991,0.12087
+FetchSlide diagnosis,24,192,strong primary,always,n,new commands per case,6.53125,,
+FetchSlide diagnosis,24,192,strong primary,always,views,extra images per case,3.1875,,
+FetchSlide diagnosis,24,192,strong primary,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,192,strong primary,always,lt30,fraction,0.194661,,
+FetchSlide diagnosis,24,192,strong primary,full_reg,error,mm,60.5702,55.91952,65.3473
+FetchSlide diagnosis,24,192,strong primary,full_reg,minus_managed_mm,mm,0.05967,-0.01444,0.14703
+FetchSlide diagnosis,24,192,strong primary,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,192,strong primary,full_reg,views,extra images per case,3.859375,,
+FetchSlide diagnosis,24,192,strong primary,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,192,strong primary,full_reg,lt30,fraction,0.19401,,
+FetchSlide diagnosis,24,192,strong primary,fixed,error,mm,60.4964,55.83317,65.27875
+FetchSlide diagnosis,24,192,strong primary,fixed,minus_managed_mm,mm,-0.01413,-0.04867,0.01563
+FetchSlide diagnosis,24,192,strong primary,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,192,strong primary,fixed,views,extra images per case,5.817708,,
+FetchSlide diagnosis,24,192,strong primary,fixed,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,192,strong primary,fixed,lt30,fraction,0.194661,,
+FetchSlide diagnosis,24,192,strong primary,fixed,exact_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,fixed,M_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,fixed,E_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,fixed,O_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,all_views,error,mm,60.49701,55.8342,65.30604
+FetchSlide diagnosis,24,192,strong primary,all_views,minus_managed_mm,mm,-0.01351,-0.08894,0.05716
+FetchSlide diagnosis,24,192,strong primary,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,192,strong primary,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,192,strong primary,all_views,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,192,strong primary,all_views,lt30,fraction,0.19401,,
+FetchSlide diagnosis,24,192,strong primary,all_views,exact_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,all_views,M_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,all_views,E_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,all_views,O_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,managed,error,mm,60.51053,55.85667,65.28505
+FetchSlide diagnosis,24,192,strong primary,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,192,strong primary,managed,n,new commands per case,9.53125,,
+FetchSlide diagnosis,24,192,strong primary,managed,views,extra images per case,4.651042,,
+FetchSlide diagnosis,24,192,strong primary,managed,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,192,strong primary,managed,lt30,fraction,0.194661,,
+FetchSlide diagnosis,24,192,strong primary,managed,exact_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,managed,M_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,managed,E_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,managed,O_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,strong primary,matched,error,mm,64.40768,59.75681,69.16612
+FetchSlide diagnosis,24,192,strong primary,matched,minus_managed_mm,mm,3.89716,2.71946,5.12793
+FetchSlide diagnosis,24,192,strong primary,matched,n,new commands per case,9.53125,,
+FetchSlide diagnosis,24,192,strong primary,matched,views,extra images per case,4.635417,,
+FetchSlide diagnosis,24,192,strong primary,matched,adopt,fraction,0.6875,,
+FetchSlide diagnosis,24,192,strong primary,matched,lt30,fraction,0.160156,,
+FetchSlide diagnosis,24,192,strong primary,ridge,error,mm,65.23383,60.61246,70.00038
+FetchSlide diagnosis,24,192,strong primary,ridge,minus_managed_mm,mm,4.7233,3.67344,5.7931
+FetchSlide diagnosis,24,192,strong primary,ridge,n,new commands per case,9.53125,,
+FetchSlide diagnosis,24,192,strong primary,ridge,views,extra images per case,4.651042,,
+FetchSlide diagnosis,24,192,strong primary,ridge,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,192,strong primary,ridge,lt30,fraction,0.177083,,
+FetchSlide diagnosis,24,96,strong shared_fault,frozen,error,mm,108.15068,101.81096,114.59251
+FetchSlide diagnosis,24,96,strong shared_fault,frozen,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong shared_fault,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,frozen,lt30,fraction,0.083333,,
+FetchSlide diagnosis,24,96,strong shared_fault,front,error,mm,125.00161,113.41458,138.35583
+FetchSlide diagnosis,24,96,strong shared_fault,front,minus_managed_mm,mm,16.85093,5.19359,31.40353
+FetchSlide diagnosis,24,96,strong shared_fault,front,n,new commands per case,11.895833,,
+FetchSlide diagnosis,24,96,strong shared_fault,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,front,adopt,fraction,0.197917,,
+FetchSlide diagnosis,24,96,strong shared_fault,front,lt30,fraction,0.061198,,
+FetchSlide diagnosis,24,96,strong shared_fault,front,exact_correct,cases,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,front,M_correct,cases,50.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,front,E_correct,cases,52.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,front,O_correct,cases,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,no_memory,error,mm,108.15068,101.81096,114.59251
+FetchSlide diagnosis,24,96,strong shared_fault,no_memory,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong shared_fault,no_memory,n,new commands per case,7.875,,
+FetchSlide diagnosis,24,96,strong shared_fault,no_memory,views,extra images per case,7.604167,,
+FetchSlide diagnosis,24,96,strong shared_fault,no_memory,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,no_memory,lt30,fraction,0.083333,,
+FetchSlide diagnosis,24,96,strong shared_fault,always,error,mm,166.75178,156.61013,177.05831
+FetchSlide diagnosis,24,96,strong shared_fault,always,minus_managed_mm,mm,58.6011,47.60294,70.31955
+FetchSlide diagnosis,24,96,strong shared_fault,always,n,new commands per case,7.875,,
+FetchSlide diagnosis,24,96,strong shared_fault,always,views,extra images per case,7.604167,,
+FetchSlide diagnosis,24,96,strong shared_fault,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,always,lt30,fraction,0.019531,,
+FetchSlide diagnosis,24,96,strong shared_fault,full_reg,error,mm,165.92275,156.04121,176.0562
+FetchSlide diagnosis,24,96,strong shared_fault,full_reg,minus_managed_mm,mm,57.77207,47.02347,69.40673
+FetchSlide diagnosis,24,96,strong shared_fault,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,full_reg,views,extra images per case,7.71875,,
+FetchSlide diagnosis,24,96,strong shared_fault,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,full_reg,lt30,fraction,0.020833,,
+FetchSlide diagnosis,24,96,strong shared_fault,fixed,error,mm,108.15068,101.81096,114.59251
+FetchSlide diagnosis,24,96,strong shared_fault,fixed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong shared_fault,fixed,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,fixed,views,extra images per case,7.71875,,
+FetchSlide diagnosis,24,96,strong shared_fault,fixed,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,fixed,lt30,fraction,0.083333,,
+FetchSlide diagnosis,24,96,strong shared_fault,fixed,exact_correct,cases,25.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,fixed,M_correct,cases,48.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,fixed,E_correct,cases,56.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,fixed,O_correct,cases,93.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,all_views,error,mm,108.15068,101.81096,114.59251
+FetchSlide diagnosis,24,96,strong shared_fault,all_views,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong shared_fault,all_views,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,all_views,views,extra images per case,8.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,all_views,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,all_views,lt30,fraction,0.083333,,
+FetchSlide diagnosis,24,96,strong shared_fault,all_views,exact_correct,cases,27.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,all_views,M_correct,cases,48.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,all_views,E_correct,cases,55.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,all_views,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,managed,error,mm,108.15068,101.81096,114.59251
+FetchSlide diagnosis,24,96,strong shared_fault,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong shared_fault,managed,n,new commands per case,7.875,,
+FetchSlide diagnosis,24,96,strong shared_fault,managed,views,extra images per case,7.604167,,
+FetchSlide diagnosis,24,96,strong shared_fault,managed,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,managed,lt30,fraction,0.083333,,
+FetchSlide diagnosis,24,96,strong shared_fault,managed,exact_correct,cases,23.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,managed,M_correct,cases,48.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,managed,E_correct,cases,56.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,managed,O_correct,cases,92.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,matched,error,mm,108.15068,101.81096,114.59251
+FetchSlide diagnosis,24,96,strong shared_fault,matched,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong shared_fault,matched,n,new commands per case,7.875,,
+FetchSlide diagnosis,24,96,strong shared_fault,matched,views,extra images per case,7.59375,,
+FetchSlide diagnosis,24,96,strong shared_fault,matched,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,matched,lt30,fraction,0.083333,,
+FetchSlide diagnosis,24,96,strong shared_fault,ridge,error,mm,108.15068,101.81096,114.59251
+FetchSlide diagnosis,24,96,strong shared_fault,ridge,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong shared_fault,ridge,n,new commands per case,7.875,,
+FetchSlide diagnosis,24,96,strong shared_fault,ridge,views,extra images per case,7.604167,,
+FetchSlide diagnosis,24,96,strong shared_fault,ridge,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,strong shared_fault,ridge,lt30,fraction,0.083333,,
+FetchSlide diagnosis,24,24,strong pure_observation,frozen,error,mm,60.5192,56.06347,65.20256
+FetchSlide diagnosis,24,24,strong pure_observation,frozen,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,strong pure_observation,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,frozen,lt30,fraction,0.197917,,
+FetchSlide diagnosis,24,24,strong pure_observation,front,error,mm,87.0619,68.14457,109.22744
+FetchSlide diagnosis,24,24,strong pure_observation,front,minus_managed_mm,mm,26.54271,7.15505,49.70365
+FetchSlide diagnosis,24,24,strong pure_observation,front,n,new commands per case,11.708333,,
+FetchSlide diagnosis,24,24,strong pure_observation,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,front,adopt,fraction,0.208333,,
+FetchSlide diagnosis,24,24,strong pure_observation,front,lt30,fraction,0.135417,,
+FetchSlide diagnosis,24,24,strong pure_observation,front,exact_correct,cases,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,front,M_correct,cases,1.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,front,E_correct,cases,8.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,front,O_correct,cases,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,no_memory,error,mm,60.5192,56.06347,65.20256
+FetchSlide diagnosis,24,24,strong pure_observation,no_memory,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,strong pure_observation,no_memory,n,new commands per case,5.125,,
+FetchSlide diagnosis,24,24,strong pure_observation,no_memory,views,extra images per case,4.958333,,
+FetchSlide diagnosis,24,24,strong pure_observation,no_memory,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,no_memory,lt30,fraction,0.197917,,
+FetchSlide diagnosis,24,24,strong pure_observation,always,error,mm,60.77656,56.19377,65.55582
+FetchSlide diagnosis,24,24,strong pure_observation,always,minus_managed_mm,mm,0.25736,-0.39926,0.96693
+FetchSlide diagnosis,24,24,strong pure_observation,always,n,new commands per case,5.125,,
+FetchSlide diagnosis,24,24,strong pure_observation,always,views,extra images per case,4.958333,,
+FetchSlide diagnosis,24,24,strong pure_observation,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,always,lt30,fraction,0.197917,,
+FetchSlide diagnosis,24,24,strong pure_observation,full_reg,error,mm,61.05747,56.56452,65.70702
+FetchSlide diagnosis,24,24,strong pure_observation,full_reg,minus_managed_mm,mm,0.53827,-0.0622,1.22741
+FetchSlide diagnosis,24,24,strong pure_observation,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,full_reg,views,extra images per case,7.625,,
+FetchSlide diagnosis,24,24,strong pure_observation,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,full_reg,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,24,strong pure_observation,fixed,error,mm,60.5192,56.06347,65.20256
+FetchSlide diagnosis,24,24,strong pure_observation,fixed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,strong pure_observation,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,fixed,views,extra images per case,11.583333,,
+FetchSlide diagnosis,24,24,strong pure_observation,fixed,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,fixed,lt30,fraction,0.197917,,
+FetchSlide diagnosis,24,24,strong pure_observation,fixed,exact_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,fixed,M_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,fixed,E_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,fixed,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,all_views,error,mm,60.5192,56.06347,65.20256
+FetchSlide diagnosis,24,24,strong pure_observation,all_views,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,strong pure_observation,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,all_views,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,all_views,lt30,fraction,0.197917,,
+FetchSlide diagnosis,24,24,strong pure_observation,all_views,exact_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,all_views,M_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,all_views,E_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,all_views,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,managed,error,mm,60.5192,56.06347,65.20256
+FetchSlide diagnosis,24,24,strong pure_observation,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,strong pure_observation,managed,n,new commands per case,5.125,,
+FetchSlide diagnosis,24,24,strong pure_observation,managed,views,extra images per case,4.958333,,
+FetchSlide diagnosis,24,24,strong pure_observation,managed,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,managed,lt30,fraction,0.197917,,
+FetchSlide diagnosis,24,24,strong pure_observation,managed,exact_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,managed,M_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,managed,E_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,managed,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,matched,error,mm,60.5192,56.06347,65.20256
+FetchSlide diagnosis,24,24,strong pure_observation,matched,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,strong pure_observation,matched,n,new commands per case,5.125,,
+FetchSlide diagnosis,24,24,strong pure_observation,matched,views,extra images per case,4.916667,,
+FetchSlide diagnosis,24,24,strong pure_observation,matched,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,matched,lt30,fraction,0.197917,,
+FetchSlide diagnosis,24,24,strong pure_observation,ridge,error,mm,60.5192,56.06347,65.20256
+FetchSlide diagnosis,24,24,strong pure_observation,ridge,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,strong pure_observation,ridge,n,new commands per case,5.125,,
+FetchSlide diagnosis,24,24,strong pure_observation,ridge,views,extra images per case,4.958333,,
+FetchSlide diagnosis,24,24,strong pure_observation,ridge,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,strong pure_observation,ridge,lt30,fraction,0.197917,,
+FetchSlide diagnosis,24,96,strong memory,frozen,error,mm,148.54146,138.3173,158.97057
+FetchSlide diagnosis,24,96,strong memory,frozen,minus_managed_mm,mm,86.38679,76.81767,95.76246
+FetchSlide diagnosis,24,96,strong memory,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,96,strong memory,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong memory,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,strong memory,frozen,lt30,fraction,0.028646,,
+FetchSlide diagnosis,24,96,strong memory,front,error,mm,110.07263,103.39904,116.64949
+FetchSlide diagnosis,24,96,strong memory,front,minus_managed_mm,mm,47.91796,42.30939,53.77077
+FetchSlide diagnosis,24,96,strong memory,front,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong memory,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong memory,front,adopt,fraction,0.59375,,
+FetchSlide diagnosis,24,96,strong memory,front,lt30,fraction,0.102865,,
+FetchSlide diagnosis,24,96,strong memory,front,exact_correct,cases,48.0,,
+FetchSlide diagnosis,24,96,strong memory,front,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,front,E_correct,cases,74.0,,
+FetchSlide diagnosis,24,96,strong memory,front,O_correct,cases,48.0,,
+FetchSlide diagnosis,24,96,strong memory,no_memory,error,mm,147.94218,137.22748,158.62951
+FetchSlide diagnosis,24,96,strong memory,no_memory,minus_managed_mm,mm,85.78751,76.15362,95.2979
+FetchSlide diagnosis,24,96,strong memory,no_memory,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong memory,no_memory,views,extra images per case,5.833333,,
+FetchSlide diagnosis,24,96,strong memory,no_memory,adopt,fraction,0.5,,
+FetchSlide diagnosis,24,96,strong memory,no_memory,lt30,fraction,0.020833,,
+FetchSlide diagnosis,24,96,strong memory,always,error,mm,62.15467,56.93792,67.46754
+FetchSlide diagnosis,24,96,strong memory,always,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong memory,always,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,strong memory,always,views,extra images per case,3.885417,,
+FetchSlide diagnosis,24,96,strong memory,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong memory,always,lt30,fraction,0.184896,,
+FetchSlide diagnosis,24,96,strong memory,full_reg,error,mm,62.15467,56.93792,67.46754
+FetchSlide diagnosis,24,96,strong memory,full_reg,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong memory,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,strong memory,full_reg,views,extra images per case,3.885417,,
+FetchSlide diagnosis,24,96,strong memory,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong memory,full_reg,lt30,fraction,0.184896,,
+FetchSlide diagnosis,24,96,strong memory,fixed,error,mm,62.15467,56.93792,67.46754
+FetchSlide diagnosis,24,96,strong memory,fixed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong memory,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong memory,fixed,views,extra images per case,5.833333,,
+FetchSlide diagnosis,24,96,strong memory,fixed,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong memory,fixed,lt30,fraction,0.184896,,
+FetchSlide diagnosis,24,96,strong memory,fixed,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,fixed,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,fixed,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,fixed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,all_views,error,mm,62.13626,56.88662,67.51836
+FetchSlide diagnosis,24,96,strong memory,all_views,minus_managed_mm,mm,-0.01841,-0.17961,0.12729
+FetchSlide diagnosis,24,96,strong memory,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong memory,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,96,strong memory,all_views,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong memory,all_views,lt30,fraction,0.184896,,
+FetchSlide diagnosis,24,96,strong memory,all_views,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,all_views,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,all_views,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,all_views,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,managed,error,mm,62.15467,56.93792,67.46754
+FetchSlide diagnosis,24,96,strong memory,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong memory,managed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong memory,managed,views,extra images per case,5.833333,,
+FetchSlide diagnosis,24,96,strong memory,managed,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong memory,managed,lt30,fraction,0.184896,,
+FetchSlide diagnosis,24,96,strong memory,managed,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,managed,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,managed,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,managed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong memory,matched,error,mm,62.10013,56.88966,67.39197
+FetchSlide diagnosis,24,96,strong memory,matched,minus_managed_mm,mm,-0.05454,-0.1294,0.01747
+FetchSlide diagnosis,24,96,strong memory,matched,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong memory,matched,views,extra images per case,5.833333,,
+FetchSlide diagnosis,24,96,strong memory,matched,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong memory,matched,lt30,fraction,0.184896,,
+FetchSlide diagnosis,24,96,strong memory,ridge,error,mm,62.10013,56.88966,67.39197
+FetchSlide diagnosis,24,96,strong memory,ridge,minus_managed_mm,mm,-0.05454,-0.1294,0.01747
+FetchSlide diagnosis,24,96,strong memory,ridge,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong memory,ridge,views,extra images per case,5.833333,,
+FetchSlide diagnosis,24,96,strong memory,ridge,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong memory,ridge,lt30,fraction,0.184896,,
+FetchSlide diagnosis,24,96,strong expression,frozen,error,mm,112.12274,105.09744,119.39397
+FetchSlide diagnosis,24,96,strong expression,frozen,minus_managed_mm,mm,52.9109,46.62561,59.07784
+FetchSlide diagnosis,24,96,strong expression,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,96,strong expression,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong expression,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,strong expression,frozen,lt30,fraction,0.052083,,
+FetchSlide diagnosis,24,96,strong expression,front,error,mm,93.47875,86.18269,101.11147
+FetchSlide diagnosis,24,96,strong expression,front,minus_managed_mm,mm,34.2669,28.08938,41.41001
+FetchSlide diagnosis,24,96,strong expression,front,n,new commands per case,11.21875,,
+FetchSlide diagnosis,24,96,strong expression,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong expression,front,adopt,fraction,0.604167,,
+FetchSlide diagnosis,24,96,strong expression,front,lt30,fraction,0.115885,,
+FetchSlide diagnosis,24,96,strong expression,front,exact_correct,cases,48.0,,
+FetchSlide diagnosis,24,96,strong expression,front,M_correct,cases,73.0,,
+FetchSlide diagnosis,24,96,strong expression,front,E_correct,cases,83.0,,
+FetchSlide diagnosis,24,96,strong expression,front,O_correct,cases,48.0,,
+FetchSlide diagnosis,24,96,strong expression,no_memory,error,mm,102.62993,95.53552,109.75855
+FetchSlide diagnosis,24,96,strong expression,no_memory,minus_managed_mm,mm,43.41809,38.54354,48.09667
+FetchSlide diagnosis,24,96,strong expression,no_memory,n,new commands per case,10.53125,,
+FetchSlide diagnosis,24,96,strong expression,no_memory,views,extra images per case,5.135417,,
+FetchSlide diagnosis,24,96,strong expression,no_memory,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong expression,no_memory,lt30,fraction,0.110677,,
+FetchSlide diagnosis,24,96,strong expression,always,error,mm,59.21184,54.24311,64.31625
+FetchSlide diagnosis,24,96,strong expression,always,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong expression,always,n,new commands per case,6.53125,,
+FetchSlide diagnosis,24,96,strong expression,always,views,extra images per case,3.177083,,
+FetchSlide diagnosis,24,96,strong expression,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong expression,always,lt30,fraction,0.190104,,
+FetchSlide diagnosis,24,96,strong expression,full_reg,error,mm,59.19662,54.20847,64.29437
+FetchSlide diagnosis,24,96,strong expression,full_reg,minus_managed_mm,mm,-0.01522,-0.1163,0.05601
+FetchSlide diagnosis,24,96,strong expression,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,strong expression,full_reg,views,extra images per case,3.854167,,
+FetchSlide diagnosis,24,96,strong expression,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong expression,full_reg,lt30,fraction,0.190104,,
+FetchSlide diagnosis,24,96,strong expression,fixed,error,mm,59.18359,54.21224,64.29067
+FetchSlide diagnosis,24,96,strong expression,fixed,minus_managed_mm,mm,-0.02826,-0.09733,0.03126
+FetchSlide diagnosis,24,96,strong expression,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong expression,fixed,views,extra images per case,5.8125,,
+FetchSlide diagnosis,24,96,strong expression,fixed,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong expression,fixed,lt30,fraction,0.190104,,
+FetchSlide diagnosis,24,96,strong expression,fixed,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,fixed,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,fixed,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,fixed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,all_views,error,mm,59.18352,54.16355,64.34303
+FetchSlide diagnosis,24,96,strong expression,all_views,minus_managed_mm,mm,-0.02832,-0.16184,0.09904
+FetchSlide diagnosis,24,96,strong expression,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong expression,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,96,strong expression,all_views,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong expression,all_views,lt30,fraction,0.190104,,
+FetchSlide diagnosis,24,96,strong expression,all_views,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,all_views,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,all_views,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,all_views,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,managed,error,mm,59.21184,54.24311,64.31625
+FetchSlide diagnosis,24,96,strong expression,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong expression,managed,n,new commands per case,10.53125,,
+FetchSlide diagnosis,24,96,strong expression,managed,views,extra images per case,5.135417,,
+FetchSlide diagnosis,24,96,strong expression,managed,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong expression,managed,lt30,fraction,0.190104,,
+FetchSlide diagnosis,24,96,strong expression,managed,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,managed,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,managed,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,managed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong expression,matched,error,mm,67.08116,62.07871,72.06955
+FetchSlide diagnosis,24,96,strong expression,matched,minus_managed_mm,mm,7.86931,5.50808,10.35102
+FetchSlide diagnosis,24,96,strong expression,matched,n,new commands per case,10.53125,,
+FetchSlide diagnosis,24,96,strong expression,matched,views,extra images per case,5.114583,,
+FetchSlide diagnosis,24,96,strong expression,matched,adopt,fraction,0.875,,
+FetchSlide diagnosis,24,96,strong expression,matched,lt30,fraction,0.121094,,
+FetchSlide diagnosis,24,96,strong expression,ridge,error,mm,68.73344,63.72785,73.86725
+FetchSlide diagnosis,24,96,strong expression,ridge,minus_managed_mm,mm,9.5216,7.42649,11.64896
+FetchSlide diagnosis,24,96,strong expression,ridge,n,new commands per case,10.53125,,
+FetchSlide diagnosis,24,96,strong expression,ridge,views,extra images per case,5.135417,,
+FetchSlide diagnosis,24,96,strong expression,ridge,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong expression,ridge,lt30,fraction,0.154948,,
+FetchSlide diagnosis,24,24,strong joint,frozen,error,mm,149.24487,138.07763,160.83307
+FetchSlide diagnosis,24,24,strong joint,frozen,minus_managed_mm,mm,88.05379,78.07827,97.79526
+FetchSlide diagnosis,24,24,strong joint,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,24,strong joint,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,24,strong joint,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,strong joint,frozen,lt30,fraction,0.026042,,
+FetchSlide diagnosis,24,24,strong joint,front,error,mm,158.47503,146.47113,170.64909
+FetchSlide diagnosis,24,24,strong joint,front,minus_managed_mm,mm,97.28394,85.85658,109.16384
+FetchSlide diagnosis,24,24,strong joint,front,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,strong joint,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,24,strong joint,front,adopt,fraction,0.208333,,
+FetchSlide diagnosis,24,24,strong joint,front,lt30,fraction,0.020833,,
+FetchSlide diagnosis,24,24,strong joint,front,exact_correct,cases,0.0,,
+FetchSlide diagnosis,24,24,strong joint,front,M_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,front,E_correct,cases,17.0,,
+FetchSlide diagnosis,24,24,strong joint,front,O_correct,cases,0.0,,
+FetchSlide diagnosis,24,24,strong joint,no_memory,error,mm,148.07543,136.41241,159.64777
+FetchSlide diagnosis,24,24,strong joint,no_memory,minus_managed_mm,mm,86.88434,77.06911,96.30306
+FetchSlide diagnosis,24,24,strong joint,no_memory,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,strong joint,no_memory,views,extra images per case,11.625,,
+FetchSlide diagnosis,24,24,strong joint,no_memory,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,strong joint,no_memory,lt30,fraction,0.010417,,
+FetchSlide diagnosis,24,24,strong joint,always,error,mm,61.19109,55.85337,66.8126
+FetchSlide diagnosis,24,24,strong joint,always,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,strong joint,always,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,24,strong joint,always,views,extra images per case,7.708333,,
+FetchSlide diagnosis,24,24,strong joint,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,strong joint,always,lt30,fraction,0.171875,,
+FetchSlide diagnosis,24,24,strong joint,full_reg,error,mm,61.19109,55.85337,66.8126
+FetchSlide diagnosis,24,24,strong joint,full_reg,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,strong joint,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,24,strong joint,full_reg,views,extra images per case,7.708333,,
+FetchSlide diagnosis,24,24,strong joint,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,strong joint,full_reg,lt30,fraction,0.171875,,
+FetchSlide diagnosis,24,24,strong joint,fixed,error,mm,61.19109,55.85337,66.8126
+FetchSlide diagnosis,24,24,strong joint,fixed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,strong joint,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,strong joint,fixed,views,extra images per case,11.625,,
+FetchSlide diagnosis,24,24,strong joint,fixed,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,strong joint,fixed,lt30,fraction,0.171875,,
+FetchSlide diagnosis,24,24,strong joint,fixed,exact_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,fixed,M_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,fixed,E_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,fixed,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,all_views,error,mm,61.17071,55.58685,67.12594
+FetchSlide diagnosis,24,24,strong joint,all_views,minus_managed_mm,mm,-0.02038,-0.61477,0.51889
+FetchSlide diagnosis,24,24,strong joint,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,strong joint,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,24,strong joint,all_views,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,strong joint,all_views,lt30,fraction,0.171875,,
+FetchSlide diagnosis,24,24,strong joint,all_views,exact_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,all_views,M_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,all_views,E_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,all_views,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,managed,error,mm,61.19109,55.85337,66.8126
+FetchSlide diagnosis,24,24,strong joint,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,strong joint,managed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,strong joint,managed,views,extra images per case,11.625,,
+FetchSlide diagnosis,24,24,strong joint,managed,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,strong joint,managed,lt30,fraction,0.171875,,
+FetchSlide diagnosis,24,24,strong joint,managed,exact_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,managed,M_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,managed,E_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,managed,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,strong joint,matched,error,mm,61.23411,55.89607,66.86112
+FetchSlide diagnosis,24,24,strong joint,matched,minus_managed_mm,mm,0.04302,-0.05115,0.13332
+FetchSlide diagnosis,24,24,strong joint,matched,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,strong joint,matched,views,extra images per case,11.625,,
+FetchSlide diagnosis,24,24,strong joint,matched,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,strong joint,matched,lt30,fraction,0.171875,,
+FetchSlide diagnosis,24,24,strong joint,ridge,error,mm,61.23411,55.89607,66.86112
+FetchSlide diagnosis,24,24,strong joint,ridge,minus_managed_mm,mm,0.04302,-0.05115,0.13332
+FetchSlide diagnosis,24,24,strong joint,ridge,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,strong joint,ridge,views,extra images per case,11.625,,
+FetchSlide diagnosis,24,24,strong joint,ridge,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,strong joint,ridge,lt30,fraction,0.171875,,
+FetchSlide diagnosis,24,96,strong clean,frozen,error,mm,108.15068,101.81096,114.59251
+FetchSlide diagnosis,24,96,strong clean,frozen,minus_managed_mm,mm,47.63169,42.28237,52.92607
+FetchSlide diagnosis,24,96,strong clean,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,96,strong clean,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong clean,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,strong clean,frozen,lt30,fraction,0.083333,,
+FetchSlide diagnosis,24,96,strong clean,front,error,mm,60.519,55.85568,65.31657
+FetchSlide diagnosis,24,96,strong clean,front,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong clean,front,n,new commands per case,9.5,,
+FetchSlide diagnosis,24,96,strong clean,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong clean,front,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,96,strong clean,front,lt30,fraction,0.19401,,
+FetchSlide diagnosis,24,96,strong clean,front,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,front,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,front,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,front,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,no_memory,error,mm,103.40325,97.03061,109.79648
+FetchSlide diagnosis,24,96,strong clean,no_memory,minus_managed_mm,mm,42.88425,38.07316,47.60935
+FetchSlide diagnosis,24,96,strong clean,no_memory,n,new commands per case,9.5,,
+FetchSlide diagnosis,24,96,strong clean,no_memory,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong clean,no_memory,adopt,fraction,0.5,,
+FetchSlide diagnosis,24,96,strong clean,no_memory,lt30,fraction,0.113281,,
+FetchSlide diagnosis,24,96,strong clean,always,error,mm,60.519,55.85568,65.31657
+FetchSlide diagnosis,24,96,strong clean,always,minus_managed_mm,mm,-0.0,-0.0,-0.0
+FetchSlide diagnosis,24,96,strong clean,always,n,new commands per case,6.5,,
+FetchSlide diagnosis,24,96,strong clean,always,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong clean,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong clean,always,lt30,fraction,0.19401,,
+FetchSlide diagnosis,24,96,strong clean,full_reg,error,mm,60.519,55.85568,65.31657
+FetchSlide diagnosis,24,96,strong clean,full_reg,minus_managed_mm,mm,-0.0,-0.0,0.0
+FetchSlide diagnosis,24,96,strong clean,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,strong clean,full_reg,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong clean,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong clean,full_reg,lt30,fraction,0.19401,,
+FetchSlide diagnosis,24,96,strong clean,fixed,error,mm,60.519,55.85568,65.31657
+FetchSlide diagnosis,24,96,strong clean,fixed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong clean,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong clean,fixed,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong clean,fixed,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,96,strong clean,fixed,lt30,fraction,0.19401,,
+FetchSlide diagnosis,24,96,strong clean,fixed,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,fixed,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,fixed,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,fixed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,all_views,error,mm,60.49701,55.8342,65.30604
+FetchSlide diagnosis,24,96,strong clean,all_views,minus_managed_mm,mm,-0.02198,-0.04394,0.00161
+FetchSlide diagnosis,24,96,strong clean,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong clean,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,96,strong clean,all_views,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,96,strong clean,all_views,lt30,fraction,0.19401,,
+FetchSlide diagnosis,24,96,strong clean,all_views,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,all_views,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,all_views,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,all_views,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,managed,error,mm,60.519,55.85568,65.31657
+FetchSlide diagnosis,24,96,strong clean,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong clean,managed,n,new commands per case,9.5,,
+FetchSlide diagnosis,24,96,strong clean,managed,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong clean,managed,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,96,strong clean,managed,lt30,fraction,0.19401,,
+FetchSlide diagnosis,24,96,strong clean,managed,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,managed,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,managed,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,managed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong clean,matched,error,mm,64.48732,59.80444,69.25473
+FetchSlide diagnosis,24,96,strong clean,matched,minus_managed_mm,mm,3.96833,2.79645,5.19709
+FetchSlide diagnosis,24,96,strong clean,matched,n,new commands per case,9.5,,
+FetchSlide diagnosis,24,96,strong clean,matched,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong clean,matched,adopt,fraction,0.6875,,
+FetchSlide diagnosis,24,96,strong clean,matched,lt30,fraction,0.158854,,
+FetchSlide diagnosis,24,96,strong clean,ridge,error,mm,65.37055,60.70756,70.16234
+FetchSlide diagnosis,24,96,strong clean,ridge,minus_managed_mm,mm,4.85155,3.78512,5.92274
+FetchSlide diagnosis,24,96,strong clean,ridge,n,new commands per case,9.5,,
+FetchSlide diagnosis,24,96,strong clean,ridge,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong clean,ridge,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,96,strong clean,ridge,lt30,fraction,0.175781,,
+FetchSlide diagnosis,24,96,strong single,frozen,error,mm,108.15068,101.81096,114.59251
+FetchSlide diagnosis,24,96,strong single,frozen,minus_managed_mm,mm,47.64863,42.26747,52.96924
+FetchSlide diagnosis,24,96,strong single,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,96,strong single,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong single,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,strong single,frozen,lt30,fraction,0.083333,,
+FetchSlide diagnosis,24,96,strong single,front,error,mm,125.00161,113.41458,138.35583
+FetchSlide diagnosis,24,96,strong single,front,minus_managed_mm,mm,64.49955,52.55618,78.65238
+FetchSlide diagnosis,24,96,strong single,front,n,new commands per case,11.895833,,
+FetchSlide diagnosis,24,96,strong single,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,strong single,front,adopt,fraction,0.197917,,
+FetchSlide diagnosis,24,96,strong single,front,lt30,fraction,0.061198,,
+FetchSlide diagnosis,24,96,strong single,front,exact_correct,cases,0.0,,
+FetchSlide diagnosis,24,96,strong single,front,M_correct,cases,50.0,,
+FetchSlide diagnosis,24,96,strong single,front,E_correct,cases,52.0,,
+FetchSlide diagnosis,24,96,strong single,front,O_correct,cases,0.0,,
+FetchSlide diagnosis,24,96,strong single,no_memory,error,mm,103.40531,97.02791,109.83008
+FetchSlide diagnosis,24,96,strong single,no_memory,minus_managed_mm,mm,42.90325,38.06783,47.68146
+FetchSlide diagnosis,24,96,strong single,no_memory,n,new commands per case,9.5625,,
+FetchSlide diagnosis,24,96,strong single,no_memory,views,extra images per case,9.302083,,
+FetchSlide diagnosis,24,96,strong single,no_memory,adopt,fraction,0.5,,
+FetchSlide diagnosis,24,96,strong single,no_memory,lt30,fraction,0.111979,,
+FetchSlide diagnosis,24,96,strong single,always,error,mm,60.5664,55.90614,65.34791
+FetchSlide diagnosis,24,96,strong single,always,minus_managed_mm,mm,0.06434,-0.09981,0.24173
+FetchSlide diagnosis,24,96,strong single,always,n,new commands per case,6.5625,,
+FetchSlide diagnosis,24,96,strong single,always,views,extra images per case,6.375,,
+FetchSlide diagnosis,24,96,strong single,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong single,always,lt30,fraction,0.195312,,
+FetchSlide diagnosis,24,96,strong single,full_reg,error,mm,60.6214,55.97337,65.38091
+FetchSlide diagnosis,24,96,strong single,full_reg,minus_managed_mm,mm,0.11934,-0.02888,0.29406
+FetchSlide diagnosis,24,96,strong single,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,strong single,full_reg,views,extra images per case,7.71875,,
+FetchSlide diagnosis,24,96,strong single,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,strong single,full_reg,lt30,fraction,0.19401,,
+FetchSlide diagnosis,24,96,strong single,fixed,error,mm,60.4738,55.82604,65.24492
+FetchSlide diagnosis,24,96,strong single,fixed,minus_managed_mm,mm,-0.02826,-0.09733,0.03126
+FetchSlide diagnosis,24,96,strong single,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong single,fixed,views,extra images per case,11.635417,,
+FetchSlide diagnosis,24,96,strong single,fixed,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,96,strong single,fixed,lt30,fraction,0.195312,,
+FetchSlide diagnosis,24,96,strong single,fixed,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,fixed,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,fixed,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,fixed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,all_views,error,mm,60.49701,55.8342,65.30604
+FetchSlide diagnosis,24,96,strong single,all_views,minus_managed_mm,mm,-0.00504,-0.15002,0.13513
+FetchSlide diagnosis,24,96,strong single,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,strong single,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,96,strong single,all_views,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,96,strong single,all_views,lt30,fraction,0.19401,,
+FetchSlide diagnosis,24,96,strong single,all_views,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,all_views,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,all_views,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,all_views,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,managed,error,mm,60.50206,55.85766,65.25269
+FetchSlide diagnosis,24,96,strong single,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,strong single,managed,n,new commands per case,9.5625,,
+FetchSlide diagnosis,24,96,strong single,managed,views,extra images per case,9.302083,,
+FetchSlide diagnosis,24,96,strong single,managed,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,96,strong single,managed,lt30,fraction,0.195312,,
+FetchSlide diagnosis,24,96,strong single,managed,exact_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,managed,M_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,managed,E_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,managed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,strong single,matched,error,mm,64.32804,59.68727,69.05107
+FetchSlide diagnosis,24,96,strong single,matched,minus_managed_mm,mm,3.82599,2.62278,5.09374
+FetchSlide diagnosis,24,96,strong single,matched,n,new commands per case,9.5625,,
+FetchSlide diagnosis,24,96,strong single,matched,views,extra images per case,9.270833,,
+FetchSlide diagnosis,24,96,strong single,matched,adopt,fraction,0.6875,,
+FetchSlide diagnosis,24,96,strong single,matched,lt30,fraction,0.161458,,
+FetchSlide diagnosis,24,96,strong single,ridge,error,mm,65.0971,60.54559,69.86734
+FetchSlide diagnosis,24,96,strong single,ridge,minus_managed_mm,mm,4.59505,3.47775,5.72619
+FetchSlide diagnosis,24,96,strong single,ridge,n,new commands per case,9.5625,,
+FetchSlide diagnosis,24,96,strong single,ridge,views,extra images per case,9.302083,,
+FetchSlide diagnosis,24,96,strong single,ridge,adopt,fraction,0.75,,
+FetchSlide diagnosis,24,96,strong single,ridge,lt30,fraction,0.178385,,
+FetchSlide diagnosis,24,192,weak primary,frozen,error,mm,72.48532,67.23933,78.0685
+FetchSlide diagnosis,24,192,weak primary,frozen,minus_managed_mm,mm,9.7539,6.87497,12.84442
+FetchSlide diagnosis,24,192,weak primary,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,192,weak primary,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,192,weak primary,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,192,weak primary,frozen,lt30,fraction,0.114583,,
+FetchSlide diagnosis,24,192,weak primary,front,error,mm,69.79522,64.70938,75.19296
+FetchSlide diagnosis,24,192,weak primary,front,minus_managed_mm,mm,7.0638,5.23831,9.08133
+FetchSlide diagnosis,24,192,weak primary,front,n,new commands per case,10.229167,,
+FetchSlide diagnosis,24,192,weak primary,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,192,weak primary,front,adopt,fraction,0.375,,
+FetchSlide diagnosis,24,192,weak primary,front,lt30,fraction,0.145182,,
+FetchSlide diagnosis,24,192,weak primary,front,exact_correct,cases,80.0,,
+FetchSlide diagnosis,24,192,weak primary,front,M_correct,cases,152.0,,
+FetchSlide diagnosis,24,192,weak primary,front,E_correct,cases,151.0,,
+FetchSlide diagnosis,24,192,weak primary,front,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,192,weak primary,no_memory,error,mm,69.64731,64.67761,74.84794
+FetchSlide diagnosis,24,192,weak primary,no_memory,minus_managed_mm,mm,6.91589,4.37659,9.57108
+FetchSlide diagnosis,24,192,weak primary,no_memory,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,192,weak primary,no_memory,views,extra images per case,4.317708,,
+FetchSlide diagnosis,24,192,weak primary,no_memory,adopt,fraction,0.40625,,
+FetchSlide diagnosis,24,192,weak primary,no_memory,lt30,fraction,0.130208,,
+FetchSlide diagnosis,24,192,weak primary,always,error,mm,62.221,57.98193,66.52824
+FetchSlide diagnosis,24,192,weak primary,always,minus_managed_mm,mm,-0.51042,-1.15373,0.03504
+FetchSlide diagnosis,24,192,weak primary,always,n,new commands per case,6.5,,
+FetchSlide diagnosis,24,192,weak primary,always,views,extra images per case,3.078125,,
+FetchSlide diagnosis,24,192,weak primary,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,192,weak primary,always,lt30,fraction,0.189453,,
+FetchSlide diagnosis,24,192,weak primary,full_reg,error,mm,62.15974,57.95315,66.42115
+FetchSlide diagnosis,24,192,weak primary,full_reg,minus_managed_mm,mm,-0.57168,-1.19892,-0.03367
+FetchSlide diagnosis,24,192,weak primary,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,192,weak primary,full_reg,views,extra images per case,3.786458,,
+FetchSlide diagnosis,24,192,weak primary,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,192,weak primary,full_reg,lt30,fraction,0.188802,,
+FetchSlide diagnosis,24,192,weak primary,fixed,error,mm,62.32129,58.04965,66.66688
+FetchSlide diagnosis,24,192,weak primary,fixed,minus_managed_mm,mm,-0.41013,-0.756,-0.11832
+FetchSlide diagnosis,24,192,weak primary,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,192,weak primary,fixed,views,extra images per case,5.640625,,
+FetchSlide diagnosis,24,192,weak primary,fixed,adopt,fraction,0.697917,,
+FetchSlide diagnosis,24,192,weak primary,fixed,lt30,fraction,0.191406,,
+FetchSlide diagnosis,24,192,weak primary,fixed,exact_correct,cases,160.0,,
+FetchSlide diagnosis,24,192,weak primary,fixed,M_correct,cases,188.0,,
+FetchSlide diagnosis,24,192,weak primary,fixed,E_correct,cases,164.0,,
+FetchSlide diagnosis,24,192,weak primary,fixed,O_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,weak primary,all_views,error,mm,62.23286,57.95184,66.56578
+FetchSlide diagnosis,24,192,weak primary,all_views,minus_managed_mm,mm,-0.49856,-0.88911,-0.18071
+FetchSlide diagnosis,24,192,weak primary,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,192,weak primary,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,192,weak primary,all_views,adopt,fraction,0.697917,,
+FetchSlide diagnosis,24,192,weak primary,all_views,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,192,weak primary,all_views,exact_correct,cases,160.0,,
+FetchSlide diagnosis,24,192,weak primary,all_views,M_correct,cases,188.0,,
+FetchSlide diagnosis,24,192,weak primary,all_views,E_correct,cases,164.0,,
+FetchSlide diagnosis,24,192,weak primary,all_views,O_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,weak primary,managed,error,mm,62.73142,58.44137,67.10761
+FetchSlide diagnosis,24,192,weak primary,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,192,weak primary,managed,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,192,weak primary,managed,views,extra images per case,4.317708,,
+FetchSlide diagnosis,24,192,weak primary,managed,adopt,fraction,0.625,,
+FetchSlide diagnosis,24,192,weak primary,managed,lt30,fraction,0.186849,,
+FetchSlide diagnosis,24,192,weak primary,managed,exact_correct,cases,160.0,,
+FetchSlide diagnosis,24,192,weak primary,managed,M_correct,cases,188.0,,
+FetchSlide diagnosis,24,192,weak primary,managed,E_correct,cases,164.0,,
+FetchSlide diagnosis,24,192,weak primary,managed,O_correct,cases,192.0,,
+FetchSlide diagnosis,24,192,weak primary,matched,error,mm,63.58138,59.35475,67.87055
+FetchSlide diagnosis,24,192,weak primary,matched,minus_managed_mm,mm,0.84997,-0.08517,1.83019
+FetchSlide diagnosis,24,192,weak primary,matched,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,192,weak primary,matched,views,extra images per case,4.317708,,
+FetchSlide diagnosis,24,192,weak primary,matched,adopt,fraction,0.59375,,
+FetchSlide diagnosis,24,192,weak primary,matched,lt30,fraction,0.178385,,
+FetchSlide diagnosis,24,192,weak primary,ridge,error,mm,64.33055,59.88618,68.79812
+FetchSlide diagnosis,24,192,weak primary,ridge,minus_managed_mm,mm,1.59914,0.91615,2.33258
+FetchSlide diagnosis,24,192,weak primary,ridge,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,192,weak primary,ridge,views,extra images per case,4.317708,,
+FetchSlide diagnosis,24,192,weak primary,ridge,adopt,fraction,0.609375,,
+FetchSlide diagnosis,24,192,weak primary,ridge,lt30,fraction,0.178385,,
+FetchSlide diagnosis,24,96,weak shared_fault,frozen,error,mm,72.48532,67.23933,78.0685
+FetchSlide diagnosis,24,96,weak shared_fault,frozen,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak shared_fault,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,frozen,lt30,fraction,0.114583,,
+FetchSlide diagnosis,24,96,weak shared_fault,front,error,mm,76.90526,70.6277,83.8167
+FetchSlide diagnosis,24,96,weak shared_fault,front,minus_managed_mm,mm,4.41994,1.42091,8.03087
+FetchSlide diagnosis,24,96,weak shared_fault,front,n,new commands per case,11.291667,,
+FetchSlide diagnosis,24,96,weak shared_fault,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,front,adopt,fraction,0.125,,
+FetchSlide diagnosis,24,96,weak shared_fault,front,lt30,fraction,0.102865,,
+FetchSlide diagnosis,24,96,weak shared_fault,front,exact_correct,cases,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,front,M_correct,cases,58.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,front,E_correct,cases,69.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,front,O_correct,cases,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,no_memory,error,mm,72.48532,67.23933,78.0685
+FetchSlide diagnosis,24,96,weak shared_fault,no_memory,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak shared_fault,no_memory,n,new commands per case,7.59375,,
+FetchSlide diagnosis,24,96,weak shared_fault,no_memory,views,extra images per case,7.1875,,
+FetchSlide diagnosis,24,96,weak shared_fault,no_memory,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,no_memory,lt30,fraction,0.114583,,
+FetchSlide diagnosis,24,96,weak shared_fault,always,error,mm,106.20392,97.62767,114.47862
+FetchSlide diagnosis,24,96,weak shared_fault,always,minus_managed_mm,mm,33.71859,26.22411,41.93886
+FetchSlide diagnosis,24,96,weak shared_fault,always,n,new commands per case,7.59375,,
+FetchSlide diagnosis,24,96,weak shared_fault,always,views,extra images per case,7.1875,,
+FetchSlide diagnosis,24,96,weak shared_fault,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,always,lt30,fraction,0.044271,,
+FetchSlide diagnosis,24,96,weak shared_fault,full_reg,error,mm,106.08326,97.39378,114.49728
+FetchSlide diagnosis,24,96,weak shared_fault,full_reg,minus_managed_mm,mm,33.59794,26.35434,41.61638
+FetchSlide diagnosis,24,96,weak shared_fault,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,full_reg,views,extra images per case,7.572917,,
+FetchSlide diagnosis,24,96,weak shared_fault,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,full_reg,lt30,fraction,0.044271,,
+FetchSlide diagnosis,24,96,weak shared_fault,fixed,error,mm,72.48532,67.23933,78.0685
+FetchSlide diagnosis,24,96,weak shared_fault,fixed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak shared_fault,fixed,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,fixed,views,extra images per case,7.572917,,
+FetchSlide diagnosis,24,96,weak shared_fault,fixed,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,fixed,lt30,fraction,0.114583,,
+FetchSlide diagnosis,24,96,weak shared_fault,fixed,exact_correct,cases,26.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,fixed,M_correct,cases,50.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,fixed,E_correct,cases,70.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,fixed,O_correct,cases,73.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,all_views,error,mm,72.48532,67.23933,78.0685
+FetchSlide diagnosis,24,96,weak shared_fault,all_views,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak shared_fault,all_views,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,all_views,views,extra images per case,8.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,all_views,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,all_views,lt30,fraction,0.114583,,
+FetchSlide diagnosis,24,96,weak shared_fault,all_views,exact_correct,cases,26.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,all_views,M_correct,cases,50.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,all_views,E_correct,cases,70.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,all_views,O_correct,cases,73.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,managed,error,mm,72.48532,67.23933,78.0685
+FetchSlide diagnosis,24,96,weak shared_fault,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak shared_fault,managed,n,new commands per case,7.59375,,
+FetchSlide diagnosis,24,96,weak shared_fault,managed,views,extra images per case,7.1875,,
+FetchSlide diagnosis,24,96,weak shared_fault,managed,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,managed,lt30,fraction,0.114583,,
+FetchSlide diagnosis,24,96,weak shared_fault,managed,exact_correct,cases,29.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,managed,M_correct,cases,59.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,managed,E_correct,cases,69.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,managed,O_correct,cases,73.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,matched,error,mm,72.48532,67.23933,78.0685
+FetchSlide diagnosis,24,96,weak shared_fault,matched,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak shared_fault,matched,n,new commands per case,7.59375,,
+FetchSlide diagnosis,24,96,weak shared_fault,matched,views,extra images per case,7.197917,,
+FetchSlide diagnosis,24,96,weak shared_fault,matched,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,matched,lt30,fraction,0.114583,,
+FetchSlide diagnosis,24,96,weak shared_fault,ridge,error,mm,72.48532,67.23933,78.0685
+FetchSlide diagnosis,24,96,weak shared_fault,ridge,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak shared_fault,ridge,n,new commands per case,7.59375,,
+FetchSlide diagnosis,24,96,weak shared_fault,ridge,views,extra images per case,7.1875,,
+FetchSlide diagnosis,24,96,weak shared_fault,ridge,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,weak shared_fault,ridge,lt30,fraction,0.114583,,
+FetchSlide diagnosis,24,24,weak pure_observation,frozen,error,mm,62.04824,58.05253,66.29664
+FetchSlide diagnosis,24,24,weak pure_observation,frozen,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,weak pure_observation,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,frozen,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,24,weak pure_observation,front,error,mm,64.97462,58.95615,72.53761
+FetchSlide diagnosis,24,24,weak pure_observation,front,minus_managed_mm,mm,2.92638,0.0,7.72432
+FetchSlide diagnosis,24,24,weak pure_observation,front,n,new commands per case,10.583333,,
+FetchSlide diagnosis,24,24,weak pure_observation,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,front,adopt,fraction,0.083333,,
+FetchSlide diagnosis,24,24,weak pure_observation,front,lt30,fraction,0.1875,,
+FetchSlide diagnosis,24,24,weak pure_observation,front,exact_correct,cases,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,front,M_correct,cases,6.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,front,E_correct,cases,21.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,front,O_correct,cases,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,no_memory,error,mm,62.04824,58.05253,66.29664
+FetchSlide diagnosis,24,24,weak pure_observation,no_memory,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,weak pure_observation,no_memory,n,new commands per case,5.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,no_memory,views,extra images per case,4.708333,,
+FetchSlide diagnosis,24,24,weak pure_observation,no_memory,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,no_memory,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,24,weak pure_observation,always,error,mm,62.59022,58.32865,67.15237
+FetchSlide diagnosis,24,24,weak pure_observation,always,minus_managed_mm,mm,0.54198,-0.09441,1.44893
+FetchSlide diagnosis,24,24,weak pure_observation,always,n,new commands per case,5.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,always,views,extra images per case,4.708333,,
+FetchSlide diagnosis,24,24,weak pure_observation,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,always,lt30,fraction,0.1875,,
+FetchSlide diagnosis,24,24,weak pure_observation,full_reg,error,mm,62.67434,58.71543,66.87445
+FetchSlide diagnosis,24,24,weak pure_observation,full_reg,minus_managed_mm,mm,0.6261,0.14893,1.23208
+FetchSlide diagnosis,24,24,weak pure_observation,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,full_reg,views,extra images per case,7.5,,
+FetchSlide diagnosis,24,24,weak pure_observation,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,full_reg,lt30,fraction,0.182292,,
+FetchSlide diagnosis,24,24,weak pure_observation,fixed,error,mm,62.04824,58.05253,66.29664
+FetchSlide diagnosis,24,24,weak pure_observation,fixed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,weak pure_observation,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,fixed,views,extra images per case,11.208333,,
+FetchSlide diagnosis,24,24,weak pure_observation,fixed,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,fixed,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,24,weak pure_observation,fixed,exact_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,fixed,M_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,fixed,E_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,fixed,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,all_views,error,mm,62.04824,58.05253,66.29664
+FetchSlide diagnosis,24,24,weak pure_observation,all_views,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,weak pure_observation,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,all_views,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,all_views,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,24,weak pure_observation,all_views,exact_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,all_views,M_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,all_views,E_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,all_views,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,managed,error,mm,62.04824,58.05253,66.29664
+FetchSlide diagnosis,24,24,weak pure_observation,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,weak pure_observation,managed,n,new commands per case,5.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,managed,views,extra images per case,4.708333,,
+FetchSlide diagnosis,24,24,weak pure_observation,managed,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,managed,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,24,weak pure_observation,managed,exact_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,managed,M_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,managed,E_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,managed,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,matched,error,mm,62.04824,58.05253,66.29664
+FetchSlide diagnosis,24,24,weak pure_observation,matched,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,weak pure_observation,matched,n,new commands per case,5.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,matched,views,extra images per case,4.708333,,
+FetchSlide diagnosis,24,24,weak pure_observation,matched,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,matched,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,24,weak pure_observation,ridge,error,mm,62.04824,58.05253,66.29664
+FetchSlide diagnosis,24,24,weak pure_observation,ridge,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,weak pure_observation,ridge,n,new commands per case,5.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,ridge,views,extra images per case,4.708333,,
+FetchSlide diagnosis,24,24,weak pure_observation,ridge,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,weak pure_observation,ridge,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,96,weak memory,frozen,error,mm,79.5061,72.56508,87.10407
+FetchSlide diagnosis,24,96,weak memory,frozen,minus_managed_mm,mm,16.18536,10.93434,21.98885
+FetchSlide diagnosis,24,96,weak memory,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,96,weak memory,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak memory,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,weak memory,frozen,lt30,fraction,0.075521,,
+FetchSlide diagnosis,24,96,weak memory,front,error,mm,74.53245,68.70759,80.67198
+FetchSlide diagnosis,24,96,weak memory,front,minus_managed_mm,mm,11.21171,8.17554,14.45492
+FetchSlide diagnosis,24,96,weak memory,front,n,new commands per case,11.885417,,
+FetchSlide diagnosis,24,96,weak memory,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak memory,front,adopt,fraction,0.541667,,
+FetchSlide diagnosis,24,96,weak memory,front,lt30,fraction,0.125,,
+FetchSlide diagnosis,24,96,weak memory,front,exact_correct,cases,39.0,,
+FetchSlide diagnosis,24,96,weak memory,front,M_correct,cases,93.0,,
+FetchSlide diagnosis,24,96,weak memory,front,E_correct,cases,76.0,,
+FetchSlide diagnosis,24,96,weak memory,front,O_correct,cases,48.0,,
+FetchSlide diagnosis,24,96,weak memory,no_memory,error,mm,77.15252,70.49065,84.26638
+FetchSlide diagnosis,24,96,weak memory,no_memory,minus_managed_mm,mm,13.83178,8.75318,19.14217
+FetchSlide diagnosis,24,96,weak memory,no_memory,n,new commands per case,11.916667,,
+FetchSlide diagnosis,24,96,weak memory,no_memory,views,extra images per case,5.614583,,
+FetchSlide diagnosis,24,96,weak memory,no_memory,adopt,fraction,0.458333,,
+FetchSlide diagnosis,24,96,weak memory,no_memory,lt30,fraction,0.075521,,
+FetchSlide diagnosis,24,96,weak memory,always,error,mm,63.01581,58.68162,67.33846
+FetchSlide diagnosis,24,96,weak memory,always,minus_managed_mm,mm,-0.30493,-1.16515,0.38273
+FetchSlide diagnosis,24,96,weak memory,always,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,weak memory,always,views,extra images per case,3.802083,,
+FetchSlide diagnosis,24,96,weak memory,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak memory,always,lt30,fraction,0.184896,,
+FetchSlide diagnosis,24,96,weak memory,full_reg,error,mm,62.8085,58.46756,67.17586
+FetchSlide diagnosis,24,96,weak memory,full_reg,minus_managed_mm,mm,-0.51224,-1.43553,0.27461
+FetchSlide diagnosis,24,96,weak memory,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,weak memory,full_reg,views,extra images per case,3.802083,,
+FetchSlide diagnosis,24,96,weak memory,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak memory,full_reg,lt30,fraction,0.1875,,
+FetchSlide diagnosis,24,96,weak memory,fixed,error,mm,63.32074,58.77975,67.83571
+FetchSlide diagnosis,24,96,weak memory,fixed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak memory,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,weak memory,fixed,views,extra images per case,5.65625,,
+FetchSlide diagnosis,24,96,weak memory,fixed,adopt,fraction,0.895833,,
+FetchSlide diagnosis,24,96,weak memory,fixed,lt30,fraction,0.188802,,
+FetchSlide diagnosis,24,96,weak memory,fixed,exact_correct,cases,78.0,,
+FetchSlide diagnosis,24,96,weak memory,fixed,M_correct,cases,92.0,,
+FetchSlide diagnosis,24,96,weak memory,fixed,E_correct,cases,82.0,,
+FetchSlide diagnosis,24,96,weak memory,fixed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak memory,all_views,error,mm,63.18971,58.66166,67.6879
+FetchSlide diagnosis,24,96,weak memory,all_views,minus_managed_mm,mm,-0.13103,-0.27685,-0.02165
+FetchSlide diagnosis,24,96,weak memory,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,weak memory,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,96,weak memory,all_views,adopt,fraction,0.895833,,
+FetchSlide diagnosis,24,96,weak memory,all_views,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,96,weak memory,all_views,exact_correct,cases,78.0,,
+FetchSlide diagnosis,24,96,weak memory,all_views,M_correct,cases,92.0,,
+FetchSlide diagnosis,24,96,weak memory,all_views,E_correct,cases,82.0,,
+FetchSlide diagnosis,24,96,weak memory,all_views,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak memory,managed,error,mm,63.32074,58.77975,67.83571
+FetchSlide diagnosis,24,96,weak memory,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak memory,managed,n,new commands per case,11.916667,,
+FetchSlide diagnosis,24,96,weak memory,managed,views,extra images per case,5.614583,,
+FetchSlide diagnosis,24,96,weak memory,managed,adopt,fraction,0.895833,,
+FetchSlide diagnosis,24,96,weak memory,managed,lt30,fraction,0.188802,,
+FetchSlide diagnosis,24,96,weak memory,managed,exact_correct,cases,78.0,,
+FetchSlide diagnosis,24,96,weak memory,managed,M_correct,cases,92.0,,
+FetchSlide diagnosis,24,96,weak memory,managed,E_correct,cases,82.0,,
+FetchSlide diagnosis,24,96,weak memory,managed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak memory,matched,error,mm,63.21107,58.68041,67.7364
+FetchSlide diagnosis,24,96,weak memory,matched,minus_managed_mm,mm,-0.10967,-0.31895,0.01159
+FetchSlide diagnosis,24,96,weak memory,matched,n,new commands per case,11.916667,,
+FetchSlide diagnosis,24,96,weak memory,matched,views,extra images per case,5.614583,,
+FetchSlide diagnosis,24,96,weak memory,matched,adopt,fraction,0.895833,,
+FetchSlide diagnosis,24,96,weak memory,matched,lt30,fraction,0.195312,,
+FetchSlide diagnosis,24,96,weak memory,ridge,error,mm,63.21107,58.68041,67.7364
+FetchSlide diagnosis,24,96,weak memory,ridge,minus_managed_mm,mm,-0.10967,-0.31895,0.01159
+FetchSlide diagnosis,24,96,weak memory,ridge,n,new commands per case,11.916667,,
+FetchSlide diagnosis,24,96,weak memory,ridge,views,extra images per case,5.614583,,
+FetchSlide diagnosis,24,96,weak memory,ridge,adopt,fraction,0.895833,,
+FetchSlide diagnosis,24,96,weak memory,ridge,lt30,fraction,0.195312,,
+FetchSlide diagnosis,24,96,weak expression,frozen,error,mm,74.93913,69.13771,81.14735
+FetchSlide diagnosis,24,96,weak expression,frozen,minus_managed_mm,mm,12.73673,9.1163,16.41346
+FetchSlide diagnosis,24,96,weak expression,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,96,weak expression,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak expression,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,weak expression,frozen,lt30,fraction,0.096354,,
+FetchSlide diagnosis,24,96,weak expression,front,error,mm,70.44074,65.36359,75.75001
+FetchSlide diagnosis,24,96,weak expression,front,minus_managed_mm,mm,8.23835,5.92974,10.68563
+FetchSlide diagnosis,24,96,weak expression,front,n,new commands per case,10.677083,,
+FetchSlide diagnosis,24,96,weak expression,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak expression,front,adopt,fraction,0.479167,,
+FetchSlide diagnosis,24,96,weak expression,front,lt30,fraction,0.13151,,
+FetchSlide diagnosis,24,96,weak expression,front,exact_correct,cases,33.0,,
+FetchSlide diagnosis,24,96,weak expression,front,M_correct,cases,76.0,,
+FetchSlide diagnosis,24,96,weak expression,front,E_correct,cases,60.0,,
+FetchSlide diagnosis,24,96,weak expression,front,O_correct,cases,48.0,,
+FetchSlide diagnosis,24,96,weak expression,no_memory,error,mm,69.2631,63.88768,74.8695
+FetchSlide diagnosis,24,96,weak expression,no_memory,minus_managed_mm,mm,7.0607,4.37334,9.70248
+FetchSlide diagnosis,24,96,weak expression,no_memory,n,new commands per case,9.916667,,
+FetchSlide diagnosis,24,96,weak expression,no_memory,views,extra images per case,4.65625,,
+FetchSlide diagnosis,24,96,weak expression,no_memory,adopt,fraction,0.8125,,
+FetchSlide diagnosis,24,96,weak expression,no_memory,lt30,fraction,0.127604,,
+FetchSlide diagnosis,24,96,weak expression,always,error,mm,61.35099,56.79583,65.96253
+FetchSlide diagnosis,24,96,weak expression,always,minus_managed_mm,mm,-0.8514,-1.58591,-0.24387
+FetchSlide diagnosis,24,96,weak expression,always,n,new commands per case,6.5,,
+FetchSlide diagnosis,24,96,weak expression,always,views,extra images per case,3.072917,,
+FetchSlide diagnosis,24,96,weak expression,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak expression,always,lt30,fraction,0.191406,,
+FetchSlide diagnosis,24,96,weak expression,full_reg,error,mm,61.31951,56.75073,65.91087
+FetchSlide diagnosis,24,96,weak expression,full_reg,minus_managed_mm,mm,-0.88289,-1.54878,-0.30035
+FetchSlide diagnosis,24,96,weak expression,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,weak expression,full_reg,views,extra images per case,3.791667,,
+FetchSlide diagnosis,24,96,weak expression,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak expression,full_reg,lt30,fraction,0.188802,,
+FetchSlide diagnosis,24,96,weak expression,fixed,error,mm,61.38214,56.83726,65.97329
+FetchSlide diagnosis,24,96,weak expression,fixed,minus_managed_mm,mm,-0.82025,-1.512,-0.23664
+FetchSlide diagnosis,24,96,weak expression,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,weak expression,fixed,views,extra images per case,5.635417,,
+FetchSlide diagnosis,24,96,weak expression,fixed,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak expression,fixed,lt30,fraction,0.190104,,
+FetchSlide diagnosis,24,96,weak expression,fixed,exact_correct,cases,66.0,,
+FetchSlide diagnosis,24,96,weak expression,fixed,M_correct,cases,94.0,,
+FetchSlide diagnosis,24,96,weak expression,fixed,E_correct,cases,68.0,,
+FetchSlide diagnosis,24,96,weak expression,fixed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak expression,all_views,error,mm,61.3012,56.74492,65.90808
+FetchSlide diagnosis,24,96,weak expression,all_views,minus_managed_mm,mm,-0.90119,-1.6309,-0.30441
+FetchSlide diagnosis,24,96,weak expression,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,weak expression,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,96,weak expression,all_views,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak expression,all_views,lt30,fraction,0.190104,,
+FetchSlide diagnosis,24,96,weak expression,all_views,exact_correct,cases,66.0,,
+FetchSlide diagnosis,24,96,weak expression,all_views,M_correct,cases,94.0,,
+FetchSlide diagnosis,24,96,weak expression,all_views,E_correct,cases,68.0,,
+FetchSlide diagnosis,24,96,weak expression,all_views,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak expression,managed,error,mm,62.20239,57.64975,66.80517
+FetchSlide diagnosis,24,96,weak expression,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak expression,managed,n,new commands per case,9.916667,,
+FetchSlide diagnosis,24,96,weak expression,managed,views,extra images per case,4.65625,,
+FetchSlide diagnosis,24,96,weak expression,managed,adopt,fraction,0.854167,,
+FetchSlide diagnosis,24,96,weak expression,managed,lt30,fraction,0.18099,,
+FetchSlide diagnosis,24,96,weak expression,managed,exact_correct,cases,66.0,,
+FetchSlide diagnosis,24,96,weak expression,managed,M_correct,cases,94.0,,
+FetchSlide diagnosis,24,96,weak expression,managed,E_correct,cases,68.0,,
+FetchSlide diagnosis,24,96,weak expression,managed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak expression,matched,error,mm,63.9131,59.53131,68.24827
+FetchSlide diagnosis,24,96,weak expression,matched,minus_managed_mm,mm,1.71071,-0.16376,3.67286
+FetchSlide diagnosis,24,96,weak expression,matched,n,new commands per case,9.916667,,
+FetchSlide diagnosis,24,96,weak expression,matched,views,extra images per case,4.65625,,
+FetchSlide diagnosis,24,96,weak expression,matched,adopt,fraction,0.791667,,
+FetchSlide diagnosis,24,96,weak expression,matched,lt30,fraction,0.160156,,
+FetchSlide diagnosis,24,96,weak expression,ridge,error,mm,65.41144,60.52291,70.3315
+FetchSlide diagnosis,24,96,weak expression,ridge,minus_managed_mm,mm,3.20905,1.84511,4.68
+FetchSlide diagnosis,24,96,weak expression,ridge,n,new commands per case,9.916667,,
+FetchSlide diagnosis,24,96,weak expression,ridge,views,extra images per case,4.65625,,
+FetchSlide diagnosis,24,96,weak expression,ridge,adopt,fraction,0.822917,,
+FetchSlide diagnosis,24,96,weak expression,ridge,lt30,fraction,0.160156,,
+FetchSlide diagnosis,24,24,weak joint,frozen,error,mm,80.99741,73.43461,89.27479
+FetchSlide diagnosis,24,24,weak joint,frozen,minus_managed_mm,mm,18.8217,13.00717,25.04
+FetchSlide diagnosis,24,24,weak joint,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,24,weak joint,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,24,weak joint,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,24,weak joint,frozen,lt30,fraction,0.078125,,
+FetchSlide diagnosis,24,24,weak joint,front,error,mm,86.39195,78.04141,95.47434
+FetchSlide diagnosis,24,24,weak joint,front,minus_managed_mm,mm,24.21624,17.34441,31.29938
+FetchSlide diagnosis,24,24,weak joint,front,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,weak joint,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,24,weak joint,front,adopt,fraction,0.166667,,
+FetchSlide diagnosis,24,24,weak joint,front,lt30,fraction,0.057292,,
+FetchSlide diagnosis,24,24,weak joint,front,exact_correct,cases,0.0,,
+FetchSlide diagnosis,24,24,weak joint,front,M_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak joint,front,E_correct,cases,13.0,,
+FetchSlide diagnosis,24,24,weak joint,front,O_correct,cases,0.0,,
+FetchSlide diagnosis,24,24,weak joint,no_memory,error,mm,76.14496,69.21428,83.49473
+FetchSlide diagnosis,24,24,weak joint,no_memory,minus_managed_mm,mm,13.96925,8.5499,19.31685
+FetchSlide diagnosis,24,24,weak joint,no_memory,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,weak joint,no_memory,views,extra images per case,11.25,,
+FetchSlide diagnosis,24,24,weak joint,no_memory,adopt,fraction,0.916667,,
+FetchSlide diagnosis,24,24,weak joint,no_memory,lt30,fraction,0.078125,,
+FetchSlide diagnosis,24,24,weak joint,always,error,mm,62.17571,57.55572,66.74631
+FetchSlide diagnosis,24,24,weak joint,always,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,weak joint,always,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,24,weak joint,always,views,extra images per case,7.583333,,
+FetchSlide diagnosis,24,24,weak joint,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,weak joint,always,lt30,fraction,0.182292,,
+FetchSlide diagnosis,24,24,weak joint,full_reg,error,mm,61.98542,57.34089,66.60353
+FetchSlide diagnosis,24,24,weak joint,full_reg,minus_managed_mm,mm,-0.1903,-0.5709,0.0
+FetchSlide diagnosis,24,24,weak joint,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,24,weak joint,full_reg,views,extra images per case,7.583333,,
+FetchSlide diagnosis,24,24,weak joint,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,weak joint,full_reg,lt30,fraction,0.182292,,
+FetchSlide diagnosis,24,24,weak joint,fixed,error,mm,62.17571,57.55572,66.74631
+FetchSlide diagnosis,24,24,weak joint,fixed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,weak joint,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,weak joint,fixed,views,extra images per case,11.25,,
+FetchSlide diagnosis,24,24,weak joint,fixed,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,weak joint,fixed,lt30,fraction,0.182292,,
+FetchSlide diagnosis,24,24,weak joint,fixed,exact_correct,cases,16.0,,
+FetchSlide diagnosis,24,24,weak joint,fixed,M_correct,cases,23.0,,
+FetchSlide diagnosis,24,24,weak joint,fixed,E_correct,cases,17.0,,
+FetchSlide diagnosis,24,24,weak joint,fixed,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak joint,all_views,error,mm,62.09861,57.50536,66.67336
+FetchSlide diagnosis,24,24,weak joint,all_views,minus_managed_mm,mm,-0.0771,-0.21762,0.05716
+FetchSlide diagnosis,24,24,weak joint,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,weak joint,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,24,weak joint,all_views,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,weak joint,all_views,lt30,fraction,0.1875,,
+FetchSlide diagnosis,24,24,weak joint,all_views,exact_correct,cases,16.0,,
+FetchSlide diagnosis,24,24,weak joint,all_views,M_correct,cases,23.0,,
+FetchSlide diagnosis,24,24,weak joint,all_views,E_correct,cases,17.0,,
+FetchSlide diagnosis,24,24,weak joint,all_views,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak joint,managed,error,mm,62.17571,57.55572,66.74631
+FetchSlide diagnosis,24,24,weak joint,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,24,weak joint,managed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,weak joint,managed,views,extra images per case,11.25,,
+FetchSlide diagnosis,24,24,weak joint,managed,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,weak joint,managed,lt30,fraction,0.182292,,
+FetchSlide diagnosis,24,24,weak joint,managed,exact_correct,cases,16.0,,
+FetchSlide diagnosis,24,24,weak joint,managed,M_correct,cases,23.0,,
+FetchSlide diagnosis,24,24,weak joint,managed,E_correct,cases,17.0,,
+FetchSlide diagnosis,24,24,weak joint,managed,O_correct,cases,24.0,,
+FetchSlide diagnosis,24,24,weak joint,matched,error,mm,61.97787,57.31759,66.60553
+FetchSlide diagnosis,24,24,weak joint,matched,minus_managed_mm,mm,-0.19784,-0.59967,0.02483
+FetchSlide diagnosis,24,24,weak joint,matched,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,weak joint,matched,views,extra images per case,11.25,,
+FetchSlide diagnosis,24,24,weak joint,matched,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,weak joint,matched,lt30,fraction,0.1875,,
+FetchSlide diagnosis,24,24,weak joint,ridge,error,mm,61.97787,57.31759,66.60553
+FetchSlide diagnosis,24,24,weak joint,ridge,minus_managed_mm,mm,-0.19784,-0.59967,0.02483
+FetchSlide diagnosis,24,24,weak joint,ridge,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,24,weak joint,ridge,views,extra images per case,11.25,,
+FetchSlide diagnosis,24,24,weak joint,ridge,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,24,weak joint,ridge,lt30,fraction,0.1875,,
+FetchSlide diagnosis,24,96,weak clean,frozen,error,mm,72.48532,67.23933,78.0685
+FetchSlide diagnosis,24,96,weak clean,frozen,minus_managed_mm,mm,9.80015,6.93897,12.86776
+FetchSlide diagnosis,24,96,weak clean,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,96,weak clean,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak clean,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,weak clean,frozen,lt30,fraction,0.114583,,
+FetchSlide diagnosis,24,96,weak clean,front,error,mm,62.68517,58.40125,67.04963
+FetchSlide diagnosis,24,96,weak clean,front,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak clean,front,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,96,weak clean,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak clean,front,adopt,fraction,0.625,,
+FetchSlide diagnosis,24,96,weak clean,front,lt30,fraction,0.1875,,
+FetchSlide diagnosis,24,96,weak clean,front,exact_correct,cases,80.0,,
+FetchSlide diagnosis,24,96,weak clean,front,M_correct,cases,94.0,,
+FetchSlide diagnosis,24,96,weak clean,front,E_correct,cases,82.0,,
+FetchSlide diagnosis,24,96,weak clean,front,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak clean,no_memory,error,mm,69.68208,64.70969,74.89077
+FetchSlide diagnosis,24,96,weak clean,no_memory,minus_managed_mm,mm,6.99691,4.47882,9.64481
+FetchSlide diagnosis,24,96,weak clean,no_memory,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,96,weak clean,no_memory,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak clean,no_memory,adopt,fraction,0.40625,,
+FetchSlide diagnosis,24,96,weak clean,no_memory,lt30,fraction,0.130208,,
+FetchSlide diagnosis,24,96,weak clean,always,error,mm,62.09608,57.91436,66.3391
+FetchSlide diagnosis,24,96,weak clean,always,minus_managed_mm,mm,-0.58909,-1.21962,-0.05969
+FetchSlide diagnosis,24,96,weak clean,always,n,new commands per case,6.5,,
+FetchSlide diagnosis,24,96,weak clean,always,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak clean,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak clean,always,lt30,fraction,0.191406,,
+FetchSlide diagnosis,24,96,weak clean,full_reg,error,mm,61.99242,57.79865,66.23554
+FetchSlide diagnosis,24,96,weak clean,full_reg,minus_managed_mm,mm,-0.69275,-1.33258,-0.14405
+FetchSlide diagnosis,24,96,weak clean,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,weak clean,full_reg,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak clean,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak clean,full_reg,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,96,weak clean,fixed,error,mm,62.26513,57.98536,66.59961
+FetchSlide diagnosis,24,96,weak clean,fixed,minus_managed_mm,mm,-0.42004,-0.78498,-0.121
+FetchSlide diagnosis,24,96,weak clean,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,weak clean,fixed,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak clean,fixed,adopt,fraction,0.697917,,
+FetchSlide diagnosis,24,96,weak clean,fixed,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,96,weak clean,fixed,exact_correct,cases,80.0,,
+FetchSlide diagnosis,24,96,weak clean,fixed,M_correct,cases,94.0,,
+FetchSlide diagnosis,24,96,weak clean,fixed,E_correct,cases,82.0,,
+FetchSlide diagnosis,24,96,weak clean,fixed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak clean,all_views,error,mm,62.23286,57.95184,66.56578
+FetchSlide diagnosis,24,96,weak clean,all_views,minus_managed_mm,mm,-0.45231,-0.82245,-0.15036
+FetchSlide diagnosis,24,96,weak clean,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,weak clean,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,96,weak clean,all_views,adopt,fraction,0.697917,,
+FetchSlide diagnosis,24,96,weak clean,all_views,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,96,weak clean,all_views,exact_correct,cases,80.0,,
+FetchSlide diagnosis,24,96,weak clean,all_views,M_correct,cases,94.0,,
+FetchSlide diagnosis,24,96,weak clean,all_views,E_correct,cases,82.0,,
+FetchSlide diagnosis,24,96,weak clean,all_views,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak clean,managed,error,mm,62.68517,58.40125,67.04963
+FetchSlide diagnosis,24,96,weak clean,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak clean,managed,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,96,weak clean,managed,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak clean,managed,adopt,fraction,0.625,,
+FetchSlide diagnosis,24,96,weak clean,managed,lt30,fraction,0.1875,,
+FetchSlide diagnosis,24,96,weak clean,managed,exact_correct,cases,80.0,,
+FetchSlide diagnosis,24,96,weak clean,managed,M_correct,cases,94.0,,
+FetchSlide diagnosis,24,96,weak clean,managed,E_correct,cases,82.0,,
+FetchSlide diagnosis,24,96,weak clean,managed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak clean,matched,error,mm,63.53487,59.3075,67.82284
+FetchSlide diagnosis,24,96,weak clean,matched,minus_managed_mm,mm,0.8497,-0.08198,1.82614
+FetchSlide diagnosis,24,96,weak clean,matched,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,96,weak clean,matched,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak clean,matched,adopt,fraction,0.59375,,
+FetchSlide diagnosis,24,96,weak clean,matched,lt30,fraction,0.179688,,
+FetchSlide diagnosis,24,96,weak clean,ridge,error,mm,64.29589,59.84772,68.76381
+FetchSlide diagnosis,24,96,weak clean,ridge,minus_managed_mm,mm,1.61072,0.93156,2.33945
+FetchSlide diagnosis,24,96,weak clean,ridge,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,96,weak clean,ridge,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak clean,ridge,adopt,fraction,0.604167,,
+FetchSlide diagnosis,24,96,weak clean,ridge,lt30,fraction,0.178385,,
+FetchSlide diagnosis,24,96,weak single,frozen,error,mm,72.48532,67.23933,78.0685
+FetchSlide diagnosis,24,96,weak single,frozen,minus_managed_mm,mm,9.70766,6.80621,12.82096
+FetchSlide diagnosis,24,96,weak single,frozen,n,new commands per case,0.0,,
+FetchSlide diagnosis,24,96,weak single,frozen,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak single,frozen,adopt,fraction,0.0,,
+FetchSlide diagnosis,24,96,weak single,frozen,lt30,fraction,0.114583,,
+FetchSlide diagnosis,24,96,weak single,front,error,mm,76.90526,70.6277,83.8167
+FetchSlide diagnosis,24,96,weak single,front,minus_managed_mm,mm,14.12759,10.47661,18.16266
+FetchSlide diagnosis,24,96,weak single,front,n,new commands per case,11.291667,,
+FetchSlide diagnosis,24,96,weak single,front,views,extra images per case,0.0,,
+FetchSlide diagnosis,24,96,weak single,front,adopt,fraction,0.125,,
+FetchSlide diagnosis,24,96,weak single,front,lt30,fraction,0.102865,,
+FetchSlide diagnosis,24,96,weak single,front,exact_correct,cases,0.0,,
+FetchSlide diagnosis,24,96,weak single,front,M_correct,cases,58.0,,
+FetchSlide diagnosis,24,96,weak single,front,E_correct,cases,69.0,,
+FetchSlide diagnosis,24,96,weak single,front,O_correct,cases,0.0,,
+FetchSlide diagnosis,24,96,weak single,no_memory,error,mm,69.61254,64.64345,74.80203
+FetchSlide diagnosis,24,96,weak single,no_memory,minus_managed_mm,mm,6.83487,4.28032,9.51009
+FetchSlide diagnosis,24,96,weak single,no_memory,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,96,weak single,no_memory,views,extra images per case,8.635417,,
+FetchSlide diagnosis,24,96,weak single,no_memory,adopt,fraction,0.40625,,
+FetchSlide diagnosis,24,96,weak single,no_memory,lt30,fraction,0.130208,,
+FetchSlide diagnosis,24,96,weak single,always,error,mm,62.34593,58.0328,66.73614
+FetchSlide diagnosis,24,96,weak single,always,minus_managed_mm,mm,-0.43174,-1.09311,0.15328
+FetchSlide diagnosis,24,96,weak single,always,n,new commands per case,6.5,,
+FetchSlide diagnosis,24,96,weak single,always,views,extra images per case,6.15625,,
+FetchSlide diagnosis,24,96,weak single,always,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak single,always,lt30,fraction,0.1875,,
+FetchSlide diagnosis,24,96,weak single,full_reg,error,mm,62.32705,58.12288,66.5824
+FetchSlide diagnosis,24,96,weak single,full_reg,minus_managed_mm,mm,-0.45062,-1.07707,0.09725
+FetchSlide diagnosis,24,96,weak single,full_reg,n,new commands per case,8.0,,
+FetchSlide diagnosis,24,96,weak single,full_reg,views,extra images per case,7.572917,,
+FetchSlide diagnosis,24,96,weak single,full_reg,adopt,fraction,1.0,,
+FetchSlide diagnosis,24,96,weak single,full_reg,lt30,fraction,0.184896,,
+FetchSlide diagnosis,24,96,weak single,fixed,error,mm,62.37746,58.09437,66.72405
+FetchSlide diagnosis,24,96,weak single,fixed,minus_managed_mm,mm,-0.40021,-0.72987,-0.1133
+FetchSlide diagnosis,24,96,weak single,fixed,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,weak single,fixed,views,extra images per case,11.28125,,
+FetchSlide diagnosis,24,96,weak single,fixed,adopt,fraction,0.697917,,
+FetchSlide diagnosis,24,96,weak single,fixed,lt30,fraction,0.190104,,
+FetchSlide diagnosis,24,96,weak single,fixed,exact_correct,cases,80.0,,
+FetchSlide diagnosis,24,96,weak single,fixed,M_correct,cases,94.0,,
+FetchSlide diagnosis,24,96,weak single,fixed,E_correct,cases,82.0,,
+FetchSlide diagnosis,24,96,weak single,fixed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak single,all_views,error,mm,62.23286,57.95184,66.56578
+FetchSlide diagnosis,24,96,weak single,all_views,minus_managed_mm,mm,-0.5448,-0.96572,-0.20796
+FetchSlide diagnosis,24,96,weak single,all_views,n,new commands per case,12.0,,
+FetchSlide diagnosis,24,96,weak single,all_views,views,extra images per case,12.0,,
+FetchSlide diagnosis,24,96,weak single,all_views,adopt,fraction,0.697917,,
+FetchSlide diagnosis,24,96,weak single,all_views,lt30,fraction,0.192708,,
+FetchSlide diagnosis,24,96,weak single,all_views,exact_correct,cases,80.0,,
+FetchSlide diagnosis,24,96,weak single,all_views,M_correct,cases,94.0,,
+FetchSlide diagnosis,24,96,weak single,all_views,E_correct,cases,82.0,,
+FetchSlide diagnosis,24,96,weak single,all_views,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak single,managed,error,mm,62.77767,58.48364,67.16986
+FetchSlide diagnosis,24,96,weak single,managed,minus_managed_mm,mm,0.0,0.0,0.0
+FetchSlide diagnosis,24,96,weak single,managed,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,96,weak single,managed,views,extra images per case,8.635417,,
+FetchSlide diagnosis,24,96,weak single,managed,adopt,fraction,0.625,,
+FetchSlide diagnosis,24,96,weak single,managed,lt30,fraction,0.186198,,
+FetchSlide diagnosis,24,96,weak single,managed,exact_correct,cases,80.0,,
+FetchSlide diagnosis,24,96,weak single,managed,M_correct,cases,94.0,,
+FetchSlide diagnosis,24,96,weak single,managed,E_correct,cases,82.0,,
+FetchSlide diagnosis,24,96,weak single,managed,O_correct,cases,96.0,,
+FetchSlide diagnosis,24,96,weak single,matched,error,mm,63.6279,59.39441,67.9197
+FetchSlide diagnosis,24,96,weak single,matched,minus_managed_mm,mm,0.85024,-0.09205,1.83539
+FetchSlide diagnosis,24,96,weak single,matched,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,96,weak single,matched,views,extra images per case,8.635417,,
+FetchSlide diagnosis,24,96,weak single,matched,adopt,fraction,0.59375,,
+FetchSlide diagnosis,24,96,weak single,matched,lt30,fraction,0.177083,,
+FetchSlide diagnosis,24,96,weak single,ridge,error,mm,64.36522,59.91577,68.83839
+FetchSlide diagnosis,24,96,weak single,ridge,minus_managed_mm,mm,1.58755,0.90187,2.32825
+FetchSlide diagnosis,24,96,weak single,ridge,n,new commands per case,9.166667,,
+FetchSlide diagnosis,24,96,weak single,ridge,views,extra images per case,8.635417,,
+FetchSlide diagnosis,24,96,weak single,ridge,adopt,fraction,0.614583,,
+FetchSlide diagnosis,24,96,weak single,ridge,lt30,fraction,0.178385,,
+PushT,15,150,clean,original_geometry,hits,tasks,103.0,,
+PushT,15,150,clean,original_geometry,valid,tasks,150.0,,
+PushT,15,150,clean,original_geometry,position_px,pixels,17.895177,,
+PushT,15,150,clean,original_geometry,branch_px,pixels,10.282322,,
+PushT,15,150,clean,original_geometry,branch_regret,loss,0.113132,,
+PushT,15,150,clean,original_v1,hits,tasks,89.0,,
+PushT,15,150,clean,original_v1,valid,tasks,150.0,,
+PushT,15,150,clean,original_v1,position_px,pixels,24.89425,,
+PushT,15,150,clean,original_v1,branch_px,pixels,13.021982,,
+PushT,15,150,clean,original_v1,branch_regret,loss,0.166344,,
+PushT,15,150,clean,area_geometry,hits,tasks,103.0,,
+PushT,15,150,clean,area_geometry,valid,tasks,150.0,,
+PushT,15,150,clean,area_geometry,position_px,pixels,17.895177,,
+PushT,15,150,clean,area_geometry,branch_px,pixels,10.282322,,
+PushT,15,150,clean,area_geometry,branch_regret,loss,0.113132,,
+PushT,15,150,clean,area_v1,hits,tasks,89.0,,
+PushT,15,150,clean,area_v1,valid,tasks,150.0,,
+PushT,15,150,clean,area_v1,position_px,pixels,24.89425,,
+PushT,15,150,clean,area_v1,branch_px,pixels,13.021982,,
+PushT,15,150,clean,area_v1,branch_regret,loss,0.166344,,
+PushT,15,150,clean,paired_geometry,hits,tasks,103.0,,
+PushT,15,150,clean,paired_geometry,valid,tasks,150.0,,
+PushT,15,150,clean,paired_geometry,position_px,pixels,17.895177,,
+PushT,15,150,clean,paired_geometry,branch_px,pixels,10.282322,,
+PushT,15,150,clean,paired_geometry,branch_regret,loss,0.113132,,
+PushT,15,150,clean,paired_v1,hits,tasks,89.0,,
+PushT,15,150,clean,paired_v1,valid,tasks,150.0,,
+PushT,15,150,clean,paired_v1,position_px,pixels,24.89425,,
+PushT,15,150,clean,paired_v1,branch_px,pixels,13.021982,,
+PushT,15,150,clean,paired_v1,branch_regret,loss,0.166344,,
+PushT,15,150,static,original_geometry,hits,tasks,40.0,,
+PushT,15,150,static,original_geometry,valid,tasks,150.0,,
+PushT,15,150,static,original_geometry,position_px,pixels,63.738001,,
+PushT,15,150,static,original_geometry,branch_px,pixels,86.7641,,
+PushT,15,150,static,original_geometry,branch_regret,loss,0.753921,,
+PushT,15,150,static,original_v1,hits,tasks,35.0,,
+PushT,15,150,static,original_v1,valid,tasks,150.0,,
+PushT,15,150,static,original_v1,position_px,pixels,65.52527,,
+PushT,15,150,static,original_v1,branch_px,pixels,87.962384,,
+PushT,15,150,static,original_v1,branch_regret,loss,0.787854,,
+PushT,15,150,static,area_geometry,hits,tasks,49.0,,
+PushT,15,150,static,area_geometry,valid,tasks,150.0,,
+PushT,15,150,static,area_geometry,position_px,pixels,58.186333,,
+PushT,15,150,static,area_geometry,branch_px,pixels,56.23302,,
+PushT,15,150,static,area_geometry,branch_regret,loss,0.708598,,
+PushT,15,150,static,area_v1,hits,tasks,41.0,,
+PushT,15,150,static,area_v1,valid,tasks,150.0,,
+PushT,15,150,static,area_v1,position_px,pixels,61.173998,,
+PushT,15,150,static,area_v1,branch_px,pixels,57.520682,,
+PushT,15,150,static,area_v1,branch_regret,loss,0.743886,,
+PushT,15,150,static,paired_geometry,hits,tasks,71.0,,
+PushT,15,150,static,paired_geometry,valid,tasks,150.0,,
+PushT,15,150,static,paired_geometry,position_px,pixels,36.670003,,
+PushT,15,150,static,paired_geometry,branch_px,pixels,27.374138,,
+PushT,15,150,static,paired_geometry,branch_regret,loss,0.458627,,
+PushT,15,150,static,paired_v1,hits,tasks,59.0,,
+PushT,15,150,static,paired_v1,valid,tasks,150.0,,
+PushT,15,150,static,paired_v1,position_px,pixels,41.437009,,
+PushT,15,150,static,paired_v1,branch_px,pixels,29.374849,,
+PushT,15,150,static,paired_v1,branch_regret,loss,0.46992,,
+PushT,15,150,moving,original_geometry,hits,tasks,42.0,,
+PushT,15,150,moving,original_geometry,valid,tasks,150.0,,
+PushT,15,150,moving,original_geometry,position_px,pixels,55.933259,,
+PushT,15,150,moving,original_geometry,branch_px,pixels,86.7641,,
+PushT,15,150,moving,original_geometry,branch_regret,loss,0.536511,,
+PushT,15,150,moving,original_v1,hits,tasks,41.0,,
+PushT,15,150,moving,original_v1,valid,tasks,150.0,,
+PushT,15,150,moving,original_v1,position_px,pixels,59.608284,,
+PushT,15,150,moving,original_v1,branch_px,pixels,87.962384,,
+PushT,15,150,moving,original_v1,branch_regret,loss,0.580285,,
+PushT,15,150,moving,area_geometry,hits,tasks,48.0,,
+PushT,15,150,moving,area_geometry,valid,tasks,150.0,,
+PushT,15,150,moving,area_geometry,position_px,pixels,54.563341,,
+PushT,15,150,moving,area_geometry,branch_px,pixels,56.23302,,
+PushT,15,150,moving,area_geometry,branch_regret,loss,0.531814,,
+PushT,15,150,moving,area_v1,hits,tasks,45.0,,
+PushT,15,150,moving,area_v1,valid,tasks,150.0,,
+PushT,15,150,moving,area_v1,position_px,pixels,58.059707,,
+PushT,15,150,moving,area_v1,branch_px,pixels,57.520682,,
+PushT,15,150,moving,area_v1,branch_regret,loss,0.614955,,
+PushT,15,150,moving,paired_geometry,hits,tasks,48.0,,
+PushT,15,150,moving,paired_geometry,valid,tasks,150.0,,
+PushT,15,150,moving,paired_geometry,position_px,pixels,54.563341,,
+PushT,15,150,moving,paired_geometry,branch_px,pixels,56.23302,,
+PushT,15,150,moving,paired_geometry,branch_regret,loss,0.531814,,
+PushT,15,150,moving,paired_v1,hits,tasks,45.0,,
+PushT,15,150,moving,paired_v1,valid,tasks,150.0,,
+PushT,15,150,moving,paired_v1,position_px,pixels,58.059707,,
+PushT,15,150,moving,paired_v1,branch_px,pixels,57.520682,,
+PushT,15,150,moving,paired_v1,branch_regret,loss,0.614955,,
+PushT,15,150,oldmark,original_geometry,hits,tasks,102.0,,
+PushT,15,150,oldmark,original_geometry,valid,tasks,150.0,,
+PushT,15,150,oldmark,original_geometry,position_px,pixels,19.278503,,
+PushT,15,150,oldmark,original_geometry,branch_px,pixels,12.21659,,
+PushT,15,150,oldmark,original_geometry,branch_regret,loss,0.138611,,
+PushT,15,150,oldmark,original_v1,hits,tasks,89.0,,
+PushT,15,150,oldmark,original_v1,valid,tasks,150.0,,
+PushT,15,150,oldmark,original_v1,position_px,pixels,26.115128,,
+PushT,15,150,oldmark,original_v1,branch_px,pixels,14.794576,,
+PushT,15,150,oldmark,original_v1,branch_regret,loss,0.191822,,
+PushT,15,150,oldmark,area_geometry,hits,tasks,102.0,,
+PushT,15,150,oldmark,area_geometry,valid,tasks,150.0,,
+PushT,15,150,oldmark,area_geometry,position_px,pixels,19.278503,,
+PushT,15,150,oldmark,area_geometry,branch_px,pixels,12.21659,,
+PushT,15,150,oldmark,area_geometry,branch_regret,loss,0.138611,,
+PushT,15,150,oldmark,area_v1,hits,tasks,89.0,,
+PushT,15,150,oldmark,area_v1,valid,tasks,150.0,,
+PushT,15,150,oldmark,area_v1,position_px,pixels,26.115128,,
+PushT,15,150,oldmark,area_v1,branch_px,pixels,14.794576,,
+PushT,15,150,oldmark,area_v1,branch_regret,loss,0.191822,,
+PushT,15,150,oldmark,paired_geometry,hits,tasks,102.0,,
+PushT,15,150,oldmark,paired_geometry,valid,tasks,150.0,,
+PushT,15,150,oldmark,paired_geometry,position_px,pixels,19.278503,,
+PushT,15,150,oldmark,paired_geometry,branch_px,pixels,12.21659,,
+PushT,15,150,oldmark,paired_geometry,branch_regret,loss,0.138611,,
+PushT,15,150,oldmark,paired_v1,hits,tasks,89.0,,
+PushT,15,150,oldmark,paired_v1,valid,tasks,150.0,,
+PushT,15,150,oldmark,paired_v1,position_px,pixels,26.115128,,
+PushT,15,150,oldmark,paired_v1,branch_px,pixels,14.794576,,
+PushT,15,150,oldmark,paired_v1,branch_regret,loss,0.191822,,
+PushT,15,150,lighting,original_geometry,hits,tasks,4.0,,
+PushT,15,150,lighting,original_geometry,valid,tasks,60.0,,
+PushT,15,150,lighting,original_geometry,position_px,pixels,60.968649,,
+PushT,15,150,lighting,original_geometry,branch_px,pixels,86.675075,,
+PushT,15,150,lighting,original_geometry,branch_regret,loss,0.621734,,
+PushT,15,150,lighting,original_v1,hits,tasks,3.0,,
+PushT,15,150,lighting,original_v1,valid,tasks,60.0,,
+PushT,15,150,lighting,original_v1,position_px,pixels,60.625193,,
+PushT,15,150,lighting,original_v1,branch_px,pixels,85.762182,,
+PushT,15,150,lighting,original_v1,branch_regret,loss,0.661115,,
+PushT,15,150,lighting,balanced_geometry,hits,tasks,103.0,,
+PushT,15,150,lighting,balanced_geometry,valid,tasks,150.0,,
+PushT,15,150,lighting,balanced_geometry,position_px,pixels,17.804386,,
+PushT,15,150,lighting,balanced_geometry,branch_px,pixels,10.281065,,
+PushT,15,150,lighting,balanced_geometry,branch_regret,loss,0.113132,,
+PushT,15,150,lighting,balanced_v1,hits,tasks,89.0,,
+PushT,15,150,lighting,balanced_v1,valid,tasks,150.0,,
+PushT,15,150,lighting,balanced_v1,position_px,pixels,24.515781,,
+PushT,15,150,lighting,balanced_v1,branch_px,pixels,13.02021,,
+PushT,15,150,lighting,balanced_v1,branch_regret,loss,0.166344,,
+PushT,15,150,lighting,area_geometry,hits,tasks,103.0,,
+PushT,15,150,lighting,area_geometry,valid,tasks,150.0,,
+PushT,15,150,lighting,area_geometry,position_px,pixels,17.804386,,
+PushT,15,150,lighting,area_geometry,branch_px,pixels,10.281065,,
+PushT,15,150,lighting,area_geometry,branch_regret,loss,0.113132,,
+PushT,15,150,lighting,area_v1,hits,tasks,89.0,,
+PushT,15,150,lighting,area_v1,valid,tasks,150.0,,
+PushT,15,150,lighting,area_v1,position_px,pixels,24.515781,,
+PushT,15,150,lighting,area_v1,branch_px,pixels,13.02021,,
+PushT,15,150,lighting,area_v1,branch_regret,loss,0.166344,,
+PushT,15,150,lighting,paired_geometry,hits,tasks,103.0,,
+PushT,15,150,lighting,paired_geometry,valid,tasks,150.0,,
+PushT,15,150,lighting,paired_geometry,position_px,pixels,17.804386,,
+PushT,15,150,lighting,paired_geometry,branch_px,pixels,10.281065,,
+PushT,15,150,lighting,paired_geometry,branch_regret,loss,0.113132,,
+PushT,15,150,lighting,paired_v1,hits,tasks,89.0,,
+PushT,15,150,lighting,paired_v1,valid,tasks,150.0,,
+PushT,15,150,lighting,paired_v1,position_px,pixels,24.515781,,
+PushT,15,150,lighting,paired_v1,branch_px,pixels,13.02021,,
+PushT,15,150,lighting,paired_v1,branch_regret,loss,0.166344,,
+FetchSlide frozen encoder,15,75,clean,lewm_R1,hits,tasks,24.0,,
+FetchSlide frozen encoder,15,75,clean,lewm_R1,mm,mm,83.431,,
+FetchSlide frozen encoder,15,75,clean,lewm_R1,native_hits,tasks,12.0,,
+FetchSlide frozen encoder,15,75,clean,lewm_R1,native_mm,mm,96.101,,
+FetchSlide frozen encoder,15,75,clean,lewm_R1,goal_mm,mm,18.345,,
+FetchSlide frozen encoder,15,75,clean,lewm_R1,hit_pp,pp,16.0,1.3333,30.6667
+FetchSlide frozen encoder,15,75,clean,lewm_R1,mm_drop,mm,12.67,-10.5015,35.4014
+FetchSlide frozen encoder,15,75,red,lewm_R1,hits,tasks,0.0,,
+FetchSlide frozen encoder,15,75,red,lewm_R1,mm,mm,441.114,,
+FetchSlide frozen encoder,15,75,red,lewm_R1,native_hits,tasks,0.0,,
+FetchSlide frozen encoder,15,75,red,lewm_R1,native_mm,mm,451.974,,
+FetchSlide frozen encoder,15,75,red,lewm_R1,goal_mm,mm,462.777,,
+FetchSlide frozen encoder,15,75,red,lewm_R1,hit_pp,pp,0.0,0.0,0.0
+FetchSlide frozen encoder,15,75,red,lewm_R1,mm_drop,mm,10.8603,-10.0625,33.1334
+FetchSlide frozen encoder,15,75,clean,physical_R1,hits,tasks,31.0,,
+FetchSlide frozen encoder,15,75,clean,physical_R1,mm,mm,57.816,,
+FetchSlide frozen encoder,15,75,clean,physical_R1,native_hits,tasks,16.0,,
+FetchSlide frozen encoder,15,75,clean,physical_R1,native_mm,mm,71.345,,
+FetchSlide frozen encoder,15,75,clean,physical_R1,goal_mm,mm,17.928,,
+FetchSlide frozen encoder,15,75,clean,physical_R1,hit_pp,pp,20.0,4.0,37.3333
+FetchSlide frozen encoder,15,75,clean,physical_R1,mm_drop,mm,13.5286,-4.4404,31.4284
+FetchSlide frozen encoder,15,75,red,physical_R1,hits,tasks,1.0,,
+FetchSlide frozen encoder,15,75,red,physical_R1,mm,mm,432.901,,
+FetchSlide frozen encoder,15,75,red,physical_R1,native_hits,tasks,2.0,,
+FetchSlide frozen encoder,15,75,red,physical_R1,native_mm,mm,515.387,,
+FetchSlide frozen encoder,15,75,red,physical_R1,goal_mm,mm,445.007,,
+FetchSlide frozen encoder,15,75,red,physical_R1,hit_pp,pp,-1.3333,-5.3333,2.6667
+FetchSlide frozen encoder,15,75,red,physical_R1,mm_drop,mm,82.4859,49.3347,113.0936
+FetchSlide frozen encoder,40,200,clean,lewm_R1,hits,tasks,46.0,,
+FetchSlide frozen encoder,40,200,clean,lewm_R1,mm,mm,86.203,,
+FetchSlide frozen encoder,40,200,clean,lewm_R1,native_hits,tasks,33.0,,
+FetchSlide frozen encoder,40,200,clean,lewm_R1,native_mm,mm,81.544,,
+FetchSlide frozen encoder,40,200,clean,lewm_R1,goal_mm,mm,19.985,,
+FetchSlide frozen encoder,40,200,clean,lewm_R1,hit_pp,pp,6.5,-1.0,14.0
+FetchSlide frozen encoder,40,200,clean,lewm_R1,mm_gain,mm,-4.6582,-19.2044,9.7238
+FetchSlide frozen encoder,40,200,clean,physical_R1,hits,tasks,69.0,,
+FetchSlide frozen encoder,40,200,clean,physical_R1,mm,mm,62.294,,
+FetchSlide frozen encoder,40,200,clean,physical_R1,native_hits,tasks,49.0,,
+FetchSlide frozen encoder,40,200,clean,physical_R1,native_mm,mm,59.888,,
+FetchSlide frozen encoder,40,200,clean,physical_R1,goal_mm,mm,20.08,,
+FetchSlide frozen encoder,40,200,clean,physical_R1,hit_pp,pp,10.0,-0.5,20.5
+FetchSlide frozen encoder,40,200,clean,physical_R1,mm_gain,mm,-2.4055,-17.2925,11.5921
+FetchSlide 64 branches,15,75,first proposals,clean_cwm,hits,tasks,14.0,,
+FetchSlide 64 branches,15,75,first proposals,clean_cwm,mm,mm,62.021931,51.575694,72.498277
+FetchSlide 64 branches,15,75,first proposals,clean_cwm,regret_mm,mm,12.919574,7.599223,19.831138
+FetchSlide 64 branches,15,75,first proposals,clean_cwm,rho,Spearman,0.986176,0.980797,0.990139
+FetchSlide 64 branches,15,75,first proposals,clean_lewm,hits,tasks,5.0,,
+FetchSlide 64 branches,15,75,first proposals,clean_lewm,mm,mm,111.924513,96.475919,128.634796
+FetchSlide 64 branches,15,75,first proposals,clean_lewm,regret_mm,mm,62.822156,47.335501,80.847261
+FetchSlide 64 branches,15,75,first proposals,clean_lewm,rho,Spearman,0.49058,0.437387,0.543094
+FetchSlide 64 branches,15,75,first proposals,clean_physical,hits,tasks,9.0,,
+FetchSlide 64 branches,15,75,first proposals,clean_physical,mm,mm,96.235405,84.605442,109.105153
+FetchSlide 64 branches,15,75,first proposals,clean_physical,regret_mm,mm,47.133049,36.1772,58.362038
+FetchSlide 64 branches,15,75,first proposals,clean_physical,rho,Spearman,0.564282,0.511449,0.617379
+FetchSlide 64 branches,15,75,first proposals,red_cwm,hits,tasks,0.0,,
+FetchSlide 64 branches,15,75,first proposals,red_cwm,mm,mm,323.200082,285.544482,360.836059
+FetchSlide 64 branches,15,75,first proposals,red_cwm,regret_mm,mm,274.097725,233.969172,314.496534
+FetchSlide 64 branches,15,75,first proposals,red_cwm,rho,Spearman,0.330759,0.197296,0.469143
+FetchSlide 64 branches,15,75,first proposals,red_lewm,hits,tasks,0.0,,
+FetchSlide 64 branches,15,75,first proposals,red_lewm,mm,mm,450.479261,384.221964,523.038074
+FetchSlide 64 branches,15,75,first proposals,red_lewm,regret_mm,mm,401.376905,329.261907,477.992714
+FetchSlide 64 branches,15,75,first proposals,red_lewm,rho,Spearman,-0.084258,-0.267508,0.10231
+FetchSlide 64 branches,15,75,first proposals,red_physical,hits,tasks,0.0,,
+FetchSlide 64 branches,15,75,first proposals,red_physical,mm,mm,505.460791,433.399856,578.492914
+FetchSlide 64 branches,15,75,first proposals,red_physical,regret_mm,mm,456.358435,380.086013,532.546008
+FetchSlide 64 branches,15,75,first proposals,red_physical,rho,Spearman,-0.063697,-0.264451,0.134641
+FetchSlide 64 branches,15,75,first proposals,cwm_none,hits,tasks,11.0,,
+FetchSlide 64 branches,15,75,first proposals,cwm_none,mm,mm,96.407596,72.851367,123.77235
+FetchSlide 64 branches,15,75,first proposals,cwm_none,regret_mm,mm,47.305239,27.312177,70.808774
+FetchSlide 64 branches,15,75,first proposals,cwm_none,rho,Spearman,0.946202,0.926878,0.963504
+FetchSlide 64 branches,15,75,first proposals,cwm_always,hits,tasks,14.0,,
+FetchSlide 64 branches,15,75,first proposals,cwm_always,mm,mm,60.361674,49.969819,71.201468
+FetchSlide 64 branches,15,75,first proposals,cwm_always,regret_mm,mm,11.259317,6.551504,17.87157
+FetchSlide 64 branches,15,75,first proposals,cwm_always,rho,Spearman,0.988241,0.985871,0.990451
+FetchSlide 64 branches,15,75,first proposals,cwm_shuffle,hits,tasks,8.0,,
+FetchSlide 64 branches,15,75,first proposals,cwm_shuffle,mm,mm,83.867755,71.517619,96.296793
+FetchSlide 64 branches,15,75,first proposals,cwm_shuffle,regret_mm,mm,34.765399,23.600928,47.77951
+FetchSlide 64 branches,15,75,first proposals,cwm_shuffle,rho,Spearman,0.957222,0.93873,0.972252
+FetchSlide 64 branches,15,75,first proposals,cwm_geom,hits,tasks,14.0,,
+FetchSlide 64 branches,15,75,first proposals,cwm_geom,mm,mm,62.021931,51.575694,72.498277
+FetchSlide 64 branches,15,75,first proposals,cwm_geom,regret_mm,mm,12.919574,7.599223,19.831138
+FetchSlide 64 branches,15,75,first proposals,cwm_geom,rho,Spearman,0.985366,0.979786,0.989621
+FetchSlide 64 branches,15,75,first proposals,lewm_geom,hits,tasks,5.0,,
+FetchSlide 64 branches,15,75,first proposals,lewm_geom,mm,mm,111.007477,92.53784,133.523745
+FetchSlide 64 branches,15,75,first proposals,lewm_geom,regret_mm,mm,61.90512,45.944145,84.502475
+FetchSlide 64 branches,15,75,first proposals,lewm_geom,rho,Spearman,0.889099,0.869516,0.907393
+FetchSlide 64 branches,15,75,first proposals,physical_geom,hits,tasks,9.0,,
+FetchSlide 64 branches,15,75,first proposals,physical_geom,mm,mm,78.223103,63.812802,93.742667
+FetchSlide 64 branches,15,75,first proposals,physical_geom,regret_mm,mm,29.120746,19.832103,38.408959
+FetchSlide 64 branches,15,75,first proposals,physical_geom,rho,Spearman,0.898807,0.873268,0.920543
+FetchSlide shared readout,15,75,temporal clean,lewm,r1_mm,mm,79.028,,
+FetchSlide shared readout,15,75,temporal clean,lewm,jepa_mm,mm,99.697,,
+FetchSlide shared readout,15,75,temporal clean,lewm,r1_regret,mm,76.017,,
+FetchSlide shared readout,15,75,temporal clean,lewm,jepa_regret,mm,50.356,,
+FetchSlide shared readout,15,75,temporal clean,lewm,native_regret,mm,62.822,,
+FetchSlide shared readout,15,75,temporal clean,lewm,mm_drop,mm,20.6683,2.1891,39.5746
+FetchSlide shared readout,15,75,temporal clean,lewm,regret_drop,mm,-25.6612,-51.2863,-5.4417
+FetchSlide shared readout,15,75,temporal red,lewm,r1_mm,mm,79.028,,
+FetchSlide shared readout,15,75,temporal red,lewm,jepa_mm,mm,513.224,,
+FetchSlide shared readout,15,75,temporal red,lewm,r1_regret,mm,372.708,,
+FetchSlide shared readout,15,75,temporal red,lewm,jepa_regret,mm,391.452,,
+FetchSlide shared readout,15,75,temporal red,lewm,native_regret,mm,401.377,,
+FetchSlide shared readout,15,75,temporal red,lewm,mm_drop,mm,434.1958,395.7871,472.3021
+FetchSlide shared readout,15,75,temporal red,lewm,regret_drop,mm,18.7435,-26.8,58.913
+FetchSlide shared readout,15,75,temporal clean,physical,r1_mm,mm,54.933,,
+FetchSlide shared readout,15,75,temporal clean,physical,jepa_mm,mm,80.734,,
+FetchSlide shared readout,15,75,temporal clean,physical,r1_regret,mm,60.181,,
+FetchSlide shared readout,15,75,temporal clean,physical,jepa_regret,mm,45.736,,
+FetchSlide shared readout,15,75,temporal clean,physical,native_regret,mm,47.133,,
+FetchSlide shared readout,15,75,temporal clean,physical,mm_drop,mm,25.8012,14.4458,36.2952
+FetchSlide shared readout,15,75,temporal clean,physical,regret_drop,mm,-14.445,-29.9564,-0.2585
+FetchSlide shared readout,15,75,temporal red,physical,r1_mm,mm,79.028,,
+FetchSlide shared readout,15,75,temporal red,physical,jepa_mm,mm,550.065,,
+FetchSlide shared readout,15,75,temporal red,physical,r1_regret,mm,366.859,,
+FetchSlide shared readout,15,75,temporal red,physical,jepa_regret,mm,419.328,,
+FetchSlide shared readout,15,75,temporal red,physical,native_regret,mm,456.358,,
+FetchSlide shared readout,15,75,temporal red,physical,mm_drop,mm,471.0368,432.7621,508.7498
+FetchSlide shared readout,15,75,temporal red,physical,regret_drop,mm,52.4688,8.5457,95.2248
+FetchSlide shared readout,15,75,executed clean,lewm,r1_mm,mm,79.028,,
+FetchSlide shared readout,15,75,executed clean,lewm,jepa_mm,mm,142.16,,
+FetchSlide shared readout,15,75,executed clean,lewm,r1_regret,mm,48.127,,
+FetchSlide shared readout,15,75,executed clean,lewm,jepa_regret,mm,75.118,,
+FetchSlide shared readout,15,75,executed clean,lewm,native_regret,mm,62.822,,
+FetchSlide shared readout,15,75,executed clean,lewm,mm_drop,mm,63.1315,39.8135,86.5781
+FetchSlide shared readout,15,75,executed clean,lewm,regret_drop,mm,26.9908,-4.2196,54.3789
+FetchSlide shared readout,15,75,executed red,lewm,r1_mm,mm,79.028,,
+FetchSlide shared readout,15,75,executed red,lewm,jepa_mm,mm,434.297,,
+FetchSlide shared readout,15,75,executed red,lewm,r1_regret,mm,382.701,,
+FetchSlide shared readout,15,75,executed red,lewm,jepa_regret,mm,360.101,,
+FetchSlide shared readout,15,75,executed red,lewm,native_regret,mm,401.377,,
+FetchSlide shared readout,15,75,executed red,lewm,mm_drop,mm,355.2688,316.4785,393.6952
+FetchSlide shared readout,15,75,executed red,lewm,regret_drop,mm,-22.5997,-88.2809,40.7626
+FetchSlide shared readout,15,75,executed clean,physical,r1_mm,mm,54.933,,
+FetchSlide shared readout,15,75,executed clean,physical,jepa_mm,mm,146.629,,
+FetchSlide shared readout,15,75,executed clean,physical,r1_regret,mm,26.686,,
+FetchSlide shared readout,15,75,executed clean,physical,jepa_regret,mm,62.842,,
+FetchSlide shared readout,15,75,executed clean,physical,native_regret,mm,47.133,,
+FetchSlide shared readout,15,75,executed clean,physical,mm_drop,mm,91.6955,73.4718,107.3143
+FetchSlide shared readout,15,75,executed clean,physical,regret_drop,mm,36.1556,13.158,62.5663
+FetchSlide shared readout,15,75,executed red,physical,r1_mm,mm,79.028,,
+FetchSlide shared readout,15,75,executed red,physical,jepa_mm,mm,494.311,,
+FetchSlide shared readout,15,75,executed red,physical,r1_regret,mm,374.422,,
+FetchSlide shared readout,15,75,executed red,physical,jepa_regret,mm,312.244,,
+FetchSlide shared readout,15,75,executed red,physical,native_regret,mm,456.358,,
+FetchSlide shared readout,15,75,executed red,physical,mm_drop,mm,415.283,371.7905,458.0033
+FetchSlide shared readout,15,75,executed red,physical,regret_drop,mm,-62.1774,-133.4349,10.4965
+FetchSlide retry,40,200,two attempts,repeat,mean,second attempt mm,32.35312,27.33025,37.59153
+FetchSlide retry,40,200,two attempts,repeat,second_hits,tasks,123.0,,
+FetchSlide retry,40,200,two attempts,repeat,either_hits,tasks,123.0,,
+FetchSlide retry,40,200,two attempts,repeat,rescued,tasks,0.0,,
+FetchSlide retry,40,200,two attempts,repeat,lost,tasks,0.0,,
+FetchSlide retry,40,200,two attempts,repeat,feedback_pp,pp,18.5,11.0,26.0
+FetchSlide retry,40,200,two attempts,repeat,feedback_drop,mm,11.95995,7.78738,16.50138
+FetchSlide retry,40,200,two attempts,dither,mean,second attempt mm,30.8526,26.72621,35.15882
+FetchSlide retry,40,200,two attempts,dither,second_hits,tasks,126.0,,
+FetchSlide retry,40,200,two attempts,dither,either_hits,tasks,144.0,,
+FetchSlide retry,40,200,two attempts,dither,rescued,tasks,21.0,,
+FetchSlide retry,40,200,two attempts,dither,lost,tasks,18.0,,
+FetchSlide retry,40,200,two attempts,dither,feedback_pp,pp,17.0,9.0,25.0
+FetchSlide retry,40,200,two attempts,dither,feedback_drop,mm,10.45943,6.93985,14.16266
+FetchSlide retry,40,200,two attempts,proportional,mean,second attempt mm,21.64115,18.68545,24.83627
+FetchSlide retry,40,200,two attempts,proportional,second_hits,tasks,158.0,,
+FetchSlide retry,40,200,two attempts,proportional,either_hits,tasks,166.0,,
+FetchSlide retry,40,200,two attempts,proportional,rescued,tasks,43.0,,
+FetchSlide retry,40,200,two attempts,proportional,lost,tasks,8.0,,
+FetchSlide retry,40,200,two attempts,proportional,feedback_pp,pp,1.0,-4.5,6.5
+FetchSlide retry,40,200,two attempts,proportional,feedback_drop,mm,1.24798,-1.1421,3.8247
+FetchSlide retry,40,200,two attempts,feedback,mean,second attempt mm,20.39317,17.93979,23.04868
+FetchSlide retry,40,200,two attempts,feedback,second_hits,tasks,160.0,,
+FetchSlide retry,40,200,two attempts,feedback,either_hits,tasks,168.0,,
+FetchSlide retry,40,200,two attempts,feedback,rescued,tasks,45.0,,
+FetchSlide retry,40,200,two attempts,feedback,lost,tasks,8.0,,
+FetchSlide retry,40,200,two attempts,feedback,feedback_pp,pp,0.0,0.0,0.0
+FetchSlide retry,40,200,two attempts,feedback,feedback_drop,mm,0.0,0.0,0.0
+PushT feedback,15,150,clean,v1_open,hits,tasks,89.0,,
+PushT feedback,15,150,clean,v1_open,joint_px,pixels,24.89425,,
+PushT feedback,15,150,clean,v1_open,angle_deg,degrees,9.540533,,
+PushT feedback,15,150,clean,v1_sham,hits,tasks,93.0,,
+PushT feedback,15,150,clean,v1_sham,joint_px,pixels,24.543038,,
+PushT feedback,15,150,clean,v1_sham,angle_deg,degrees,8.75877,,
+PushT feedback,15,150,clean,v1_rgb,hits,tasks,101.0,,
+PushT feedback,15,150,clean,v1_rgb,joint_px,pixels,20.520634,,
+PushT feedback,15,150,clean,v1_rgb,angle_deg,degrees,8.192839,,
+PushT feedback,15,150,clean,v1,rgb_minus_open,fraction,0.08,0.033333,0.126667
+PushT feedback,15,150,clean,v1,rgb_minus_sham,fraction,0.053333,0.013333,0.1
+PushT feedback,15,150,static,v1_open,hits,tasks,59.0,,
+PushT feedback,15,150,static,v1_open,joint_px,pixels,41.437009,,
+PushT feedback,15,150,static,v1_open,angle_deg,degrees,15.795559,,
+PushT feedback,15,150,static,v1_sham,hits,tasks,57.0,,
+PushT feedback,15,150,static,v1_sham,joint_px,pixels,42.210303,,
+PushT feedback,15,150,static,v1_sham,angle_deg,degrees,15.408426,,
+PushT feedback,15,150,static,v1_rgb,hits,tasks,59.0,,
+PushT feedback,15,150,static,v1_rgb,joint_px,pixels,42.124207,,
+PushT feedback,15,150,static,v1_rgb,angle_deg,degrees,15.65089,,
+PushT feedback,15,150,static,v1,rgb_minus_open,fraction,0.0,-0.04,0.04
+PushT feedback,15,150,static,v1,rgb_minus_sham,fraction,0.013333,-0.02,0.053333
+PushT feedback,15,150,clean,geometry_open,hits,tasks,103.0,,
+PushT feedback,15,150,clean,geometry_open,joint_px,pixels,17.895177,,
+PushT feedback,15,150,clean,geometry_open,angle_deg,degrees,8.051104,,
+PushT feedback,15,150,clean,geometry_sham,hits,tasks,104.0,,
+PushT feedback,15,150,clean,geometry_sham,joint_px,pixels,17.667802,,
+PushT feedback,15,150,clean,geometry_sham,angle_deg,degrees,7.276422,,
+PushT feedback,15,150,clean,geometry_rgb,hits,tasks,113.0,,
+PushT feedback,15,150,clean,geometry_rgb,joint_px,pixels,13.387433,,
+PushT feedback,15,150,clean,geometry_rgb,angle_deg,degrees,6.386875,,
+PushT feedback,15,150,clean,geometry,rgb_minus_open,fraction,0.066667,0.02,0.113333
+PushT feedback,15,150,clean,geometry,rgb_minus_sham,fraction,0.06,0.02,0.1
+PushT feedback,15,150,static,geometry_open,hits,tasks,71.0,,
+PushT feedback,15,150,static,geometry_open,joint_px,pixels,36.670003,,
+PushT feedback,15,150,static,geometry_open,angle_deg,degrees,14.468063,,
+PushT feedback,15,150,static,geometry_sham,hits,tasks,67.0,,
+PushT feedback,15,150,static,geometry_sham,joint_px,pixels,37.878159,,
+PushT feedback,15,150,static,geometry_sham,angle_deg,degrees,14.626513,,
+PushT feedback,15,150,static,geometry_rgb,hits,tasks,71.0,,
+PushT feedback,15,150,static,geometry_rgb,joint_px,pixels,34.991398,,
+PushT feedback,15,150,static,geometry_rgb,angle_deg,degrees,14.071173,,
+PushT feedback,15,150,static,geometry,rgb_minus_open,fraction,0.0,-0.046667,0.046667
+PushT feedback,15,150,static,geometry,rgb_minus_sham,fraction,0.026667,-0.013333,0.066667

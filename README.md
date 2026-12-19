@@ -1,14 +1,20 @@
 # CradleWM
 
 **[Beyond JEPA. CradleWM and a New Generation of World Models](CradleWM-1.0-Preprint.pdf)**  
-Yuhang Yang · Independent Researcher · English preprint · 19 December 2026  
+Yuhang Yang · Independent Researcher · Expanded English preprint · 19 December 2026  
 [Previous paper](https://github.com/m4ngod/CradleWM/blob/00813e32b0dc2e1689bd3b68cf3802c9a0d83f58/CradleWM-1.0-Preprint.pdf) · [Results and definitions](results/README.md) · [Earlier experiments](docs/earlier.md) · [Changelog](CHANGELOG.md)
 
 A slider reaches the same place at the same speed after two different journeys. Will it coast equally far? CradleWM chooses journeys whose endpoints match, measures what changes and tests whether its current prediction should be revised. When several explanations fit, it can repeat a measurement, vary the earlier history or change how recent actions are combined.
 
-This research update keeps the original 1.0.0 interface and adds four experimental modules. Each protocol has its own observations and budget. The fitted models run independently of JEPA. The comparisons below concern task-trained joint-embedding predictors in simulation. Whether the results extend to pretrained visual world models remains open.
+This research update keeps the original 1.0.0 interface and adds four experimental modules. Each protocol has its own observations and budget. The fitted models run independently of JEPA. The comparisons below concern task-trained joint-embedding predictors in simulation. The expanded paper also tests visual planning under shared input and measurement budgets.
 
 ## Results at a glance
+
+### Which image should a planner reread?
+
+On 200 simulated FetchSlide tasks, the historical R1 adapter reached 97 goals by revisiting frames with poor detections, 86 by starting with the goal, and 77 in random order. Each policy requested the same number of images on each task, 869 in total. The detection rule was designed by hand. In a separate shared-encoder comparison with a demonstration, R1 reached 69 goals and LeWM with PhysiCal reached 49. The paired 95% interval for the difference included zero and the neural planner had lower mean distance. See [aggregate results](results/vision.csv) and the final appendix for the controls.
+
+The expanded paper restores the original architecture, representation and review tests, responses to changes of law and demonstrations, equation search, transfer and planning attribution. It reports each version separately.
 
 ### Which memories improve predictions?
 
@@ -82,6 +88,7 @@ The stream regression study includes a simulated brake and an aggregate referenc
 
 ## Earlier preprints
 
+* [Beyond JEPA, shorter edition, 19 December 2026](https://github.com/m4ngod/CradleWM/blob/c5aa7c07cd41b439395dcc2f608761270affbf21/CradleWM-1.0-Preprint.pdf)
 * [World Models as Experimenters, 18 December 2026](https://github.com/m4ngod/CradleWM/blob/00813e32b0dc2e1689bd3b68cf3802c9a0d83f58/CradleWM-1.0-Preprint.pdf)
 * [Testing physical predictions with matched observations, R4](CradleWM-R4-Preprint.pdf)
 * [CradleWM, v0.6](CradleWM-v06-Preprint.pdf)

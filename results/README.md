@@ -1,6 +1,6 @@
 # Reading the aggregate results
 
-The tables cover three simulation protocols. A brake trial measures a continuous velocity history. A learning or alignment trial measures a pair of commands built from an action alphabet. Comparing a millimetre score to a normalized error or counting a pair as one physical history gives a misleading comparison.
+The original tables cover three simulation protocols. The visual planning extension is described below. A brake trial measures a continuous velocity history. A learning or alignment trial measures a pair of commands built from an action alphabet. Comparing a millimetre score to a normalized error or counting a pair as one physical history gives a misleading comparison.
 
 | File | Start with these rows | Question |
 | --- | --- | --- |
@@ -66,3 +66,9 @@ Y/Z tested 1,728 fresh objects after the W/X length failures had been inspected.
 
 `24` and `32` give native predictions from short pairs. `prefix` and `suffix` use a fixed four-action window. `adapt` chooses the native, first-window, last-window or zero forecast. `chosen` rows count these selections across the 96 objects of a family. The same choice applies at both test lengths. In a post hoc sensitivity analysis excluding the flow meter from the four recent systems, the CWM reductions were 0.1165 [0.0743, 0.1566] for length six and 0.1292 [0.0902, 0.1666] for length eight. Each reader's gain subtracts adaptive error from its 32-short-pair error. `gain_diff` subtracts JEPA gain from CWM gain. `j_minus_c` compares the two adaptive readers.
 
+
+## Visual planning and measurement
+
+[vision.csv](vision.csv) contains aggregate results from the final appendix. The columns identify the study, number of independent groups, number of cases, condition, method, metric, unit, estimate and optional paired interval. A blank interval means no interval is supplied for that row. A count is in tasks or cases. Differences in success rates are in percentage points (pp). Preserve the order of subtraction in the metric name. Estimates on the same tasks are paired and repeated observations do not increase the number of independent settings.
+
+The original R1 planner uses geometric calibration. The shared-feature study replaces that input path with a coordinate head on a frozen visual encoder. The two-strike study allows a reset. The diagnostic study introduces controlled physical and sensor changes, and the PushT study uses a separate adapter. The input controls and some matched-budget comparisons were added after inspecting initial results. These are simulator experiments.
