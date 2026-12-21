@@ -4,14 +4,13 @@ What does a world model learn when it corrects a prediction? A new sensor can in
 \paragraph{What did the new state capture?}
 In Study 24 the learned state tracked the hidden magnetic moment with mean held-out $R^2=0.947$ after affine calibration. Centering at each time step gave 0.948, ruling out a shared time trend as the explanation. Two acquisitions also passed the discovery test against earlier project models and the strict transfer test. Magnetic settings supplied 92.06\% of the gain from memory.
 
-The dispenser illustrates why other states are harder to learn. A stationary wheel can give the same reading with a full or empty hopper. Only three of 48 resource proposals tracked the hidden level. The learner stored two, both on devices where an earlier predictor already met the accuracy target. Supplying true levels to a diagnostic readout brought 47 of 48 forecasts within tolerance.
+\paragraph{Learning a hidden balance.}
+A stationary wheel can hide either a full hopper or an empty one. In Study 25 a bounded update competes with the original graph. The learner selects the actions that add to and draw from a register and fits its retention and saturation. Across 96 fits per family, mean proposed-state $R^2$ reached .975 on dispensers and .978 on harvesters. Clearing the register and refitting raised harvester MAE from .01786 to .08668.
 
-\paragraph{When does a rule travel?}
-After a change in dynamics, three Study 24 acquisitions gained at both visits. None passed every reuse test. In Study 23, four imports from other families in 96 visits gave no strict gain. A stock and flow program we wrote after inspecting the simulator cut error on fresh queues by 82.59\%. It yielded six joint successes in 24 attempts on queues and none in 48 on docking stations and pneumatic tools (Appendix~\ref{app:flow23}).
+With fresh data at 48 settings, the expanded search reduced new-sensor error from .15772 to .11204. Of 576 acquisitions, 478 completed the learning loop. Dispensers and harvesters supplied 99.70\% of the reduction. For those two families, nine of sixteen settings completed the loop on all twelve attempts (Table~\ref{tab:replication25}).
 
-\paragraph{Which experiment to run?}
-Active tests made 27 fewer errors than random tests in 192 decisions between known mechanisms. Choosing which new rules to keep proved harder. Recording every proposal gave 0.1502 MAE on the next instrument, close to 0.1518 under active testing. Our comparisons match observation budgets. Computational costs differ.
+\paragraph{Which rules should travel?}
+A harvester update transferred strictly to a gravity outlet in 48 of 96 trials, yet forcing it on a pumped tank hurt every trial. We therefore moved the two tests to the receiver. When half the targets changed mechanism, holding adoption at six of twelve reduced harmful choices from 40.97\% under blind selection to 4.34\% with representative probes. Calibration alone reached 5.56\%. In the four resource families the probes beat random queries on new sensors in both cohorts (Table~\ref{tab:quota25}).
 
 \paragraph{Beyond JEPA.}
-We propose a learning paradigm in which a world model can test and revise its own explanations. In the actuator experiment, CradleWM constructed a rule for what to remember, challenged it against a rival and used it again after the sensors changed. We could then erase that specific state and measure how much of the prediction depended on it.
-
+We propose a learning paradigm in which a world model can challenge and revise its own explanations. The same executable update predicts the outcome of a test, carries the past into a new prediction and gives the next instrument a hypothesis it can question.

@@ -1,7 +1,7 @@
 \panelpage{matched}{\textbf{Matched prediction across 24 settings.} Vertical position gives eight-step terminal MAE, lower is better. Each setting averages three independent acquisitions and three tasks ($S,R,D$) equally. Horizontal offsets within each setting separate the four predictions. Neural controls are task-trained vector adaptations.}{fig:models}
 \section{Prediction under matched observations}
 \label{sec:bench}
-All predictors receive the same fourteen source trajectories, including the two CradleWM selects, and the same three trajectories at each destination. Each can reuse its source model, fit a new readout or learn locally. The common observation policy holds the cost of data collection fixed. Each method uses its own computation and search budget.
+For the original three-family study, all predictors receive the same fourteen source trajectories, including the two CradleWM selects, and the same three trajectories at each destination. Each can reuse its source model, fit a new readout or learn locally. The common observation policy holds the cost of data collection fixed. Each method uses its own computation and search budget.
 
 \paragraph{Competing predictors.}
 Vector JEPA forecasts masked sensor embeddings with an action-conditioned recurrent network and a moving target encoder \citep{ijepa,vjepa2,vic}. Our COMET adaptation assigns five competing experts to interactions between measured channels \citep{comet2024}. Classical identification selects among 44 finite impulse response, autoregressive and kernel models. All use whole-path validation (Appendix~\ref{app:bench}).
@@ -41,4 +41,4 @@ Earlier work selects actions by disagreement among self-models \citep{resilient}
 Predictive state representations encode history through future tests \citep{psr}. WorldCoder revises programs through interaction \citep{worldcoder}. Our learner transfers the fitted transition without the sensor weights. The next instrument tests what the rule alone conveys. The distinction is measurable. In the actuator, refitting the readout with the state erased more than doubled error at the new instrument.
 
 \paragraph{A world model that revises its own state.}
-We propose a learning paradigm in which a world model designs experiments to challenge its own account of the past. The actuator experiment turned a failed prediction into a physical state estimate usable through a different instrument. The next challenge is to test a quantity before it becomes visible. For a dispenser, two histories can look identical until a carefully chosen demand exhausts only one of them.
+We propose a learning paradigm in which a world model designs experiments to challenge its account of the past. A dispenser can hide its inventory until demand exceeds supply. CradleWM learned to track that inventory, then tested whether the rule still applied. A useful memory must preserve both a prediction and a way to question it.

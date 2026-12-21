@@ -33,9 +33,10 @@ For either path in a candidate pair, compute the mean squared command distance t
 \paragraph{Zeroing and exchanging the state.}
 For the first intervention we zero the delayed input at every step. Predictions then agree with independent single-step evaluations from reset. We also refit the readout with this constraint. In the exchange diagnostic the last step of path $i$ receives the carried value of path $i-1$ cyclically. We recompute the graph at the last step with the original command and the displaced value. The readout stays fixed.
 \paragraph{Reproducing the example.}
-The file \texttt{c7\_1.json} contains the second fit at the highest setting of the actuator. Reconstruct the twelve paths from the acquisition seed and use the stored transition coefficients at full precision. Refit the two sensor maps on these paths. At this point the additional observations are still hidden. The active policy selects index 56 in the zero-based candidate pool. Replaying the two histories with the original measurement noise gives the three distances shown in Figure~\ref{fig:case}B.
+The public script \texttt{replay24.py} reconstructs the second fit of actuator setting c7 from its seed. The active policy selects index 56 in the zero-based pool. Replaying the histories with paired noise gives the distances in Figure~\ref{fig:case}B.
 
-The accompanying scripts reconstruct both forecasts and verify all three original policy decisions for each acquisition. The replay uses the same fitted hypotheses, new actions and fresh noise. Separate score files preserve the original evaluation, the additional pools and the sensitivity check.
+\paragraph{Bounded search.}
+The second branch opens on the original trigger or two path errors above .085. It takes positive parts, negative parts, magnitudes or squares of either command or normalized diagonal. It refines 960 initial parameter sets over thirteen rounds, prunes a 23-term readout and compares conditional three-fold readout losses. The simulations and benchmarks below describe the original study.
 
 \clearpage\onecolumn
 \section{Simulation and comparison details}\label{app:worlds}
@@ -171,4 +172,7 @@ $R$ error & Coverage & .15420 & .16329 & $-.00908$ & $-.01146$ & $-.00698$\\
 \end{tabular*}
 \end{table}
 
-The replay uses new uniform command pools, with independent Gaussian measurement noise shared by slot across policies within a repetition. The simulator supplies the norm of $H$ on noiseless readings only after choice. Within each fit, the 128 repetitions estimate the expectation over that policy's possible experiments. We average the three fits in each setting before resampling. We use 30,000 paired draws within families and percentile tails of $0.025/4$. The saved pair of records suffices for $R$ because the new readout is fitted exclusively on the three target paths. At the source, the readout depends on the actual probes, so Eq.~\eqref{eq:decomp} applies only downstream.
+The replay holds each fit fixed across 128 fresh pools. Slot-matched noise couples policies. We average acquisitions within settings, then use 30,000 paired bootstrap draws and percentile tails of $.025/4$.
+
+\paragraph{Six-family follow-up.}
+For the expanded search, separate cohorts each contain 576 acquisitions. We tested two source queries in the first. Over sixteen draws, the original learner gave .16228 at $R$. Adding the bounded option and pruning gave .12170. Extending the trigger gave .11833. Switching to the representative query gave .14416. Cohort two repeats the expanded search and original history probe on new data. We resample eight settings within each fixed family and use Bonferroni percentile intervals within each group of contrasts. The first cohort has groups of 6, 24 and 10. Replication has groups of 6, 18 and 7. The long edition gives the directional test and full controls.

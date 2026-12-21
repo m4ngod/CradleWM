@@ -1,6 +1,6 @@
-# Studies 14–24
+# Studies 14–25
 
-[Short paper · 13 pages](../paper/short/CradleWM-Short.pdf) · [Long paper · 71 pages](../paper/long/CradleWM-Long.pdf) · [Stage 24](stage24/README.md) · [Earlier studies](README.md)
+[Short paper · 13 pages](../paper/short/CradleWM-Short.pdf) · [Long paper · 71 pages](../paper/long/CradleWM-Long.pdf) · [Stage 25](stage25/README.md) · [Stage 24](stage24/README.md) · [Earlier studies](README.md)
 
 The short paper examines how one learner can challenge its predictions and carry a corrected rule to another instrument. The long paper traces how the architecture developed. The studies use different devices, measurement budgets and definitions of success.
 
@@ -13,7 +13,7 @@ python -B research/verify_studies.py
 python -B research/verify_studies.py --replay
 ~~~
 
-Both commands verify [file hashes](studies.sha256), code locks, simulators, aggregate calculations and selected examples. The second also regenerates the 9,216 conditional experiments in the short paper. The [latest guide](stage24/README.md) describes the full simulation and analysis.
+Both commands verify [file hashes](studies.sha256), code locks, simulators, aggregate calculations and selected examples. The second also regenerates the 9,216 conditional experiments in the original three-family comparison. For the six-family study the default checks verify 87 aggregate comparisons and replay one fit. The [Stage 25 guide](stage25/README.md) gives the full acquisition and analysis commands.
 
 ## Research index
 
@@ -31,6 +31,9 @@ Both commands verify [file hashes](studies.sha256), code locks, simulators, aggr
 | 22 | What changes when model selection and refitting use separate passes? | [Refit design](stage21b/SECOND.md) | [New mechanisms](stage21b/results/full/contrasts_mn.csv) |
 | 23 | Which actions distinguish competing physical explanations? | [Action selection](stage23/intervene.py) | [Probes](stage23/results/main/probes.csv) · [Follow-up](stage23/results/followup/tests.csv) |
 | 24 | Does a tested correction improve later predictions? | [Working example](stage24/README.md) | [Main contrasts](stage24/results/primary.csv) · [Replay](stage24/results/conditional.csv) |
+| 25 | Which rules survive a change of instrument? | [Learner](stage25/learner.py) · [Design](stage25/PLAN.md) | [40 contrasts](stage25/contrasts.csv) · [Family means](stage25/summary.json) |
+| 25 direction | Does challenging the current leader improve adoption? | [Design](stage25/DIRECTION.md) | [16 contrasts](stage25/direction.json) |
+| 25 replication | Which rules should be adopted under a fixed quota? | [Fresh acquisition](stage25/REPLICATION.md) | [31 contrasts](stage25/replication.json) · [Post hoc shuffle](stage25/diagnosis.json) |
 
 Stage 22 retains its original directory name `stage21b`. The Stage 14 baseline uses code in the sibling Stage 11 directory. The Stage 20 follow-up uses Stage 20's modules.
 

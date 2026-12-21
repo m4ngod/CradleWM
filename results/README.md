@@ -1,6 +1,8 @@
 # Reading the aggregate results
 
-For the 21 December update, see the [study index](../research/studies.md), [Stage 24 planned contrasts](../research/stage24/results/primary.csv), [family summaries](../research/stage24/results/summary.csv) and [conditional experiment replay](../research/stage24/results/conditional.csv).
+For Stage 25, see [state and transfer summaries](../research/stage25/summary.json), [adjusted comparisons](../research/stage25/contrasts.csv), [the direction experiment](../research/stage25/direction.json) and [fresh replication](../research/stage25/replication.json). The [destination decomposition](../research/stage25/diagnosis.json) is post hoc. The six-family study and the earlier three-family benchmark use different fits.
+
+For the earlier 21 December update, see the [study index](../research/studies.md), [Stage 24 planned contrasts](../research/stage24/results/primary.csv), [family summaries](../research/stage24/results/summary.csv) and [conditional experiment replay](../research/stage24/results/conditional.csv).
 
 For the December 20 update see the [program studies and paper source](../paper/README.md), [equal-count location comparison](../paper/matched/means.csv) and [Stage 11–13 evidence guide](../research/README.md). These experiments use different outcome definitions. The 25.7%, 42.6% and 76.9% reductions in the motion study use the **matched** JEPA column as denominator. The trajectory predictor is reported separately.
 

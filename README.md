@@ -7,10 +7,10 @@ Yuhang Yang · Independent Researcher · 21 December 2026
 
 | Edition | What to read | Editable files |
 | --- | --- | --- |
-| [Short · 13 pages](paper/short/CradleWM-Short.pdf) | The eight-page main text follows one learner from a failed prediction through an experiment to a correction that works on another instrument. | [LaTeX](paper/short/source/article.tex) · [Download LaTeX ZIP](paper/short/CradleWM-Short-LaTeX.zip) |
-| [Long · 71 pages](paper/long/CradleWM-Long.pdf) | The full research history through Stage 24. Appendix Z on pp. 67–71 contains the unified experiment and the recovered equation. | [LaTeX](paper/long/source/article.tex) · [Download LaTeX ZIP](paper/long/CradleWM-Long-LaTeX.zip) |
+| [Short · 13 pages](paper/short/CradleWM-Short.pdf) | The eight-page main text follows a proposed rule from a failed prediction to a new instrument. Pages 6–7 test state recovery and selection at a fixed adoption rate. | [LaTeX](paper/short/source/article.tex) · [Download LaTeX ZIP](paper/short/CradleWM-Short-LaTeX.zip) |
+| [Long · 71 pages](paper/long/CradleWM-Long.pdf) | Study 24 on pp. 64–68 reconstructs a hidden magnetic state. Study 25 on pp. 69–71 tests bounded states, transfer and the choice of experiments. | [LaTeX](paper/long/source/article.tex) · [Download LaTeX ZIP](paper/long/CradleWM-Long-LaTeX.zip) |
 
-[Research guide](research/studies.md) · [Reproduce the main results](research/stage24/README.md) · [Earlier experiments](docs/earlier.md) · [Changelog](CHANGELOG.md)
+[Research guide](research/studies.md) · [Reproduce Stage 25](research/stage25/README.md) · [Original benchmark](research/stage24/README.md) · [Earlier experiments](docs/earlier.md) · [Changelog](CHANGELOG.md)
 
 ## How does a world model decide what to test?
 
@@ -18,7 +18,19 @@ A child who sees an object pass through a solid wall may bang it against a surfa
 
 Consider a simulated magnetic actuator. Two histories end with the same three commands. The initial model predicts equal final readings. The model's new rule predicts a gap of 1.828. The instrument reports 1.702. The [runnable example](research/stage24/replay24.py) shows how a single number carried through the history changes that prediction.
 
-## What did the experiment change?
+## When should the learner reuse a rule?
+
+A grain dispenser can give identical readings when the outlet is shut, whether the hopper is empty or full. In [Stage 25](research/stage25/README.md), a bounded state competes with the original recurrent graph. The search chooses what adds to the state, what depletes it and which features the next instrument needs. Two cohorts each start from scratch on 576 simulated acquisitions across 48 settings.
+
+| Question | Result | Evidence |
+| --- | --- | --- |
+| Can the learner recover a hidden level? | In the first cohort, 94 of 96 dispenser proposals and 95 of 96 harvester proposals reached R² ≥ .80 both overall and within time. | [Search](research/stage25/learner.py) · [First cohort](research/stage25/summary.json) |
+| Does the correction travel? | In the fresh cohort, 478 of 576 acquisitions completed the learning loop. Across six families, eight-step error on new sensors fell from .15772 to .11204. Dispensers and harvesters supplied 99.70% of the net gain. | [Replication design](research/stage25/REPLICATION.md) · [Results](research/stage25/replication.json) |
+| Can the learner select better rules at the same adoption rate? | Each group mixed six changes of sensors with six changes of mechanism. Selecting six rules by a representative probe on the recipient cut harmful adoptions from 40.97% under blind selection to 4.34%. Calibration alone gave 5.56%, random probes 5.21% and history contrast 3.69%. | [Probes](research/stage25/probe.py) · [Allocation and selection](research/stage25/diagnosis.json) |
+
+In the four resource families, representative probes beat random probes at a fixed quota on new sensors in both cohorts. The six-family advantage over random was smaller and its corrected interval included zero in the replication. The [directional experiment](research/stage25/DIRECTION.md) separately tests an explicit attempt to overturn the current leader.
+
+## Original three-family benchmark
 
 The Stage 24 study covers 24 simulated settings across three device families. Each setting has three independent acquisitions. The short edition also reports a follow-up replay of the choice of experiment, with the fitted models held fixed.
 
@@ -34,12 +46,14 @@ The Stage 24 study covers 24 simulated settings across three device families. Ea
 From the repository root with Python and NumPy, run the following commands on CPU.
 
 ~~~sh
+python -B research/stage25/verify_summary.py
+python -B research/stage25/check.py --smoke
 python -B research/stage24/replay24.py --example
 python -B research/stage24/aggregates24.py
 python -B research/verify_studies.py --replay
 ~~~
 
-The last command verifies the public files and study checks, rebuilds 72 fits and recomputes 9,216 conditional choices. This update includes code, study designs and aggregate results. Individual scores and fitted records stay out of the release. The [research guide](research/studies.md) links each study to its own simulator, comparison and results. The [original preprint URL](CradleWM-1.0-Preprint.pdf) serves the short edition. The original 1.0.0 package and its API remain available below.
+The first two commands verify the 87 Stage 25 comparisons and regenerate one acquisition. The last command verifies the public files and study checks, rebuilds 72 Stage 24 fits and recomputes 9,216 conditional choices. This update includes code, study designs and aggregate results. Individual scores and fitted records stay out of the release. The [research guide](research/studies.md) links each study to its own simulator, comparison and results. The [original preprint URL](CradleWM-1.0-Preprint.pdf) serves the short edition. The original 1.0.0 package and its API remain available below.
 
 ## Earlier studies through Stage 13
 

@@ -42,7 +42,7 @@
 \clearpage
 \input{lineage}
 \clearpage
-\input{methods}
+\begingroup\small\input{methods}\par\endgroup
 \clearpage
 \twocolumn
 \input{contrast}
@@ -50,16 +50,25 @@
 \input{findings}
 \clearpage
 \onecolumn
+\begingroup
+\linespread{.965}\small
+\setlength{\textfloatsep}{9pt}
+\setlength{\intextsep}{8pt}
+\setlength{\floatsep}{8pt}
 \input{replication}
 \input{acquisition}
-\input{control}
+\input{control}\par\endgroup
 \clearpage
+\begingroup
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{9pt}
+\linespread{.97}\small
 \section{Paired observations in the motion study}\label{app:reader}
 \input{loop}
 \input{reader}
-\input{brakes5}
+\input{brakes5}\par\endgroup
 \clearpage\input{part11}
-\clearpage\input{part12}
+\input{part12}
 \clearpage\input{part13}
 \clearpage\input{unified}
 \input{part14}
@@ -67,3 +76,5 @@
 \clearpage\input{study24}
 \input{results24}
 \input{last24}
+
+\input{study25}

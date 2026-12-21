@@ -1,3 +1,9 @@
+# Stage 25 · 21 December 2026
+
+* Update the [short edition](paper/short/CradleWM-Short.pdf) and [long edition](paper/long/CradleWM-Long.pdf) together with both LaTeX bundles. Keep the 13- and 71-page formats, manuscript title and original preprint address.
+* Add [bounded state search](research/stage25/learner.py) and a separate [recipient test](research/stage25/probe.py). Reproduce two cohorts of 576 simulated acquisitions, the directional comparison and the post hoc destination shuffle.
+* Include checks for 87 aggregate contrasts and a smoke test without saved forecasts. Document the numerical projection correction in the local copy of the legacy control. Earlier research directories and the 1.0 API remain unchanged.
+
 # Research update (2026-12-21)
 
 * Publish the [13-page short edition](paper/short/CradleWM-Short.pdf) and [71-page long edition](paper/long/CradleWM-Long.pdf) of *Beyond JEPA. CradleWM and a New Generation of World Models*. Each has a standalone source bundle and a browsable manuscript. The established preprint link serves the short edition.

@@ -18,6 +18,7 @@ TESTS = {
     "research/stage21": ["freeze21.py", "sanity21.py"],
     "research/stage21b": ["lockb.py", "seal2.py final"],
     "research/stage23": ["lock.py study"],
+    "research/stage25": ["verify_summary.py", "check.py --smoke"],
     "research/stage24": ["checkworlds.py", "aggregates24.py", "replay24.py --example"],
 }
 

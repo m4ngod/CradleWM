@@ -1,6 +1,6 @@
 # CradleWM research
 
-[Studies 14–24 and verification commands](studies.md) · [Short edition](../paper/short/CradleWM-Short.pdf) · [Long edition](../paper/long/CradleWM-Long.pdf) · [Latest experiment](stage24/README.md)
+[Studies 14–25 and verification commands](studies.md) · [Short edition](../paper/short/CradleWM-Short.pdf) · [Long edition](../paper/long/CradleWM-Long.pdf) · [Latest experiment](stage25/README.md)
 
 ## Studies 11–13
 

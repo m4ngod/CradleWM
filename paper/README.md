@@ -7,7 +7,9 @@ Yuhang Yang · Independent Researcher · 21 December 2026
 | Short · 13 pages | [Read the short paper](short/CradleWM-Short.pdf) | [Source](short/source/article.tex) · [Replay](short/figures/REPLAY.md) | [Download ZIP](short/CradleWM-Short-LaTeX.zip) |
 | Long · 71 pages | [Read the long paper](long/CradleWM-Long.pdf) | [Source](long/source/article.tex) · [Table checks](long/figures/) | [Download ZIP](long/CradleWM-Long-LaTeX.zip) |
 
-The short edition devotes its eight-page main text to one learner. Pages 2–3 describe how it tests a candidate update, pages 5–7 separate the effects of state, storage and action selection, and page 8 compares four models. The long edition includes the research history, the original comparisons and the learned magnetic recurrence on page 71. The additional conditional replay appears in the short edition.
+The short edition retains eight pages of main text. Page 6 reports the six-family replication and page 7 compares rules at the same adoption quota. Page 8 reports the original matched comparison with vector JEPA, vector COMET and classical identification. In the long edition, the original unified experiment is on pages 64–68. Pages 69–71 give the expanded search, full transfer controls and the mixed-destination experiment. The two editions report the same Stage 25 results.
+
+The [Stage 25 guide](../research/stage25/README.md) describes how to reproduce the aggregate tables. Run `python -B paper/short/figures/selection25.py` with ReportLab from the repository root to rebuild Figure 4 of the short edition from aggregate results.
 
 ## Build either current edition
 
@@ -20,7 +22,7 @@ pdflatex -interaction=nonstopmode -halt-on-error article.tex
 pdflatex -interaction=nonstopmode -halt-on-error article.tex
 ~~~
 
-Each ZIP contains the named manuscript, bibliography, local style files and figures for typesetting. The [research directory](../research/studies.md) contains the algorithms and aggregate tables. For the short paper, [replay the experiment from the simulators](../research/stage24/README.md). Additional plotting and analysis scripts in the figures directories use locally generated study outputs. The two public PDFs carry the author's name. Their hashes and the source bundle hashes are listed in the [release manifest](../research/studies.sha256).
+Each ZIP contains the named manuscript, bibliography, local style files and figures for typesetting. The [research directory](../research/studies.md) contains the algorithms and aggregate tables. For the earlier benchmark, [replay the experiment from the simulators](../research/stage24/README.md). Additional plotting and analysis scripts in the figures directories use locally generated study outputs. The two public PDFs carry the author's name. Their hashes and the source bundle hashes are listed in the [release manifest](../research/studies.sha256).
 
 ## Historical manuscript and analyses
 

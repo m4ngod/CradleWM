@@ -1,7 +1,7 @@
 \clearpage
 \section{Testing one learning architecture}
 \label{sec:design}
-We fixed the learner, benchmarks and comparison plan before three independent internal designers implemented the simulators. Each received the same measurement interface and a brief specifying one physical domain with a hidden scalar process. The learner saw only actions and sensor readings. We used a single search space and a single set of thresholds across the three families.
+In the original study, we fixed the learner, benchmarks and comparison plan before three independent internal designers implemented the simulators. Each received the same measurement interface and a brief specifying one physical domain with a hidden scalar process. The learner saw only actions and sensor readings. We used a single search space and a single set of thresholds across the three families.
 
 \subsection{Three ways the past matters}
 \paragraph{Grain dispenser.}
@@ -40,10 +40,10 @@ Hold the two fitted predictors and action pool fixed. Compare Eq.~\eqref{eq:choi
 \subsection{Predictions and uncertainty}
 Training commands are independent uniform draws on $[-1,1]^2$ except for the two chosen paths. We add independent Gaussian noise to all five readings. Before scoring, we commit predictions and decisions. Each visit has 512 independent evaluation paths per horizon. We average absolute error across five noiseless terminal readings and paths. Eight steps is the primary horizon. The 32-step test uses the same models without further training.
 
-There are 288 visits. We keep all visits sharing a source together throughout the analysis.
+The 288 visits stay grouped by source.
 
 An individual gain must reduce terminal MAE by at least 0.05 and by at least 10\% relative to each specified control. These margins define event counts. Mean error comparisons use every setting regardless of whether a rule was stored.
 
 The destination selects a predictor from its three noisy paths before the evaluator checks either margin.
 
-For inference we average the three acquisitions of each setting, then resample eight settings with replacement within each fixed family. We use the same indices for all methods in 30,000 paired bootstrap draws. The eight planned contrasts use percentile tails of $0.025/8$ each (Appendix~\ref{app:contrasts}). We report counts and subgroup means descriptively. Section~\ref{sec:replay} also reports a separate conditional replay.
+For inference we average the three acquisitions of each setting, then resample eight settings with replacement within each fixed family. We use the same indices for all methods in 30,000 paired bootstrap draws. The eight planned contrasts use percentile tails of $0.025/8$ each (Appendix~\ref{app:contrasts}). We report counts and subgroup means descriptively. Sections~\ref{sec:memory} and~\ref{sec:replay} extend the search and test adoption on new data.

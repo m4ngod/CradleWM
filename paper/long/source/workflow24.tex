@@ -1,6 +1,6 @@
 \section{From a failed prediction to a new state}
 \label{sec:study24}
-In Study 24 we freeze one controller before testing it on a grain dispenser, an energy harvester and a magnetic actuator. Each family supplies eight settings learned independently three times. We withhold the simulator state and all earlier project programs, including our stock and flow model. Appendix~\ref{app:study24} gives the complete protocol.
+In Study 24 we freeze one controller before testing it on a grain dispenser, an energy harvester and a magnetic actuator. Each family supplies eight settings learned independently three times. We withhold the simulator state and all earlier project programs, including our stock and flow model. Appendix~\ref{app:study24} gives the protocol. Study 25 (p.~\pageref{app:study25}) adds three families and tests when to use a correction.
 
 \paragraph{From a failure to a record.}
 The learner starts with instantaneous functions, finite delays and linear filters. After prediction failures on at least two held-out paths, it constructs a graph of up to three nonlinear nodes with a scalar register. The learner fits the graph on twelve paths. It then chooses two more paths to challenge the incumbent. A gain on measured responses and a directional test of the history effect authorize writing the graph. On the next device, the learner can use this exact update with a new readout or fit a local model on three paths.

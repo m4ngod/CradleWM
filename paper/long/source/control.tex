@@ -28,19 +28,16 @@ We turn seven response laws into a rolling actuator. On 112 new objects, a plann
 
 \begin{table}[htbp]
 \centering\small
-\caption{Six-decision control. Eight episodes per object. Error is mean absolute final distance in mm. Hits are within 1 mm. The final row supplies the simulator to the same planner.}
+\caption{Six-decision control. Eight episodes per object. Error is mean absolute final distance in mm. Hits are within 1 mm. The last column supplies the simulator to the same planner.}
 \label{tab:control10}
 \setlength{\tabcolsep}{4.2pt}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Predictor & Error & Hits / 896 & Rate\\
+Predictor & Program & Curve & Kernel & \textbf{Full} & Simulator\\
 \midrule
-Program&1.166&534&59.6\%\\
-Curve&0.901&629&70.2\%\\
-Kernel&0.964&617&68.9\%\\
-\textbf{Full}&\textbf{0.497}&\textbf{809}&\textbf{90.3\%}\\
-\midrule
-Simulator&0.342&843&94.1\%\\
+Error (mm) &1.166&.901&.964&\textbf{.497}&.342\\
+Hits / 896 &534&629&617&\textbf{809}&843\\
+Rate &59.6\%&70.2\%&68.9\%&\textbf{90.3\%}&94.1\%\\
 \bottomrule
 \end{tabular}
 \end{table}

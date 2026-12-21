@@ -1,0 +1,109 @@
+\clearpage
+\section*{Study 25. Learning a hidden balance and deciding where it applies}
+\phantomsection\label{app:study25}
+
+The dispenser hides its stock whenever the outlet closes. The next request can expose a shortage that no current sensor reports. We ask whether a learner can reconstruct the missing quantity from past actions, then decide whether the update still works on another device.
+
+\paragraph{Two cohorts.}
+We retain the three source families of Study 24 and add a thermal sorbent bed, a pumped storage tank and a friction slider. Separate designers built these three simulators to a common interface. We knew the family briefs and fixed the first protocol before inspecting the new implementations. Each cohort contains twelve independent acquisitions at each of eight settings per family, giving 576 fits. The second cohort repeats the settings with fresh observations, searches and tests. We retain the measurement noise, action distribution and eight-step terminal MAE on 512 independent paths from Study 24.
+
+\paragraph{A competing state update.}
+We supply the prior that a bounded quantity can accumulate and be released. The learner chooses whether to use it. For each command $u_t=(x,y)$ it can take the positive part, negative part, magnitude or square of $x$, $y$ or either normalized diagonal. Two such functions drive a register,
+\[
+ s_t=\rho z_{t-1},\qquad
+ m_t=\min\{1,s_t+\alpha f_i(u_t)(1-s_t)^p\},\qquad
+ z_t=\max\{0,m_t-\beta f_j(u_t)m_t^q\}.
+\]
+The search fits the ordered pair $(i,j)$, gains, retention, exponents and initial level. It starts from 960 candidates and refines the best over thirteen rounds. Backward elimination prunes 23 possible readout features, including increments and their interactions with commands. The branch opens on the original failure criterion or two held-out path errors above .085. Three-fold readout validation conditional on structure compares it with the delayed graph, or the incumbent when graph search did not trigger. Only the selected computation and feature indices travel to the next instrument.
+
+\begin{table}[!ht]
+\centering\small
+\caption{First cohort, 96 acquisitions per row. Bounded counts selected proposals before testing. Mean $R^2$ uses proposed registers and the separate affine calibration of Study 24. Recovered requires both $R^2$ values to reach .80. Stored also requires passing the write test.}
+\label{tab:state25}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Family & Bounded & Pooled $R^2$ & Within-time $R^2$ & Recovered & Stored\\
+\midrule
+Grain dispenser &96&.975&.971&94&63\\
+Energy harvester &94&.978&.979&95&76\\
+Magnetic actuator &0&.942&.944&96&68\\
+Sorbent bed &1&.953&.947&96&67\\
+Pumped storage &17&.958&.958&94&65\\
+Friction slider &0&.942&.943&96&74\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What did the register and readout contribute?}
+The bounded branch won on 190 of 192 dispenser and harvester fits. It won only once on the sorbent bed and never on the slider. Clearing the register every step and refitting the readout raised source proposal MAE from .02106 to .15320 on dispensers and from .01786 to .08668 on harvesters. At $R$, forcing the proposal with all features gave .09586 and .07561. Pruning lowered these to .05408 and .03513 with the same three calibration paths. In 51 dispenser and seven harvester acquisitions the stored rule passed the stronger source audit against the Study 23 menu, recovered the hidden state and transferred strictly to $R$.
+
+\clearpage
+\subsection*{Which change carried the correction to a new instrument?}
+\phantomsection\label{app:transfer25}
+In the first cohort we compared two experiments for the source write. The original pair maximizes the predicted contrast between histories. The new pair seeks a gain representative of the candidate pool under changes of readout, as described on the next page. Both use the same write test from Appendix~\ref{app:write24}. The new pair reduced mean $R$ error from .16148 for Study 24 to .14753 on the first draw. On the two new resource families together, error rose from .13877 to .16799.
+
+\paragraph{Separating search from experimental choice.}
+Across sixteen alternative draws per acquisition, the original learner averaged .16228. Adding the bounded competitor and pruning with the old trigger and query gave .12170. Extending the trigger gave .11833. Switching to the representative pair gave .14416. We therefore fixed the expanded search and original history contrast for the second cohort. Each learner pays for just one pair after twelve source paths. Each receiving instrument fits on three paths and can reject the record.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Second cohort. Both learners start afresh on the same acquisitions. Columns 2--3 give terminal MAE after changing sensors ($R$). The last three columns count successes out of 96 per family.}
+\label{tab:replication25}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Family & Study 24 & Study 25 & Loop & Strict reuse & Expanded control\\
+\midrule
+Grain dispenser &.21430&.05730&88&86&50\\
+Energy harvester &.15439&.03809&93&89&51\\
+Magnetic actuator &.14070&.13955&78&65&60\\
+Sorbent bed &.13355&.13355&85&73&71\\
+Pumped storage &.12672&.12705&63&55&55\\
+Friction slider &.17668&.17668&71&51&51\\
+\midrule
+Mean or total &.15772&.11204&478&419&338\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+A loop requires source correction and transfer gains over both the prior record and no memory. Strict reuse tests the receiving gain against those two controls, fresh graph induction and both state erasures. The expanded test also gives the receiver its own bounded search and requires a win over forced local reconstruction. Each win requires .05 absolute and 10\% relative improvement. Of sixteen dispenser and harvester settings, nine completed the loop in all twelve acquisitions and six passed strict reuse every time.
+
+Across all six families, the 28.97\% reduction in $R$ error had an adjusted absolute interval of $[.04080,.05014]$. The three new families averaged .14565 with the original search and .14576 with the expanded search. The two original resource families accounted for 99.70\% of the net gain over Study 24. Their combined MAE fell from .18434 to .04769, a 74.13\% reduction (adjusted absolute gain $[.12204,.14982]$). Across all six families, offering every proposal with a local veto gave .10891 against .11204 after source screening.
+
+\paragraph{Changing the mechanism.}
+In the first cohort, transfer to the two related hydraulic systems ($D$) reduced prior-record MAE from .19084 to .13001. The harvester rule alone achieved 48 strict reuses in 96 transfers to a gravity outlet, three under the expanded control. For $X$ we paired dispenser, harvester and actuator respectively with the sorbent bed, pumped tank and slider. Mean error fell from .28337 to .27806 (gain $[-.00271,.01509]$). All six strict reuses came from actuator-to-slider transfer. Forcing the harvester update on the pumped tank hurt all 96 fits.
+
+\clearpage
+\subsection*{Which rules would we choose if we could keep only half?}
+\phantomsection\label{app:screen25}
+We move the two probes to the receiver. Both records arrive after twelve source paths. Three local paths fit the readouts. The two probes decide adoption without further fitting. Retaining the prior allows the usual local veto. Adopting the proposal forces its use. Each policy selects exactly six of twelve fits per setting and draw. We average sixteen draws of 64 candidate pairs per fit.
+
+For pair $j$, let $g_j$ be the measured reduction in the Study 24 loss and $d_j$ the loss between the two predictions. Rank by $g_j\bar d/\max(d_j,10^{-8})$, with $\bar d$ the pool mean. The representative query favors large disagreement and a normalized gain close to the pool value under both models and their readout refits. At the source, four groups of three paths simulate recalibration. At the receiver, leave-one-path-out predictions assess sensitivity.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Mixed destinations in cohort two. Within each of 24 original settings we randomly assign six cases to $R$ and six to $X$, hiding the assignment. Harm means higher independent test MAE than retaining the prior. Gain is the mean reduction per adopted proposal. The oracle uses test outcomes.}
+\label{tab:quota25}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Selection rule & MAE & Harmful & Beneficial & Gain\\
+\midrule
+Uniform subset, expectation &.23603&40.97\%&58.68\%&.01320\\
+Three-path validation only &.17530&5.56\%&93.75\%&.13466\\
+Random probe &.17474&5.21\%&94.10\%&.13578\\
+Coverage probe &.17498&5.34\%&93.97\%&.13530\\
+History contrast &.17349&3.69\%&95.62\%&.13828\\
+Representative probe &.17381&4.34\%&94.97\%&.13764\\
+Oracle &.16993&.69\%&98.61\%&.14539\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Where selection helps.}
+When we lifted the quota, the representative probe admitted 61.05\% and gave .17027 MAE on the mixture. An equally sized blind subset within each setting and draw gave .22878 in expectation. Offering all proposals with a local veto gave .17413, versus .22943 for mandatory adoption. Under the fixed quota, the representative probe saved .06222 over blind adoption $[.05432,.07127]$ and .00093 over random probes $[-.00093,.00255]$. Source screening with mandatory use gave .23996. In a post hoc calculation we held the selected counts within $R$ and $X$ fixed and shuffled assignments within each group. Expected MAE rose to .18113. Allocation across destinations explained 88.23\% of the gain. Selection within destinations supplied .00733 (descriptive 95\% interval $[.00496,.00977]$).
+
+At $R$ alone the representative probe beat random by .00103 and .00058 across the two cohorts. Only the first adjusted interval excluded zero. On dispensers, harvesters, sorbent beds and pumped tanks together, the gains were .00115 and .00091 with adjusted intervals $[.00021,.00213]$ and $[.000013,.001809]$.
+
+\paragraph{Challenging the leader.}
+The receiver's disagreement term is symmetric. On fresh receiver histories for the first cohort we instead maximized the trailing predictor's expected advantage under its three leave-one-out fits minus one standard deviation. This changed 21.85\% of unconstrained $R$ decisions, correcting 17.37\% of all decisions and worsening 4.48\%. MAE was .10958 versus .10844 when probing in favor of the leader.
+
+We averaged within settings and resampled eight settings per fixed family 30,000 times in pairs. Adjusted 95\% percentile intervals use Bonferroni correction within each comparison group. Group sizes were 6, 24 and 10 for the first cohort, 16 for the directional test and 6, 18 and 7 for replication.
