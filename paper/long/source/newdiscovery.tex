@@ -1,0 +1,75 @@
+\section{Transferring a learned state update}
+\label{sec:discovery}
+A new sensor can change every reading while leaving the underlying dynamics intact. To test what survives this change, we require the learner to keep an entire state update, including all fitted coefficients, and learn a new readout.
+
+\paragraph{Discovery and reuse.}
+A stream begins with a precursor, a difficult source $C$ and a distractor $D$. Two more devices follow in random order. $R$ retains the dynamics of $C$ with different sensors, and $N$ is unrelated. We count a discovery at $C$ when all prior errors exceed $L=0.2\max(0.1,\sigma_y)$, where $\sigma_y$ is the channel-centered RMS of clean responses, and the chosen rule meets three conditions. Its structure must be new among proposals in that stream. It must meet $L$. It must also beat the best prior and two interventions by both margins. Both interventions clear state at each step. One also refits the readout. At $R$ the learner must select the original update with its coefficients intact and outperform the specified controls. A joint success requires both events in one acquisition. Appendices~\ref{app:induction}--\ref{app:textile} specify the evolving controls.
+
+\subsection{Generating a state update}
+For two inputs $u_t$, a candidate computes internal variables $z_t=G_\theta(z_{t-1},u_t)$ from a reset. With $v_t$ the reading relative to the observed reset mean, a typical readout has the form
+\begin{equation}
+  \hat v_t = B\hat v_{t-1} + W\,\psi(u_t,z_t).
+  \label{eq:readonly}
+\end{equation}
+The feature vector may include products of internal variables. During fitting, the regression uses the previous observed output. During prediction, the learner feeds back its own output. When a candidate travels, $G_\theta$ remains fixed and the new instrument determines $B,W$. This distinction lets us erase the memory of $G_\theta$ while retaining the readout's access to its previous prediction.
+
+Candidate generation searches projections of the commands and proposes temporal dependencies that explain residuals. For example, one state can follow a command only after it moves beyond a fitted slack interval. A later state may filter that response. Search over the order of these operations distinguishes lag before take-up from lag after take-up. An update competes with prior predictors and simpler fixed filters. Only a selected creation enters the new library. Topology novelty also matters because a program can be rejected today and still count as previously proposed tomorrow.
+
+\begin{table}[t]
+\centering\small
+\caption{Discovery and reuse within a single acquisition. $n$ counts acquisitions. The two three-path cohorts in Study 22 use the same 16 settings with separate data. The last row adds a same-class control to reuse. Budgets, controls and mechanisms differ across studies.}
+\label{tab:jointmain}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Study and target budget & $n$ & Discover & Reuse & Both\\
+\midrule
+21, three paths & 64 & 3 & 2 & 0\\
+22, split fit, six & 96 & 8 & 10 & 5\\
+22, refit, six & 48 & 20 & 1 & 1\\
+22, three, exploratory & 48 & 20 & 15 & 13\\
+22, three, replication & 48 & 22 & 16 & 15\\
+23, three, stronger test & 96 & 0 & 7 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{When does reuse improve a forecast?}
+Table~\ref{tab:jointmain} counts each acquisition separately. Discovery concerns a predictive computation. Different computations may realize the same input--output map.
+
+\paragraph{How strong is the prior?}
+Study 21 produced three discoveries in 64 acquisitions. All were thermal. A fixed three-direction filter subsequently met the accuracy threshold on all 16 thermal acquisitions. We admitted these filters as controls in Study 22. On four new families, eight of 96 acquisitions passed discovery and five passed both tests, all five in materials. No joint success repeated.
+
+\paragraph{The effect of the observation budget.}
+We added two coupled states with a quadratic readout and refit on all paths after three-fold validation. On textiles and runoff systems, source MAE fell from 0.2191 to 0.1155 relative to Study 21. With six target paths, MAE was 0.1567 and one of 48 acquisitions passed both tests. In an exploratory replay using only the first three paths, error rose to 0.2441. Blocking reuse produced a larger increase, from 0.1627 to 0.3125. Thirteen acquisitions now passed both tests.
+
+We repeated all 16 settings with three new acquisitions each. With three target paths, MAE was 0.2357 against 0.3307 with reuse blocked. Fifteen acquisitions passed both tests, all on textiles (Appendix~\ref{app:budget22}).
+
+\paragraph{Model class and fitted coefficients.}
+In a retrospective test we gave the target-only learner the identity of the source generator and refit it locally. Both the local and transferred updates received the same target data for fitting the readout. Of the 28 joint successes across the two three-path cohorts, six also met both margins against this same-class control.
+
+One textile setting, m2, passed the original joint test on all six acquisitions. Mean MAE fell from 0.4666 without the added library to 0.2151 with transfer. A local fit of the same two-state class reached 0.2455. The imported coefficients improved prediction in five of six acquisitions and cleared both margins in one.
+
+\begin{table}[t]
+\centering\small
+\caption{Where the benefit of the textile update survives. All rows use three target paths. Mirror changes only the second input to the state update. The last row keeps the source readout.}
+\label{tab:mainm}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Target-side decision & m2 & All textile fits\\
+\midrule
+No added reuse & .4666 & .4172\\
+Same class from scratch & .2455 & .2740\\
+Freeze update, fit readout & .2151 & .2408\\
+Mirror, fit readout & .4416 & .4118\\
+Copy the entire predictor & .9592 & 1.0567\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Intervening on the update.}
+Copying the entire predictor more than quadrupled m2 error relative to refitting the readout. Reversing just the second input to the update raised MAE from 0.2151 to 0.4416 (Table~\ref{tab:mainm}). Across eight textile settings and six acquisitions each, the original update beat both this mirror and a state reset at every step by both margins in all 48 fits.
+
+We tested whether the learner could reject the mirror with one additional observation. Given 64 candidate paths, choosing the one with the largest predicted discrepancy rejected the mirror in 3,000 of 3,072 trials, compared with 2,677 under random selection and 2,696 with coverage. These trials repeat path selection within 48 fits and use a rival supplied by the experimenter.
+
+\paragraph{New mechanisms.}
+Study 23 added ordered filters, modulation and storage rules. We froze the learner before testing it on buoy ballast, charge trapping, drivetrains and packet queues. Over 32 settings acquired three times, enabling reuse lowered remapped-device MAE from 0.3438 to 0.3133, a difference of $-0.03050$ [$-0.05533$, $-0.00973$]. Charge detectors contributed 78.74\% of the gain. Seven acquisitions met the stronger reuse test. None also passed discovery (Appendix~\ref{app:transfer23}).

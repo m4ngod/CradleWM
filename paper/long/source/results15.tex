@@ -1,0 +1,49 @@
+\subsection{Paired estimates and component provenance}
+\label{app:15results}
+We paired each method with its comparator within an intact parameter group. If $\Delta_g$ is the average difference on the specified cases in group $g$, each bootstrap replicate averages 16 draws with replacement from $\Delta_1,\ldots,\Delta_{16}$. For $m$ comparisons the reported limits are empirical quantiles $0.025/m$ and $1-0.025/m$ over 20,000 draws. These intervals describe variation across parameter settings within the simulated families. We used $m=3$ for 15E, $m=4$ for 15H and seeds 151003 and 151008 respectively. We report the additional comparisons with duration regression, the dual-margin counts and the 15H assembly analysis separately from these primary tests.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Planned comparisons in 15E and 15H. Values are differences in mean absolute error at step eight, except for the difference in the fraction of qualifying repairs. Negative error differences favor the first method. The 15H penalty comparison uses the same candidates throughout.}
+\label{tab:15primary}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Study & Contrast & $n$ & Difference & Adjusted interval\\
+\midrule
+15E & Full library minus local learning &64&$-.07621$&$[-.11787,-.03871]$\\
+ & Full minus univariate library &64&$-.05752$&$[-.10002,-.02081]$\\
+ & Full minus corresponding donor removed &64&$-.07418$&$[-.11029,-.04211]$\\
+\midrule
+15H & Memory minus target-only &640&$-.24770$&$[-.26147,-.23604]$\\
+ & Penalty .12 minus 0, all devices &640&$.00134$&$[-.00207,.00484]$\\
+ & Penalty .12 minus 0, repair fraction &384&$.20052$&$[.17708,.22396]$\\
+ & Penalty .12 minus 0, new devices &128&$.00762$&$[.00018,.01762]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Counting repairs.}
+A qualifying edit must come from the correct source in the selected representation. The evaluator checks the identity of the modified component and the unchanged contents of the others. For sensor changes it checks the row with the actual gain change. Writing $e$ for MAE and $b$ for the reference error, the margin requires $e\le\min(0.9b,b-0.05)$. The first reference is the original source predictor. The additional column in Table~\ref{tab:15local} applies the same test to the fresh fit as well. A full rebuild never earns localization credit. The results include all failed attempts. In the 128 new-machine encounters the learner rebuilt 63 of 64 new callers and 50 of 64 unfamiliar linear systems. The earlier penalty setting rebuilt all 128.
+
+\paragraph{Counting assemblies.}
+For each bank, we replayed both source representations and the 40 stored decisions in shuffled order. Unresolved decisions are excluded. We indexed edits by the complete source model and component type. If several candidates referred to the same part of the same model, the one with lowest selection cost survived for assembly. Both arms retained whole predictors. The expanded arm also took combinations of two or three edited parts with a shared parent. Selection minimizes absolute error on the same six terminal observations at lengths 0, 1, 2, 4, 6 and 8. Test predictions use a separate sample. The paired eight-step difference was $-0.427$ with an exploratory, unadjusted interval $[-0.467,-0.389]$ from 20,000 group resamples (seed 151009).
+
+For each changed part we compare the selected component with the saved decision from the corresponding single intervention, including the source, representation and sensor index. For each unchanged part we check equality to the original. On the earlier 15F bank the set of component names agreed in 160 of 256 cases, but only 126 traced to the intended edits. In that study allowing assembly reduced error from 1.035 to 0.829. Study 15H uses the stricter provenance check in Table~\ref{tab:15parts}. These exercises measure offline selection from a fixed archive. They do not expose the learner to a stream of its own subsequent decisions.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Returning devices in 15H. Each entry represents 64 cases. Repair counts use the unchanged source as reference. The last columns report mean terminal errors for all cases in the row, including reconstructions.}
+\label{tab:15break}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Observation & Change & Located & Repair & Step 8 & Step 32\\
+\midrule
+Redundant projections & Dynamics &60&57&.588&.733\\
+& Initial state &29&29&.424&.623\\
+& Sensor &62&62&.232&.430\\
+One visible scalar & Dynamics &62&58&.268&.930\\
+& Initial state &64&64&.243&.729\\
+& Sensor &62&62&.208&.727\\
+\bottomrule
+\end{tabular}
+\end{table}

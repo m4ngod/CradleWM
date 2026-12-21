@@ -1,0 +1,61 @@
+\clearpage
+\section{Acting to falsify a prediction}
+\label{sec:test}
+Active identification selects inputs to estimate dynamics \citep{activeid}. To test whether a prediction failed because the learner forgot a past event, CradleWM changes the beginning of a trajectory while holding its ending fixed.
+
+\subsection{Choosing two histories}
+We draw 64 pairs of paths. Each pair has independent five-step prefixes followed by the same three commands. For a forecast $p$ of both paths, define the history effect
+\begin{equation}
+ H(p)=\operatorname{vec}(p^{(1)}_{6:8}-p^{(2)}_{6:8})\in\mathbb R^{15}.
+ \label{eq:history}
+\end{equation}
+Any additive sensor response depending only on the current command cancels. A predictor with at most two past commands must give zero difference at the last step. An update that remembers the prefix can predict a difference even then.
+
+Let $p$ and $q$ be the incumbent and rival predictions for a candidate pair, $d=H(q)-H(p)$, and $A(v)$ the mean absolute entry of $v$. CradleWM selects the pair maximizing
+\begin{equation}
+ J=\frac{A(d)+0.45 A(q-p)}
+ {0.35+A(p)+A(q)} .
+ \label{eq:choice}
+\end{equation}
+The first term rewards disagreement about the influence of history. The second retains disagreements outside the shared suffix. Normalization discounts pairs on which both predictors produce large readings. The learner now executes just the selected pair and observes $o$.
+
+\subsection{A decision with a direction}
+We compare the measured history effect with the midpoint $b=(H(q)+H(p))/2$. With independent reading noise of standard deviation $\sigma=0.06$, define
+\begin{equation}
+ Z=\frac{d^\top(H(o)-b)}{\sqrt{2}\,\sigma\|d\|_2}.
+ \label{eq:z}
+\end{equation}
+A tie $d=0$ cannot authorize a write. We floor the numerical denominator at $10^{-10}$. For a new update to replace the incumbent it must satisfy both
+\begin{equation}
+ Z>1.645,\quad \ell(p,o)-\ell(q,o)>0.02.
+ \label{eq:gate}
+\end{equation}
+A model can lower overall loss by predicting the direct effect of a command more accurately. The first test requires evidence for its account of the past as well.
+
+\paragraph{Why selection can precede this test.}
+Conditional on the fitted predictors, candidate pool and selected pair, write $h$ for the true history effect. Then $H(o)=h+\epsilon$ with $\epsilon\sim\mathcal N(0,2\sigma^2 I)$. Above the numerical floor,
+\begin{equation}
+ Z\sim\mathcal N\left(
+ \frac{\|h-H(p)\|^2-\|h-H(q)\|^2}
+ {2\sqrt{2}\,\sigma\|d\|},\,1\right).
+ \label{eq:law}
+\end{equation}
+This follows by expanding the squares and projecting the fresh noise onto $d$. If the incumbent is at least as close to $h$ as its rival, the conditional probability of writing the rival is at most $1-\Phi(1.645)$, about 5\%. The pair was selected without the new noise. The bound concerns the history effect of that pair. Transfer to a different instrument is a separate empirical question.
+
+\paragraph{The actuator's verdict.}
+The two readings in Figure~\ref{fig:case} end 1.702 units apart. The test uses all fifteen signed differences. Their root mean square prediction error falls from 1.140 to 0.109. The loss in Eq.~\eqref{eq:loss} falls from 0.312 to 0.058, with $Z=24.84$. The rival enters memory.
+
+\subsection{What survives a change of instrument?}
+CradleWM stores the graph, transition coefficients and feature choice. It discards the numerical state and source readout at transfer. Every new trajectory starts again at zero. The distinction matters. A value describes one particular history. A rule can compute a value for an unfamiliar history.
+
+At the source, we refit only the selected readout on all fourteen paths. On a new device the learner receives three paths. It evaluates the stored rule by refitting a readout under whole-path cross-validation. The alternative is a local search, including the same failure trigger and graph construction. Local graph construction is repeated inside each training fold.
+
+We add 0.004 to the validation loss for reuse and 0.010 for a newly constructed local graph. The lowest score wins, with ties favoring a local fit over reuse. If the rule travels, every transition weight stays fixed. We verify its identity in the receiving model. The instrument changes how the learner reads the state while preserving how the learner computes it.
+\paragraph{Why a rule can travel.}
+Let $F$ contain one row of the frozen graph's features for each observed step. Write $Y$ for the corresponding matrix of readings. Under a change of sensor coordinates $Y'=YQ$, the ridge estimate obeys
+\begin{align}
+ B(YQ)&=(F^\top F+\lambda I)^{-1} F^\top YQ\nonumber\\
+      &=B(Y)Q .
+ \label{eq:commute}
+\end{align}
+This identity holds on the same paths before clipping. The experiment is harder. The learner sees neither $Q$ nor paired observations and must fit the new readout on just three paths.

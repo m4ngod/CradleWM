@@ -1,0 +1,15 @@
+\section{From a failed prediction to a new state}
+\label{sec:study24}
+In Study 24 we freeze one controller before testing it on a grain dispenser, an energy harvester and a magnetic actuator. Each family supplies eight settings learned independently three times. We withhold the simulator state and all earlier project programs, including our stock and flow model. Appendix~\ref{app:study24} gives the complete protocol.
+
+\paragraph{From a failure to a record.}
+The learner starts with instantaneous functions, finite delays and linear filters. After prediction failures on at least two held-out paths, it constructs a graph of up to three nonlinear nodes with a scalar register. The learner fits the graph on twelve paths. It then chooses two more paths to challenge the incumbent. A gain on measured responses and a directional test of the history effect authorize writing the graph. On the next device, the learner can use this exact update with a new readout or fit a local model on three paths.
+
+\paragraph{Recovering a hidden state.}
+On all 24 magnetic acquisitions every initial predictor missed the accuracy target. The learner constructed, tested and stored a new rule each time. In one case, clearing its memory and refitting the readout raised MAE from 0.0673 to 0.2390. With the rule intact, the learner predicted through a new sensor at 0.1273 MAE, versus 0.2578 for fresh induction (Appendix~\ref{app:latent24}).
+
+\paragraph{A lasting correction.}
+On a new instrument measuring the same dynamics, enabling the write reduced MAE from 0.2047 to 0.1518, a 25.83\% gain. In 25 of 72 acquisitions the learner corrected a source prediction, stored that change and improved the next visit by both margins. All eight magnetic settings passed three times apiece. Six passed every time even against fresh induction and both state interventions. Random and coverage queries gave 0.1621 and 0.1560. Both adjusted differences from active choice included zero (Table~\ref{tab:effects24}).
+
+\paragraph{Matched observations.}
+We gave each predictor the same paths and an opportunity to reuse its own source model. Averaging the source, the remapped instrument and a related device with changed dynamics, CradleWM reduced error by 45.03\% versus vector JEPA, 55.05\% versus a COMET adaptation and 18.08\% versus classical identification. All 24 setting means favored CradleWM over both neural competitors. Identification led in the harvester family (Table~\ref{tab:frozen24}).

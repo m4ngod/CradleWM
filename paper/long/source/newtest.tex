@@ -1,0 +1,25 @@
+\section{Choosing histories to test a prediction}
+\label{sec:probe23}
+Two histories can end in the same three commands and still elicit different responses. Study 23 exploits this dependence on the past. From 64 pairs of eight-step paths with this property, we select one pair. For each predictor $j$, let $d_j$ be the predicted difference between the two five-channel response sequences over the common suffix. We favor a large discrepancy between $d_1$ and $d_2$, discounting pairs with extreme predicted responses. All policies pay for two paths and share measurement noise by slot.
+
+For a proposed pair $p$, write $D(p)$ for the mean squared difference between the two predictions of the history effect. Let $V(p)$ be the sum of their two mean squares, and $\bar V$ its average across the pool. The selected pair is
+\begin{equation}
+  p^*=\arg\max_p \frac{D(p)}{0.08+\bar V+0.33V(p)}.
+  \label{eq:active23}
+\end{equation}
+The means within each pair span three time steps and five channels. This score values a predicted difference in the effect of changing history. A large difference in absolute readings that persists under both histories cancels.
+
+\paragraph{Identifying a known mechanism.}
+We fit separate predictors for $C$ and $D$ using their original sensors. An unknown device follows one of these two mechanisms. We test each identity separately and choose the prediction nearest to the observed difference. Across 192 decisions in four families, the active policy made 53 errors (27.60\%), random selection 80 (41.67\%) and maximal input coverage 77 (40.10\%). Error fell by 14.06 percentage points [6.25, 21.88] against random and 12.50 [4.69, 20.83] against coverage. The benefit varied across devices (Figure~\ref{fig:challenge23}).
+
+\paragraph{Challenging the learner's own choice.}
+On $R$ and $N$, the learner challenges its own choice with the highest-ranked distinct alternative. We require a mean absolute prediction gap above 0.04 on 64 independent unlabeled paths. Both can be wrong. A switch requires that the measured response cross their midpoint in the direction of the rival by 1.645 instrument-noise units. The threshold reflects instrument noise alone. We score the decision on 512 separate paths. The active policy corrected 20 of 22 substantial errors. It also reversed eight of 60 substantially better initial choices. MAE was 0.2874 versus 0.2891 for random, 0.2930 for coverage and 0.2988 for keeping the original choice. All three adjusted intervals included zero (Table~\ref{tab:plan23b}).
+
+\paragraph{What the selected histories reveal.}
+For the known mechanisms, the average true RMS separation on active pairs was 2.85 times that on random pairs. Yet on 13 of 96 pairs, both mechanisms had the same true history effect. On another nine, the forecast difference pointed in the wrong direction. The detector family illustrates the risk. The learner preferred high-disagreement paths but misclassified 37.50\% of identities versus 27.08\% using coverage alone.
+
+\paragraph{Testing entire trajectories.}
+On three fresh acquisitions per setting we compared full trajectories and terminal responses. Active testing corrected 23 of 27 substantial errors and reversed three of 36 substantially better choices. MAE dropped from 0.3054 without probing to 0.2882, a gain of 0.01717 [0.00621, 0.02898]. Random and coverage policies scored 0.2900 and 0.2875. The adjusted contrasts with these equal-cost alternatives included zero.
+
+\paragraph{Remembering a decisive experiment.}
+We also tested paired historical records on the same fresh acquisition indices. Both known systems first executed the same twelve paths. Replaying the two paths that best separated their recorded responses gave zero errors in 192 decisions, versus 39 for random and 21 for coverage. Mixing 15\% new input into each command gave nine, 61 and 49 errors respectively (Appendix~\ref{app:query23}).

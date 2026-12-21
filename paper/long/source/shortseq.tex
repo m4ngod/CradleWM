@@ -1,0 +1,18 @@
+\section{Comparing predictive models}\label{sec:continual}
+Studies 16--19 each use four new families with eight settings apiece. Updates persist between visits. We compare task-trained vector adaptations and classical identification with 44 candidate models (Appendix~\ref{app:streamdesign}).
+
+\subsection{Twelve trajectories per visit}
+In Study 16 two of 32 initial deployments supported every edit. Study 17 gave candidates a shared recurrence with separate registers, temporal rule, drive, coupling and sensor map. Five memory slots favored records whose removal raised validation loss. On the new streams this learner beat its predecessor in all 32 settings at both horizons (Table~\ref{tab:streamcompare}).
+
+\input{oldstreamtable}
+In Study 16 CradleWM beat COMET in all 32 streams at eight steps, gaining 0.2859 [0.2678, 0.3012] on average. It gained 0.1003 [0.0665, 0.1381] over VCD. The difference from a vector JEPA was $-0.0120$ [$-0.0255$, 0.0024]. JEPA led at 32 steps. In Study 17 CradleWM led all three neural controls at both horizons. The 32-step neural comparisons and those in Study 17 are descriptive. Classical identification led at eight steps in both studies.
+
+\subsection{Short visits and adaptive stopping}
+Study 18 used three repeated trajectories per visit after two initial devices. CradleWM reduced eight-step MAE from 0.5886 for system identification with memory to 0.4788, a difference of $-0.1097$ [$-0.1565$, $-0.0723$]. Of 96 repairs, 69 beat both the source and a fresh fit by both margins, versus one given twelve paths. In Study 17 the corresponding count was two of 96, with 59 gaining over the source alone.
+
+Replacing repeated commands by fresh ones in Study 18 reduced exact recalls from 27 to 14 of 32. Restoring expressions excluded from two-path training folds lowered target-only MAE from 0.597 to 0.584. On new devices with the expanded search in Study 19, the three-path difference from refitting was $-0.0042$ [$-0.0160$, 0.0069] (Table~\ref{tab:scarcity}).
+
+\paragraph{Choosing when to stop.}
+In Study 19 the learner could stop or choose among 48 trajectories using disagreement and coverage. Across 352 encounters, MAE was 0.1842 versus 0.1955 under a random policy with the same stopping rule and 0.1963 for system identification on the same data. The latter contrast favored CradleWM by 0.0122 [0.0071, 0.0170]. Under matched histories and budgets, random replay scored 0.1917 and coverage alone 0.1869. Only the coverage interval included zero among these four contrasts. Stopping saved 35.66\% of readings. The upper limits on excess MAE relative to twelve paths were 0.0216 and 0.0311 at steps 8 and 32. The tolerance was 0.025.
+
+Nine of 32 streams contained all seven target behaviors and none met all seven benefit criteria. Directly connecting the correct sources on 32 hybrids lost to refitting at both horizons. All 128 difficult devices in Studies 16--19 lacked a new candidate within tolerance. These results motivated the separate connection and induction experiments in Sections~\ref{sec:connection} and~\ref{sec:discovery}.

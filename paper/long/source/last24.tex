@@ -1,0 +1,23 @@
+\clearpage
+\subsection{Does the new register track the missing physical quantity?}
+\label{app:latent24}
+\begin{figure}[!ht]
+\centering\includegraphics[width=.98\linewidth]{latent24.pdf}
+\caption{Tracking a hidden variable. Each point represents one proposed graph. The evaluator fits a scalar affine map on separate trajectories. Centering the mapped prediction and true state at each time removes their common time trend. We include rejected graphs to distinguish a missing proposal from a missed opportunity to store one.}
+\label{fig:latent24}
+\end{figure}
+
+\paragraph{A recovered magnetic state.}
+Consider the second acquisition of magnetic setting c7. All twelve out-of-fold paths failed. The search proposed the following update, shown with rounded coefficients. Write $x,y$ for the commands, $z$ for the previous register and $[\,\cdot\,]_+$ for rectification.
+\begin{align*}
+ v_1 &= [-.045+1.026x+.814y+1.030z]_+,\\
+ v_2 &= \tanh(.002+.881x+.577y+.186z-.190v_1),\\
+ z' &= -.001-.514x-.298y+.712z+.187v_1+1.125v_2 .
+\end{align*}
+On the two paid probes the proposed rule beat the incumbent by 0.2534 in measured loss and yielded $Z=24.84$. The evaluator obtained $R^2=0.962$ for the reference magnetic moment using $0.693z'-0.036$. The graph achieved 0.06734 source MAE against a threshold of 0.12537. The best initial fit gave 0.24023 and the strongest legacy candidate 0.12788. Clearing the delayed input and refitting the readout gave 0.23898. Reusing the unchanged graph at $R$ gave 0.12727 against 0.27904 without writing and 0.25780 with forced fresh induction.
+
+\paragraph{Where the resource tasks differ.}
+On both resource families together, three of 48 proposals tracked the hidden level by both criteria. Two were stored. Both were energy harvesters. Their aligned $R^2$ values were 0.857 and 0.853. On those visits even the incumbent met the accuracy threshold. As an exploratory diagnostic we replaced the latent features by the actual last two levels, with a zero initial placeholder, and refitted a quadratic readout with interaction terms. This privileged input brought 47 of 48 source errors within tolerance. It supplied information about the current step unavailable to the learner. Recovering how much remains after a command is a central difficulty in these systems.
+
+\paragraph{Sensitivity to the test sample.}
+The primary eight-step test uses 512 fresh paths. Two source visits passed the external audit and trace test and transferred strictly to $R$. On both visits each of the three new benchmark predictors also missed $L$ and lost by both margins. The best legacy error exceeded $L$ by only 0.00046 for c5 and 0.00251 for c7. We regenerated the state audit fits, verified their predictions on the original paths and rescored the same decisions on 4,096 new paths. Both cases persisted and one more magnetic visit qualified. The loop count stayed at 25. Mean remapped MAE was 0.15401 versus 0.20623 with the previous record. No resource case passed the full test. This check changes test actions only. Learning histories are the original 72.

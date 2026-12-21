@@ -1,0 +1,80 @@
+\section{Distinguishing a changed sensor from a changed mechanism}
+\label{app:transfer23}
+\subsection{What transfers in the textile case?}
+We kept the target's three training paths fixed while changing the source computation. The m2 device maps the two commands to oblique pulling directions. Each tendon moves a take-up point only after exhausting a region of free travel. Fabric displacement then follows the take-up point with a lag. The sensor map mixes the two displacements and their products. We use this physical description for interpretation only.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Retrospective target tests on the three-path textile cohorts. Rows that specify a two-state rule force its use, even if the ordinary policy would decline it. The final column averages six acquisitions per setting over eight settings.}
+\label{tab:mirror23}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Computation and readout & m2 (6) & All textiles (48)\\
+\midrule
+Automatic selection without the new library & .46660 & .41723\\
+Fit the same generator using only target paths & .24552 & .27401\\
+Freeze the source update, refit the readout & .21513 & .24081\\
+Copy both update and source readout & .95922 & 1.05666\\
+Reverse second command inside update only & .44157 & .41175\\
+Remove cross-feedback and refit & .21593 & .24026\\
+Remove quadratic terms and refit & .28164 & .32914\\
+Remove feedback from predicted readings & .31666 & .30097\\
+Clear internal state at every step & .41425 & .43433\\
+Clear internal state and refit readout & .47521 & .48012\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Both reversing the input and clearing state worsened all 48 predictions by the specified margins. With a different donor trained under the opposite physical orientation, mean error was 0.41018. Replacing the donor by one trained at a different response rate gave 0.24665. Donor swaps change the training record as well as the physical setting. Reversal alone isolates an intervention in the computation. Averaging over the seven other textile donors from the same acquisition gave 0.34514. Giving the readout the true textile displacements instead gave 0.23359.
+
+We also compared the source and local two-state updates on the first 24 textile acquisitions. With the three initial paths, their respective errors were 0.24894 and 0.27415. After three selected paths they reached 0.15617 and 0.15648. With three random additions they reached 0.16910 and 0.16341. Better observations can improve both forecasts while eliminating the advantage of a stored update.
+
+\subsection{Study 23. A frozen test of induction and transfer}
+The new families are buoy ballast, charge trapping, a two-shaft drivetrain and packet shaping. The first three visits receive twelve random paths each and the last two receive three each. The new search considers filter and saturation order, slack followed by lag, delayed transport, four forms of modulation and four forms of storage. Within each of three groups it starts from 192 proposals, scores state features jointly with a fitted readout and refines promising coefficients. Whole-path cross-validation repeats induction. Creation carries a cost of 0.014 versus 0.004 for fixed features or reuse. An independent Study 22b controller keeps its own history. The block on the new library retains older options. The same-class comparison at $R$ forces a fresh fit from the original generator. We keep the Study 22b discovery test and separately ask whether a new Study 23 rule also beats every Study 22b local proposal.
+
+The prior passed on 74 of 96 acquisitions. For 21 queues, even the best newly generated rule missed $L$. For one drivetrain the best reached $L$ but missed the gain requirement. Neither discovery test recorded a success. The learner selected $C$ on 17 remapped visits. Ten passed the earlier reuse criteria and seven the strengthened test. None of these seven repeated three times.
+
+\clearpage
+\subsection{A family-by-family accounting}
+\begin{table}[!ht]
+\centering\small
+\caption{Study 23. Each row has 24 acquisitions. Need counts prior failures. Block disables the added library at $R$. Use counts selections from $C$. Strict includes the fresh same-generator comparison. The two long-horizon columns are descriptive.}
+\label{tab:mech23}
+\begin{tabular*}{.985\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & &\multicolumn{5}{c}{Eight steps}&\multicolumn{2}{c}{32 steps}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-9}
+Family & Need & $C$ & $R$ block & $R$ full & Use & Strict & $C$ & $R$\\
+\midrule
+Buoy & 0 & .0944 & .1427 & .1427 & 0 & 0 & .1141 & .1574\\
+Detector & 0 & .1470 & .3691 & .2730 & 13 & 6 & .1520 & .2792\\
+Drivetrain & 1 & .2013 & .3166 & .3146 & 2 & 0 & .2071 & .3238\\
+Queue & 21 & .2535 & .5468 & .5229 & 2 & 1 & 1.3261 & 1.7145\\
+\midrule
+Mean or total & 22 & .1741 & .3438 & .3133 &17&7&.4498&.6187\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The three acquisitions of each setting use a common order of devices. The learner starts empty each time. Against Study 22b run on these data, differences at the source and remapped device both included zero. Blocking only the new library gave a larger contrast, $-0.03050$ [$-0.05533$, $-0.00973$] on the remapped device. Six of the seven strict successes were detectors. With no calls to this library on the unrelated devices, the two decisions agreed there. Reusing a computation that already solves an easy source can still be useful at a sparsely measured destination.
+
+\paragraph{Other-family donors only.}
+A separate branch prohibits all local history. For each of the three other families, we make the program selected and stored at its $C$ visit available at the matching setting index and acquisition. The index matches the design, not the physics. We impose no filtering by test performance. The local-only control selects among cold fits on the same paths. A donor must win selection, keep its state update fixed and clear both margins against the local-only winner, the same generator reinduced locally, the best fixed filter and both state interventions. A quarter of the 96 visits had no eligible donor. All remain in the analysis.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Cross-family choices at $R$. Penalizing imported programs at the local creation rate is a post hoc sensitivity check. The last column resamples complete setting indices to retain donor sharing across families.}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Donor fee & Used & Strict & MAE & Local only & Paired interval, shared indices\\
+\midrule
+0.004 & 4/96 & 0 & .35759 & .35643 & $[-.00055,\ .00340]$\\
+0.014 & 1/96 & 0 & .35624 & .35643 & $[-.00074,\ .00000]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The original design resamples the eight settings independently within each family. Because a donor can serve multiple targets, the additional analysis uses the same eight sampled indices in all four families. The protocol required a lower error than local fitting and strict gains in at least two destination families. Neither condition held. At $N$ the corresponding adoption counts were seven and four, also without a strict gain.
+
+\paragraph{Three meanings of generalization.}
+The frozen connector in Table~\ref{tab:newbridge} was applied to new domains, but each pair came from its target's own stream. The within-stream $R$ test changes the sensors of one mechanism. The foreign-only test transfers an actual update across families. The last experiment alone directly tests reuse of that update between different mechanism families.

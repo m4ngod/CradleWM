@@ -1,0 +1,30 @@
+\subsection{Representation and inference in the motion experiment}
+\input{cart}
+\begin{figure}[!ht]
+\centering\includegraphics[width=.95\linewidth]{paths.pdf}
+\caption{A matched pair from the motion benchmark. Both histories end at 0.48 m and 0.60 m/s. The simulated brake travels 15.962 mm farther after the first history. Any common point forecast incurs at least 7.981 mm mean absolute error across these two responses.}
+\label{fig:paths}
+\end{figure}
+
+We fix the paths, scalar readings, Gaussian inference and review. We compare an earlier bounded CWM reader with frozen features from a task-trained JEPA. A second comparison evaluates the trajectory JEPA with its own prediction head and up to 208 scalar readings over the same 32 paths. The bounded reader uses 32.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Earlier motion experiment. MAE in mm. Matched and Trajectory are distinct JEPA comparisons. Each domain contains 12 design pools.}
+\label{tab:motion-main}
+\begin{tabular*}{.8\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Domain & Bounded & Matched & Trajectory\\
+\midrule
+Familiar & 0.613 & 0.824 & 0.852\\
+Latched & 2.379 & 4.145 & 4.354\\
+Evolving & 0.576 & 2.489 & 5.732\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Bounded memory lowered error relative to the matched solver by 25.7\%, 42.6\% and 76.9\%, respectively, using unrounded means. The prior continuous reader remained slightly better on latched brakes at 2.359 mm. These comparisons test the representations with their respective priors.  Table~\ref{tab:motion} gives the full motion results.
+
+
+\paragraph{Which evidence changes the forecast?}
+The matched comparison replaces the physical kernels by an average of three trained JEPA feature Gram matrices. Both solvers can exploit variation within pairs and between pair means. Removing the clipped integrators raises familiar-domain MAE from 0.613 to 0.953 mm. Removing the variable-damping accumulators raises evolving-contact MAE from 0.576 to 2.745 mm. These interventions locate much of the gain in the supplied memory families. On a later shifted set involving two further laws, trajectory JEPA led by 0.148 mm with an interval spanning zero. Appendix~\ref{app:reader} describes the pair construction and the cost of each measurement.

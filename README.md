@@ -1,14 +1,26 @@
 # CradleWM
 
-**[Beyond JEPA. CradleWM and a New Generation of World Models](CradleWM-1.0-Preprint.pdf)**  
-Yuhang Yang · Independent Researcher · English preprint through Stage 13 · 20 December 2026  
+**Beyond JEPA. CradleWM and a New Generation of World Models**  
+Yuhang Yang · Independent Researcher · 21 December 2026
+
+**[Short version · 13 pages](paper/short/CradleWM-Short.pdf)** &nbsp; · &nbsp; **[Long version · 71 pages](paper/long/CradleWM-Long.pdf)**
+
+| Edition | Reading guide | LaTeX source |
+| --- | --- | --- |
+| [Short · 13 pages](paper/short/CradleWM-Short.pdf) | The eight-page main text follows a single learner through a failed prediction, a new state variable, an active test and transfer to a different instrument. | [Build the short paper](paper/short/source/article.tex) |
+| [Long · 71 pages](paper/long/CradleWM-Long.pdf) | The research history through Stage 24. Appendix Z on pages 67–71 presents the unified experiment and the recovered physical state. | [Build the long paper](paper/long/source/article.tex) |
+
+The [original preprint link](CradleWM-1.0-Preprint.pdf) now serves the short version. Each source directory includes the paper's figures and bibliography. Run pdfLaTeX, BibTeX and two more passes of pdfLaTeX on the article in that folder.
+
+## Earlier studies through Stage 13
+
 [Paper source](paper/README.md) · [Reproduction guide](research/README.md) · [Previous paper](https://github.com/m4ngod/CradleWM/blob/8d118d82093ce154ff64cdca604f5aa0f41926c7/CradleWM-1.0-Preprint.pdf) · [Results and definitions](results/README.md) · [Earlier experiments](docs/earlier.md) · [Changelog](CHANGELOG.md)
 
 A slider reaches the same place at the same speed after two different journeys. Will it coast equally far? CradleWM chooses journeys whose endpoints match, measures what changes and tests whether its current prediction should be revised. When several explanations fit, it can repeat a measurement, vary the earlier history or change how recent actions are combined.
 
 ## What did the model learn to change?
 
-The [20 December preprint](CradleWM-1.0-Preprint.pdf) follows the experiments from paired measurements to learned memory updates. Section 5 covers the three new studies. Appendix Y shows how two pots can give identical readings until the last action. [Replay the fitted programs](research/trace.py) or download and open the [interactive pottery example in Chinese](research/stage13/CradleWM-Stage13-Lab.html) locally.
+The [20 December preprint](https://github.com/m4ngod/CradleWM/blob/4c18f31b5968c0f7f31e56a93c7a123e77e8c789/CradleWM-1.0-Preprint.pdf) follows the experiments from paired measurements to learned memory updates. Section 5 covers the three new studies. Appendix Y shows how two pots can give identical readings until the last action. [Replay the fitted programs](research/trace.py) or download and open the [interactive pottery example in Chinese](research/stage13/CradleWM-Stage13-Lab.html) locally.
 
 | Test | What changed | Where to look |
 | --- | --- | --- |
@@ -80,7 +92,7 @@ The optional command `python -m stream.run` regenerates the historical streaming
   author = {Yang, Yuhang},
   title = {Beyond {JEPA}. {CradleWM} and a New Generation of World Models},
   year = {2026},
-  note = {Research preprint, 20 December 2026},
+  note = {Short research preprint, 21 December 2026},
   url = {https://github.com/m4ngod/CradleWM/blob/main/CradleWM-1.0-Preprint.pdf}
 }
 ```
@@ -101,6 +113,7 @@ The stream regression study includes a simulated brake and an aggregate referenc
 
 ## Earlier preprints
 
+* [Beyond JEPA through Stage 13, 20 December 2026](https://github.com/m4ngod/CradleWM/blob/4c18f31b5968c0f7f31e56a93c7a123e77e8c789/CradleWM-1.0-Preprint.pdf)
 * [Beyond JEPA, expanded edition, 19 December 2026](https://github.com/m4ngod/CradleWM/blob/8d118d82093ce154ff64cdca604f5aa0f41926c7/CradleWM-1.0-Preprint.pdf)
 * [Beyond JEPA, shorter edition, 19 December 2026](https://github.com/m4ngod/CradleWM/blob/c5aa7c07cd41b439395dcc2f608761270affbf21/CradleWM-1.0-Preprint.pdf)
 * [World Models as Experimenters, 18 December 2026](https://github.com/m4ngod/CradleWM/blob/00813e32b0dc2e1689bd3b68cf3802c9a0d83f58/CradleWM-1.0-Preprint.pdf)

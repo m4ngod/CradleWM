@@ -1,0 +1,41 @@
+\panelpage{policies}{\textbf{Varying the experiment while holding the hypotheses fixed.} Each horizontal segment connects two contrasts for one setting. Filled circles compare active choice with random choice. Open squares compare it with coverage. Positive values favor active choice on both axes. A. Change in the measured system's true history effect. B. Reduction in prediction error after a sensor change. Each point averages three fitted pairs of hypotheses and 128 fresh action pools per fit.}{fig:policies}
+\section{What does active testing add?}
+\label{sec:replay}
+The value of a stored rule and the value of the experiment that selected it are different quantities. We keep the write criterion fixed and replace the choice of actions alone.
+
+\subsection{One experiment per acquisition}
+In the original evaluation the active, random and coverage policies wrote 37, 29 and 32 proposals, respectively. Their subsequent errors at $R$ were 0.15183, 0.16211 and 0.15595. The adjusted intervals for both differences included zero (Table~\ref{tab:paired}). Each alternative matched active choice in 62 of 72 acquisitions. All three agreed in 56.
+
+The magnetic family shows where the decisions diverged. All three policies met the loss criterion on every acquisition. The median directional evidence $Z$ was 20.18 for active choice, 5.24 for random and 6.96 for coverage. The history test admitted the new rule 24, 20 and 21 times, respectively.
+
+\subsection{Isolating the effect of action selection}
+In a post hoc replay we keep the original 72 pairs of hypotheses, the destination data and the evaluation paths fixed. For each fit we draw 128 fresh pools and independent measurement noise, paired across policies. Only two records can reach the destination. If $w$ is the probability of writing, the expected error satisfies
+\begin{equation}
+ \mathbb E[e_R]=(1-w)e_{\rm old}+w e_{\rm new}.
+ \label{eq:decomp}
+\end{equation}
+The two terms are directly observable. One branch withholds the proposed rule, while the other offers it to the new instrument regardless of the source verdict. Both terms include the destination's option to fit locally. We verify the identity against every original decision. It holds because the source readout and measurements do not travel. The two records gave identical errors in 33 acquisitions. Changing the experiment could affect only the other 39.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{\textbf{Conditional replay.} Mean effects over 24 settings. Signal is the norm of the true response difference on the shared suffix, evaluated after selection. Write is the fraction of accepted proposals. Error is terminal MAE at $R$.}
+\label{tab:replay}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Action choice & Signal & Write & Error\\
+\midrule
+Random & 0.801 & 37.50\% & .16360\\
+Coverage & 1.002 & 39.70\% & .16329\\
+Active & \textbf{1.990} & 52.21\% & \textbf{.15420}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\paragraph{What changes?}
+Across all 24 settings the chosen histories produced a larger physical contrast than either alternative (Figure~\ref{fig:policies}A). The contrast was 2.48 times as large as under random choice at equal cost. Its later MAE fell by 5.74\% versus random and 5.56\% versus coverage. The adjusted intervals for the absolute reductions were $[.00733,.01195]$ and $[.00698,.01146]$. These estimates average over possible experiments on the same fitted models. The resampling unit remains the setting.
+
+The magnetic settings explain most of this change. Active queries yielded 0.11820 MAE there, versus 0.14493 for random and 0.14374 for coverage. On harvesters the three values were 0.14757, 0.14663 and 0.14708. A larger history effect makes the consequence easier to observe. It improves future prediction only if the rules differ in their value to the next instrument.
+
+\paragraph{Where does the decision belong?}
+Recording every proposal, with the same competition at the destination, yielded 0.15022 MAE. Thus the benefit of active choice in Table~\ref{tab:replay} applies when the learner must decide at the source whether to replace the incumbent. In the magnetic family, active choice preserved the update on 98.76\% of replays. For the dispenser it did so on 26.73\%. The source test asks which rule better explains today's observations. The destination can additionally ask which one predicts its own instrument. Equation~\eqref{eq:decomp} exposes when these decisions differ.

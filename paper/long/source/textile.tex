@@ -1,0 +1,60 @@
+\section{Discovery, control strength and the textile replication}
+\label{app:textile}
+\subsection{Study 22a. Induction with a separate validation set}
+The first experiment used four new families, each with eight settings and three independent acquisitions. Visits $A,C,D$ use nine fit and three validation paths each. Visits $R,N$ use three fit paths and three validation paths selected from 64. The selection rule seeks three paths that represent pairwise discrepancies across the pool, giving extra weight to comparisons across donors. Predictors remain fixed during validation. The ranking weights path MAE by 0.58 and last-step MAE by 0.42. The random and coverage branches receive the same initial paths and validation noise. We also compared disabling the library during selection alone and disabling it during both probe design and selection.
+
+The new bank builds sparse nonlinear states from projected commands, including lag, saturation, take-up, oscillator, switch, pulse and onset operations. A state can read another node's delayed output. We also fit static, fixed, multiscale and wider filters. The source prior includes Study 19 menus, saved programs, independent identification and the fixed controls at both fit and full budgets. The exclusive test adds the freshly induced Study 21 alternatives. During forecast generation we corrected a scoring omission of the full-budget fixed filters before inspecting results. Three prior values changed and no event classification changed. The stored predictions were unchanged. At $R$ we added the best fixed control at either budget to the strict comparisons.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Prospective Study 22a and the subsequent Study 22b refit on those same families. Each family contributes 24 acquisitions per column. The last two columns are development diagnostics.}\label{tab:source22}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{22a, held out}&\multicolumn{2}{c}{22b, familiar}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+Family & Prior failed & Discovery & Strict reuse & Joint & Prior failed & Discovery\\
+\midrule
+Acoustic gain & 24 & 0 & 0 & 0 &24&6\\
+Materials & 24 & 8 & 10 & 5 &24&18\\
+Electrical storage & 1 & 0 & 0 & 0 &2&0\\
+Transport & 0 & 0 & 0 & 0 &0&0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+All eight source discoveries passed the exclusive test. Excluding materials raised pooled source MAE from 0.2100 without the new bank to 0.2122 with it. The five joint successes belonged to different material settings. None also met the active-sampling criterion. Across all four families the full selector beat a same-data reuse block by 0.03373 at $R$, yet trailed the Study 21 learner trained on all paid paths by 0.06283 [0.04095, 0.08405]. A post hoc refit of selected proposals brought target MAE from 0.34511 to 0.29051, still above 0.28228 for Study 21.
+
+\paragraph{Positive controls.}
+Two additional families by construction have a projected binary toggle or a leaky onset envelope in the candidate language. Over 48 acquisitions they yielded 15 discoveries, 14 strict reuses and six joint successes. The toggle contributed two joint events and the envelope four. None repeated across all three acquisitions. We excluded these controls from the four-family analysis. The source archive gives the planned contrasts for these families separately.
+
+\clearpage
+\subsection{Study 22b. Full-data fitting and the three-path replication}
+\label{app:budget22}
+The results on materials motivated a two-coordinate search. One variant for a projected input $a_t$ has a slack interval of fitted half-width $w$ around the previous state. With $d_t=a_t-\rho z_{t-1}$, the update is
+\[
+ z_t=\rho z_{t-1}+\eta\bigl(d_t-\operatorname{clip}(d_t,-w,w)\bigr).
+\]
+Other variants smooth the boundary or bound an accumulating state. The two coordinates can feed back into one another with a one-step delay. We fit the quadratic sensor map while searching for projected axes, widths and rates. Three whole-path folds repeat induction, and the final model uses all paid observations. A short visit starts with three uniform paths and adds three selected by design information and forecast disagreement. Study 21 receives those same paths and maintains separate memory.
+
+We included all contemporaneous Study 19 and 21 candidates, the fixed filters, the independent estimator and existing reuses in the prior. Strict reuse adds the Study 21 winner and the state-cleared refit. On the four development families we found 24 source discoveries, two strict reuses and no joint event. The new families were tendon-driven textiles and hydrological runoff. Textiles accounted for all 20 discoveries and nearly all of the mean forecast improvement. The prior already met the source threshold in all 24 runoff acquisitions. Five textiles met the discovery criterion three times. Only m3 in its second acquisition also passed strict reuse.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Changing the short-visit budget on the 16 textile and runoff settings. Each row has 48 visits at $R$. The three-path analysis kept the initial source experiences and removed active short-visit sampling. The final row reacquired all observations from an empty learner.}\label{tab:three22}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Target measurements & $R$ MAE & Block reuse & Discovery & Strict reuse & Joint & All three\\
+\midrule
+Six, including active paths & .15666 & .16271 & 20 & 1 & 1 & 0\\
+Three, exploratory & .24405 & .31253 & 20 & 15 & 13 & 2\\
+Three, new acquisitions & .23567 & .33067 & 22 & 16 & 15 & 1\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Fewer observations increased absolute error even as more cases showed a benefit from reuse. Rescoring the exploratory targets on 4,096 new paths retained the same 13 joint successes. Before the three new acquisitions we identified m2 and m3 for replication and kept the full cohort. Only m2 passed three more times. On the missed m3 visit, MAE was 0.19819 against 0.19992 for the blocked alternative. The same $C$ program was chosen but the margin was insufficient.
+
+\paragraph{Retrospective intervention on the textile rule.}
+Across the 48 textile acquisitions in the two three-path cohorts, 42 passed discovery and 28 passed both original tests. All six missed discoveries had a topology already proposed in the stream. All selected a two-state source. Adding the requirement to beat a target-only fit from that same generator reduced 28 to six. In the m2 setting, the corresponding count fell from six to one. Its six successful fits used four topologies, two in the replication subset. The 0.0304 mean advantage over same-class refitting accounts for 12.1\% of the 0.2515 mean gap to automatic selection without reuse, conditional on this order of comparisons.
+
+A mirror intervention reverses the second command only inside the frozen update, retaining the raw command columns and refitting the readout. In 64 pools of 64 paths per fit, choosing one path by predicted terminal disagreement rejected the mirror in 3,000/3,072 tests, versus 2,677 randomly and 2,696 by coverage. These tests are nested within 48 fits and eight settings. The incorrect rival was supplied by the experimenter.

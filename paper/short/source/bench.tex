@@ -1,0 +1,44 @@
+\panelpage{matched}{\textbf{Matched prediction across 24 settings.} Vertical position gives eight-step terminal MAE, lower is better. Each setting averages three independent acquisitions and three tasks ($S,R,D$) equally. Horizontal offsets within each setting separate the four predictions. Neural controls are task-trained vector adaptations.}{fig:models}
+\section{Prediction under matched observations}
+\label{sec:bench}
+All predictors receive the same fourteen source trajectories, including the two CradleWM selects, and the same three trajectories at each destination. Each can reuse its source model, fit a new readout or learn locally. The common observation policy holds the cost of data collection fixed. Each method uses its own computation and search budget.
+
+\paragraph{Competing predictors.}
+Vector JEPA forecasts masked sensor embeddings with an action-conditioned recurrent network and a moving target encoder \citep{ijepa,vjepa2,vic}. Our COMET adaptation assigns five competing experts to interactions between measured channels \citep{comet2024}. Classical identification selects among 44 finite impulse response, autoregressive and kernel models. All use whole-path validation (Appendix~\ref{app:bench}).
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{\textbf{Mean prediction error.} The primary average weights the source, sensor change and dynamics change equally. The final row evaluates the same fits over a longer horizon.}
+\label{tab:models}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Task & CradleWM & JEPA & COMET & ID\\
+\midrule
+Source & \textbf{.1029} & .2803 & .3319 & .1523\\
+Sensors & \textbf{.1518} & .2596 & .3087 & .1923\\
+Dynamics & \textbf{.1638} & .2213 & .2902 & .1662\\
+\midrule
+8 steps & \textbf{.1395} & .2537 & .3103 & .1703\\
+32 steps & \textbf{.1570} & .2613 & .3146 & .1760\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\paragraph{Results.}
+CradleWM reduced primary error by 45.03\% relative to vector JEPA and by 55.05\% relative to COMET. Both gains held in every setting (Figure~\ref{fig:models}). Error fell by 18.08\% relative to classical identification, with gains in 16 settings. Identification led on harvesters by 0.00389, so the planned requirement of a gain in each family was met against the two neural methods.
+
+For the three contrasts in that order, adjusted intervals for the absolute MAE reductions were $[.10228,.12678]$, $[.15859,.18239]$ and $[.02494,.03702]$. Identification led on changed dynamics at 32 steps (Table~\ref{tab:horizons}).
+
+\section{Discussion}
+\paragraph{From surprise to an experiment.}
+PLATO evaluates intuitive physics through differential surprise at possible and impossible events \citep{plato}. CradleWM uses a surprise to choose a subsequent action. Like distinguishing experiments in discrete environments \citep{sde}, our test asks which histories have different consequences. Here a continuous recurrence predicts the magnitude and direction of the difference before either action sequence runs.
+
+\paragraph{From a test to a transferable rule.}
+Earlier work selects actions by disagreement among self-models \citep{resilient}, searches for equations and informative initial conditions \citep{bongard07}, or pursues novelty in a latent world model \citep{plan2explore}. ATLAS and Model Discovery Agent also join model proposals with experimental design \citep{atlas26,mda26}. CradleWM makes the tested update itself the object of transfer. This lets us change the experiment, erase the state or withhold the rule independently while following the same prediction.
+
+\paragraph{Where knowledge resides.}
+Predictive state representations encode history through future tests \citep{psr}. WorldCoder revises programs through interaction \citep{worldcoder}. Our learner transfers the fitted transition without the sensor weights. The next instrument tests what the rule alone conveys. The distinction is measurable. In the actuator, refitting the readout with the state erased more than doubled error at the new instrument.
+
+\paragraph{A world model that revises its own state.}
+We propose a learning paradigm in which a world model designs experiments to challenge its own account of the past. The actuator experiment turned a failed prediction into a physical state estimate usable through a different instrument. The next challenge is to test a quantity before it becomes visible. For a dispenser, two histories can look identical until a carefully chosen demand exhausts only one of them.

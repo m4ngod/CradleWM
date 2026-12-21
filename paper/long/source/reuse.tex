@@ -1,0 +1,54 @@
+\subsection{Can learned parts travel?}
+\label{sec:assembly}
+Consider a device observed once with a new initial condition and once with a recalibrated sensor. The learner has never seen the two interventions together. Can it combine the new initial condition and sensor while retaining the original transition?
+
+\subsection{Six measurements to select a model}
+In a retrospective replay of 15H we retained the same bank and the decisions from all 40 encounters, including mistakes. Both selectors could choose any stored whole model. One could additionally assemble parts from edits attributed to the same source in the same representation. We gave both selectors the same six noisy measurements and then tested forecasts on new sequences. The learner received no intervention labels. The four possible joint changes on eight returning devices in 16 groups yielded 512 cases.
+
+\begin{table}[t]
+\centering\small
+\caption{Joint changes in the replay. Each row has 128 cases. MAE at step eight under whole-model selection and selection with assembly. Exact counts cases in which every part came from the intended encounter. Win also requires the improvement margin over whole-model selection.}
+\label{tab:15parts}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Changed parts & Whole & Parts & Exact & Win\\
+\midrule
+Dynamics, sensor&.815&.466&111&98\\
+State, sensor&.895&.457&88&85\\
+Dynamics, state&1.193&.844&50&44\\
+All three&1.500&.927&48&48\\
+\midrule
+Overall&1.101&.674&297&275\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Allowing assembly lowered eight-step MAE by 38.8\% and 32-step MAE by 28.4\% (1.293 to 0.926). At eight steps it won 328 times, tied 171 and lost 13. Of 341 newly assembled models, 297 contained exactly the intended parts and 275 also cleared both margins (Table~\ref{tab:15parts}). Counting only the number of changed components would miss a failure mode. A model retrieved from the wrong machine can differ from the source in all three components and still predict well. We therefore compared each part with the recorded fit from its corresponding single intervention.
+
+\input{coordinate}
+
+\subsection{A function without its original caller}
+\label{sec:operations15}
+A smaller unit of transfer is the response of a component to its inputs. We let the learner fit a numerical function of one or two inputs, store it if it improves validation, and try it under a new wiring on another device. The designers supplied the table formats, interpolation, admissible input transforms and acceptance test. The learner selects the function values, whether to store a table, which table to call and how to connect it. A call preserves every stored value.
+
+\begin{table}[t]
+\centering\small
+\caption{Transfer of a numerical function to a new caller (15E). Each family has 16 pairs. Local fits on the target alone. Match counts actual calls to the corresponding source. Win requires a match and both margins against all three controls.}
+\label{tab:15ops}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Component& Local & Library & Match & Win\\
+\midrule
+Stalling foil &1.184&.988&9&8\\
+Heater&.216&.102&15&5\\
+Linkage&.630&.621&0&0\\
+Bistable strip&.659&.672&0&0\\
+\midrule
+Overall&.672&.596&24&13\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For this separate experiment we fixed the two-input learner before another AI session designed four new families. Each group supplied four possible donors. Of 64 donor fits, 33 qualified for storage. The target used a stored operation 31 times and selected its corresponding source 24 times. In 13 cases the unchanged operation beat the best of target-only learning, a univariate library and the library with the corresponding donor removed when present. Each win cleared both margins. All 13 used two-input functions and came from two families (Table~\ref{tab:15ops}). Mean MAE with the univariate library was 0.653 and with donor removal 0.670.
+
+A bistable strip can respond differently to the same two inputs after opposite preloads. A table indexed by the present inputs alone cannot encode that dependence. The absence of an admitted source table on all 16 strips illustrates a boundary of this expansion rule.

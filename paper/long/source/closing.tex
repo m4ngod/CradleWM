@@ -1,0 +1,17 @@
+\section{Discussion}
+What does a world model learn when it corrects a prediction? A new sensor can invalidate the readout while leaving the dynamics intact. On textiles, retaining the update and refitting the readout cut MAE from 1.0567 to 0.2408. Reversing one input to the update spoiled the gain. Its advantage over fitting the same class locally fell from 0.0252 with three paths to 0.0003 with six on the first 24 acquisitions.
+
+\paragraph{What did the new state capture?}
+In Study 24 the learned state tracked the hidden magnetic moment with mean held-out $R^2=0.947$ after affine calibration. Centering at each time step gave 0.948, ruling out a shared time trend as the explanation. Two acquisitions also passed the discovery test against earlier project models and the strict transfer test. Magnetic settings supplied 92.06\% of the gain from memory.
+
+The dispenser illustrates why other states are harder to learn. A stationary wheel can give the same reading with a full or empty hopper. Only three of 48 resource proposals tracked the hidden level. The learner stored two, both on devices where an earlier predictor already met the accuracy target. Supplying true levels to a diagnostic readout brought 47 of 48 forecasts within tolerance.
+
+\paragraph{When does a rule travel?}
+After a change in dynamics, three Study 24 acquisitions gained at both visits. None passed every reuse test. In Study 23, four imports from other families in 96 visits gave no strict gain. A stock and flow program we wrote after inspecting the simulator cut error on fresh queues by 82.59\%. It yielded six joint successes in 24 attempts on queues and none in 48 on docking stations and pneumatic tools (Appendix~\ref{app:flow23}).
+
+\paragraph{Which experiment to run?}
+Active tests made 27 fewer errors than random tests in 192 decisions between known mechanisms. Choosing which new rules to keep proved harder. Recording every proposal gave 0.1502 MAE on the next instrument, close to 0.1518 under active testing. Our comparisons match observation budgets. Computational costs differ.
+
+\paragraph{Beyond JEPA.}
+We propose a learning paradigm in which a world model can test and revise its own explanations. In the actuator experiment, CradleWM constructed a rule for what to remember, challenged it against a rival and used it again after the sensors changed. We could then erase that specific state and measure how much of the prediction depended on it.
+

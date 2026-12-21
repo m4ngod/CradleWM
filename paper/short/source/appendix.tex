@@ -1,0 +1,174 @@
+\section{Fitting a candidate rule}\label{app:fit}
+The following details allow reproduction from actions and readings alone. All thresholds are in the simulated instrument units. Neither the candidate search nor the validation functions take a simulator argument.
+
+\paragraph{Features and splits.}
+For $u=(x,y)$ define
+\[
+ \phi(u)=(1,x,y,x^2,xy,y^2,|x|,|y|).
+\]
+The instantaneous fit uses $\phi$. Each lagged fit appends the indicated number of past input pairs, with zeros before reset. The filter fit appends all three vectors $f_t=u_t+\alpha f_{t-1}$ initialized at zero for the three values of $\alpha$ in Section~\ref{sec:grow}. Folds hold out trajectories by index modulo three. We concatenate the held-out predictions before evaluating Eq.~\eqref{eq:loss}.
+
+For an $m$-node graph the base features are $\phi$, $z_{t-1}$ and $v_{t1},\ldots,v_{tm}$. The expanded version appends $z_t^2$, $z_tz_{t-1}$, $z_tu_t$ and $z_{t-1}u_t$. The latter two are each two-dimensional. Both versions allow terms that depend on the current command when the register is cleared. The fitted predictor clips each output at plus or minus the larger of 1 and 2.25 times that channel's largest absolute training value.
+
+\paragraph{Numerical search.}
+At depth $m$ there are $p=4m+m(m-1)/2$ transition coefficients. Let $F(w)$ be the stacked base design, $Y$ the measured responses and $B$ the readout. We use damped steps on the objective below and solve for $B$ exactly at each iterate.
+\begin{align*}
+ &\|F(w)B-Y\|_F^2 + .016\|B\|_F^2+.001\|w\|_2^2 .
+\end{align*}
+We propagate derivatives through the delay, then project the prediction Jacobian off the fitted design using the same ridge regularization. There are 18 steps at depths one and two and 14 at depth three. The initial damping is .035. An improving step scales damping by .6 and a rejected step scales it by four. The norm of a proposed step is capped at 1.25. Coefficients stay in $[-6,6]$. Each activation is clipped to $[-50,50]$.
+
+New coefficients start as independent zero-mean Gaussians with standard deviation .64. Nonlinearities start uniformly. At depths two and three, fourteen of 28 candidates extend the six best parents in cyclic order. Their new coefficients are scaled by .18 with 1 added to the weight of the preceding node. Selection retains the best iterate of each candidate.
+
+\paragraph{Choosing the graph.}
+Refit the readout $B$ under each feature set. For $r=1$ with expanded features and $r=0$ otherwise, the score is
+\begin{align*}
+ \|FB-Y\|_F^2 &+.010\|B\|_F^2+.003\|w\|_2^2\\
+ &+.018\{5(m+6r)+p\}.
+\end{align*}
+The minimum over all depths and both readouts defines the rival. Ridge penalties for the graph readout are .012 with at least six training paths and .035 otherwise. For the six initial models the corresponding penalties are .035 and .16.
+
+\paragraph{Coverage control.}
+For either path in a candidate pair, compute the mean squared command distance to the nearest training path. Average the two distances and add .4 times the mean squared command distance between the two paths. Coverage maximizes this score. Random choice uses the first pair in the uniformly sampled pool.
+
+\paragraph{Zeroing and exchanging the state.}
+For the first intervention we zero the delayed input at every step. Predictions then agree with independent single-step evaluations from reset. We also refit the readout with this constraint. In the exchange diagnostic the last step of path $i$ receives the carried value of path $i-1$ cyclically. We recompute the graph at the last step with the original command and the displaced value. The readout stays fixed.
+\paragraph{Reproducing the example.}
+The file \texttt{c7\_1.json} contains the second fit at the highest setting of the actuator. Reconstruct the twelve paths from the acquisition seed and use the stored transition coefficients at full precision. Refit the two sensor maps on these paths. At this point the additional observations are still hidden. The active policy selects index 56 in the zero-based candidate pool. Replaying the two histories with the original measurement noise gives the three distances shown in Figure~\ref{fig:case}B.
+
+The accompanying scripts reconstruct both forecasts and verify all three original policy decisions for each acquisition. The replay uses the same fitted hypotheses, new actions and fresh noise. Separate score files preserve the original evaluation, the additional pools and the sensitivity check.
+
+\clearpage\onecolumn
+\section{Simulation and comparison details}\label{app:worlds}
+Each setting index $g=0,\ldots,7$ selects the low or high value of three parameters by its least to most significant bits, in the order listed below. All dynamics use dimensionless units. Each update precedes the corresponding measurement. At $R$, a reflection $I-2vv^\top/(v^\top v)$ acts on the five noiseless readings before adding independent measurement noise. The simulator files contain the sensor formulas for every destination.
+
+\paragraph{Dispenser.}
+Capacity $C$ is 1.45 or 1.85, inlet rate $a$ is 1.20 or 1.65, and discharge rate $b$ is .94 or 1.06. The hopper starts full. For commands $x,y$, the available amount is $r=\min(C,h+a[y]_+)$ and the next stock is $h'=[r-b|x|]_+$. With $d=r-h'$ and $s=\mathrm{sign}(x)d$, the readings are $(1.3x,y,.25x+1.5s,1.8d,.4x^2+1.6xs)$. The reflection uses $v=(1,-1,1,1,-1)$. At $D$, filling approaches capacity exponentially and gravity draining reduces the square root of the water level.
+
+\paragraph{Harvester.}
+Collection gain $a$ is .24 or .32, pulse rating $b$ is .46 or .56 and retention $\rho$ is .91 or .99. The initial reserve is .4. The amount collected is $c=\min(1-\rho h,ax^2)$. Set $r=\rho h+c$, $d=\min(r,b[y]_+)$ and $h'=r-d$. The channels are $(1.6x,5c,3d,6d(.42+.24(r+h')),3(\sqrt r-\sqrt{h'}))$. The reflection uses $v=(1,-1,1,1,-1)$. At $D$ the pump fills in proportion to $|x|$ and an open valve drains by gravity.
+
+\paragraph{Magnetic actuator.}
+Coupling $\kappa$ is .42 or .72, mobility $\mu$ is .21 or .31 and susceptibility $\chi$ is 1.8 or 3. For field $B=x+\kappa y$ the moment starts at zero and evolves as
+\[
+ m'=m+\big[1-\exp\{-\mu B^2/(B^2+.32^2)\}\big]\,[\tanh(\chi B)-m].
+\]
+The channels are $(x,y,xf,yf,f^2/(1+.35f^2))$ with $f=.7B+3m'$. The reflection uses $v=(1,-2,2,1,-1)$. At $D$ the specimen relaxes by nonlinear creep. At $X$ the dispenser leads to the harvester, the harvester to the actuator and the actuator to the dispenser at the same index, with independently drawn actions.
+
+\subsection{Competing predictors}\label{app:bench}
+All alternatives receive zero reset readings and use three whole-path folds. Their validation loss averages .65 times all-step MAE and .35 times terminal MAE within each fold, then weights folds equally. The original source predictor, its linear and quadratic recalibrations, and a fresh fit compete at each destination. Recalibration uses ridge penalties .03, .16 or 1.5 and a free intercept. Vector JEPA can also recalibrate its predicted latent representation directly. Each selected calibration is fitted on all three destination paths.
+
+\paragraph{Vector JEPA.}
+An isometric lift plus a learned residual embeds the five readings in twelve dimensions. The predictor is a 32-dimensional recurrent network receiving command features, a visible previous embedding and a visibility flag. Four masks expose prefixes of length 0, 0, 2 and 5. The objective combines prediction of masked embeddings, consistency across masks and a variance floor. The target encoder moves 3\% toward the context encoder per step. We select among 0, 20, 48, 88, 124 and 160 AdamW updates. A ridge probe fitted separately maps predictions to the five readings.
+
+\paragraph{COMET adaptation.}
+Five experts predict scalar increments for recipient and context channels. After 40 warm-up updates, only the winning expert and context for each recipient and path receive the gradient for 98 updates. Five assignment networks then train for 64 steps with frozen experts. Rollout uses the preceding predicted readings and commands.
+
+\paragraph{Classical identification.}
+The search includes six finite impulse response models with two lifts and three penalties, 32 autoregressions with exogenous commands spanning four orders, four lifts and two penalties, and six kernel autoregressions combining two orders and three bandwidths. Each method uses only its own source model. The accompanying implementation specifies optimizer settings and the complete selection grids.
+
+\paragraph{Transfer and computation.}
+Vector JEPA selected a source-based option on all 72 remapped instruments, as did the COMET adaptation. Identification did so on 68. Fitting and selection used CPU implementations with one linear algebra thread per worker. Median elapsed source time was 0.21 seconds for the CradleWM search, query and record fits, and 14.24 seconds for training the three comparison methods together. These timings exclude the subsequent audit and forecast scoring. The implementation records elapsed times for the group of comparison models as a whole.
+
+\clearpage
+\section{Paired contrasts and prediction horizons}\label{app:contrasts}
+\begin{table}[!ht]
+\centering
+\caption{Eight planned comparisons. Differences are CradleWM minus control, so negative differences favor CradleWM. The two old-record controls at $R$ coincide by construction. All rows use the same 24 settings. For the three benchmark rows, the planned decision also requires a favorable mean in every family. The estimates and bounds are rounded separately.}
+\label{tab:paired}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Task & Control & CradleWM & Control & Difference & Lower & Upper & Settings won\\
+\midrule
+$R$ & Previous record & .15183 & .20471 & $-.05288$ & $-.06905$ & $-.03995$ & 11\\
+$R$ & No record & .15183 & .20471 & $-.05288$ & $-.06905$ & $-.03995$ & 11\\
+$R$ & Random actions & .15183 & .16211 & $-.01028$ & $-.02623$ & $.00162$ & 6\\
+$R$ & Coverage & .15183 & .15595 & $-.00412$ & $-.01217$ & $.00325$ & 5\\
+$D$ & Previous record & .16377 & .17079 & $-.00702$ & $-.01529$ & $.00013$ & 10\\
+\midrule
+$S,R,D$ & Vector JEPA & .13949 & .25374 & $-.11426$ & $-.12678$ & $-.10228$ & 24\\
+$S,R,D$ & COMET adaptation & .13949 & .31029 & $-.17080$ & $-.18239$ & $-.15859$ & 24\\
+$S,R,D$ & Identification & .13949 & .17028 & $-.03079$ & $-.03702$ & $-.02494$ & 16\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The two record controls give identical results on all 72 acquisitions. Each previous feature map is a member of the local search. For an old record to be chosen, it would have to beat the local winner after paying an additional reuse cost. Thus the two estimates quantify one memory effect. At $R$ the corrected record won in 11 settings, tied in ten and lost in three. The random and coverage contrasts have 14 and 15 tied settings, respectively.
+
+\begin{table}[!ht]
+\centering
+\caption{Terminal MAE. The first four rows average each task across the three families. The remaining rows average $S,R,D$ equally. $X$ is a separate test of interference. Every evaluation uses 512 fresh trajectories per horizon and visit. ID denotes classical system identification.}
+\label{tab:horizons}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Eight steps} & \multicolumn{4}{c}{32 steps}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Evaluation & CradleWM & JEPA & COMET & ID & CradleWM & JEPA & COMET & ID\\
+\midrule
+Source $S$ & .1029 & .2803 & .3319 & .1523 & .1111 & .2893 & .3378 & .1580\\
+Remapped $R$ & .1518 & .2596 & .3087 & .1923 & .1647 & .2692 & .3171 & .2014\\
+Changed $D$ & .1638 & .2213 & .2902 & .1662 & .1951 & .2253 & .2890 & .1685\\
+Different family $X$ & .1960 & .2937 & .3524 & .2285 & .2130 & .3003 & .3615 & .2357\\
+\midrule
+Dispenser & .1570 & .2315 & .2947 & .1630 & .1923 & .2379 & .2991 & .1687\\
+Harvester & .1596 & .2252 & .2917 & .1557 & .1636 & .2290 & .2893 & .1563\\
+Magnetic & .1019 & .3046 & .3445 & .1922 & .1150 & .3168 & .3554 & .2030\\
+\midrule
+Primary mean & .1395 & .2537 & .3103 & .1703 & .1570 & .2613 & .3146 & .1760\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Contributions of different tasks.}
+The eight-step mean advantage over identification was 0.04941 on the source and 0.04047 on the new instrument. It narrowed to 0.00248 when the dynamics changed. The harvester reversal arose primarily at the changed destination, where identification scored 0.20481 against 0.23437 for CradleWM. At 32 steps identification led on both resource families. The largest family advantage for CradleWM at both horizons came from the magnetic actuator.
+
+\paragraph{Selection at the receiving device.}
+On the new instrument the learner reused 30 accepted graphs. At $D$ it reused 17, including nine on viscoelastic specimens. At $X$ it reused three. We defined a substantial loss by reversing both gain margins relative to the old record. There were none at $S$ or $R$. At $D$ one harvester transfer raised MAE from 0.32526 to 0.40231. At $X$ a different harvester transfer raised it from 0.23794 to 0.32829.
+
+\paragraph{Uncertainty.}
+For each contrast the bootstrap preserves the three acquisitions and all relevant tasks within each sampled setting. Its intervals describe variation among settings in these three fixed families. The comparison plan and learner were fixed internally before scoring. The separate experiment in Section~\ref{sec:replay} varies the query pool conditional on these fits.
+
+\clearpage
+\section{State recovery and repeatability}\label{app:audit}
+\begin{table}[!ht]
+\centering
+\caption{Source and destination criteria. Counts cover 24 acquisitions per family. The columns need not be nested. Miss counts sources where all six initial predictors miss $L$. Discover adds the accuracy and intervention requirements. Trace counts stored graphs recovering the physical state. Audit extends discovery to the additional candidate library. Joint requires discovery, trace recovery and strict reuse at $R$. Full also requires the extended audit.}
+\label{tab:extended}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Source} & \multicolumn{3}{c}{Source and new instrument}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}
+Family & Miss & Write & Discover & Trace & Audit & Loop & Joint & Full\\
+\midrule
+Dispenser &20&4&1&0&0&1&0&0\\
+Harvester &3&9&0&2&0&0&0&0\\
+Magnetic &24&24&24&24&2&24&22&2\\
+\midrule
+Total &47&37&25&26&2&25&22&2\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Physical and predictive criteria.}
+For trace recovery, the affine calibration uses 128 independent command sequences. We concatenate the time points of 512 other paths to evaluate $R^2$ and repeat after subtracting the means at each time. Both values must reach .80 and the graph must avoid the numerical limit of 50. Figure~\ref{fig:all} evaluates every proposal. Table~\ref{tab:extended} counts recovered states only after writing. Two stored harvester states tracked the reserve, but earlier predictors already met the accuracy target. On the dispenser the rule that passed predictive discovery did not recover the physical inventory. We also evaluated a diagnostic readout given the true current and previous levels and their products with commands. This supplies privileged information available only to the evaluator.
+
+\paragraph{Extended audit.}
+After fixing controller decisions, we fit an additional library of earlier recurrent and cascade candidates and a hand-designed inventory program with arrival, capacity, discharge and filtering operations. The audit requires every additional candidate to miss $L$ and the selected rule to beat their best error by both margins. Two magnetic fits met this condition. The best additional predictor missed $L$ by 0.00046 for c5 and 0.00251 for c7. On both acquisitions, each of the three new benchmark predictors also missed $L$ and lost by both margins. Repeating the evaluation on 4,096 fresh paths with all decisions fixed retained both cases and added c3. The loop count stayed at 25, with $R$ error 0.15401 versus 0.20623. For a resource discovery to transfer under the stronger criterion we required this audit, trace recovery and strict reuse at $D$ on all three acquisitions of a setting. No resource setting met it.
+
+\subsection{Conditional experiment replay}
+\begin{table}[!ht]
+\centering
+\caption{Four post hoc contrasts across the same 24 settings. Each of the 72 original fits receives 128 fresh pools. Differences are active minus alternative. A larger signal and a smaller error favor the active policy.}
+\label{tab:extra}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Outcome & Alternative & Active & Alternative & Difference & Lower & Upper\\
+\midrule
+History effect & Random & 1.98952 & .80091 & 1.18860 & 1.07052 & 1.30950\\
+History effect & Coverage & 1.98952 & 1.00227 & .98725 & .87064 & 1.10619\\
+$R$ error & Random & .15420 & .16360 & $-.00939$ & $-.01195$ & $-.00733$\\
+$R$ error & Coverage & .15420 & .16329 & $-.00908$ & $-.01146$ & $-.00698$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The replay uses new uniform command pools, with independent Gaussian measurement noise shared by slot across policies within a repetition. The simulator supplies the norm of $H$ on noiseless readings only after choice. Within each fit, the 128 repetitions estimate the expectation over that policy's possible experiments. We average the three fits in each setting before resampling. We use 30,000 paired draws within families and percentile tails of $0.025/4$. The saved pair of records suffices for $R$ because the new readout is fitted exclusively on the three target paths. At the source, the readout depends on the actual probes, so Eq.~\eqref{eq:decomp} applies only downstream.

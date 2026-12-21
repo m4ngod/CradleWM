@@ -1,0 +1,31 @@
+\subsection{Fitting and selection in the mixed study}
+\label{app:15fit}
+\paragraph{Direct representation.}
+Center the nonvalidation measurements and take right singular vectors with singular values above $2.25(0.06)\sqrt{n}$ for $n$ measurements, retaining at least one and at most three. Least-squares inversion of the resulting affine map gives the estimated coordinates. The source associated with the smallest mean absolute reconstruction residual after omitting the best single channel supplies the local candidates. A transition fit can use linear, nonlinear control, state--action interaction, quadratic or learned table features. Some candidates limit the norm of the next state to the larger of 1 and 1.10 times the maximum norm inferred on the fitting data.
+
+For a candidate $M$, let $V$ denote mean absolute validation error, $S$ the mean absolute error against the mean reset vector, and $P$ the average reconstruction error after projecting the fitting readings onto the candidate readout. The direct search uses
+\[
+ D(M)=V(M)+0.65S(M)+0.50P(M).
+\]
+To rank local candidates it adds $0$, $0.085$, $0.070$ or $0.075$ for keeping, changing the initial state, changing a sensor or changing the dynamics. A dynamics proposal with a numerical operation incurs a further $0.012$. The selected local candidate is eligible if the trimmed residual is at most 0.15 and the direct rebuild fails to improve the unpenalized $D$ by both more than 10\% and more than 0.10. Otherwise the direct branch returns its rebuild. The final comparison uses the selected candidate's $V$, without carrying forward the internal search penalties.
+
+\paragraph{History representation.}
+After estimating an affine rank-one readout, we regress the inferred scalar on eight reversed control lags, padding shorter histories with zeros. With impulse rows $h_0,\ldots,h_7\in\mathbb R^{1\times2}$ the two block matrices have entries $(H_0)_{ij}=h_{i+j}$ and $(H_1)_{ij}=h_{i+j+1}$, $0\le i,j<4$. For a truncated decomposition $H_0=U\Sigma V^\top$ the transition is
+\[
+ A=\Sigma^{-1/2}U^\top H_1 V\Sigma^{-1/2}.
+\]
+The first two columns of $\Sigma^{1/2}V^\top$ supply the input matrix before a change of basis that places the scalar readout on the first coordinate. We restrict the spectral radius to at most 0.995. We try ridge coefficients 0.045 and 0.6 and retain orders one through four above singular value $10^{-6}$. A reset model starts at zero. An initial-state edit estimates the initial vector from projected residuals with ridge coefficient 0.002. The implementation pads smaller vectors with zeros to length four. Storage dimension alone cannot certify compatible coordinates.
+
+\paragraph{Final comparison.}
+The controller compares the selected direct candidate, a fresh history realization and the best local candidate for each history source. With $I_{\rm new}$ indicating a rebuild and $I_{\rm hist}$ a history realization, its final score in the presence of memory is
+\[
+ V(M)+0.04\,I_{\rm hist} I_{\rm local\ edit}
+       +0.02\,I_{\rm hist} I_{\rm new}+\lambda I_{\rm new}.
+\]
+Keeping a history model incurs no edit penalty. We compared $\lambda=0$ with $\lambda=0.12$ on exactly the same candidates. The target-only control fits both representations from the 48 measurements with no source library and no reconstruction penalty. It still pays the 0.02 history surcharge. A separate, retrospective ridge control fits all 48 observations jointly on 16 lagged action coordinates and ten duration indicators, choosing regularization by leave-one-out error from seven values between 0.005 and 16. This control can fit a distinct offset at each duration, including a transient contribution from a nonzero start.
+
+\paragraph{Limits of attribution.}
+The initial single-edit search assumes at most one component has changed on a returning device. It can reconstruct a new model if this constraint is too costly. The subsequent assembly experiment starts from stored candidates and cannot synthesize a missing component with its six probes. Neither experiment establishes a unique physical coordinate system.
+
+\paragraph{Example from the saved predictors.}
+In the first flexure of Figure~\ref{fig:pulse}, the unchanged model retained its initial state, transition and readout. For the three interventions the controller replaced the transition, initial state and first sensor row, respectively. At step three after a unit pulse on the first input the first probe reads $-1.38$, $-1.18$, $-3.26$ and $2.16$ in panel order. The corresponding forecasts are $-1.35$, $-1.18$, $-3.22$ and $2.09$. This pulse illustrates the decisions after fitting. The reported MAEs average over random histories.

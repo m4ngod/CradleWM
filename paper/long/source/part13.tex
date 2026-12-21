@@ -1,0 +1,115 @@
+\section{Learning what to retain after an action}\label{app:thirteen}
+
+\subsection{From a failed prediction to an additional register}
+
+For a resettable instrument let $Y(w)$ denote its final reading after the action string $w$. A probe $t$ asks what would happen if the learner continued with $t$. Following active automaton learning \citep{angluin1987,shahbaz2009} and predictive representations of state \citep{psr}, we represent a past $u$ by a vector of anticipated readings $(Y(ut))_{t\in T}$. The learner initially uses each of five anonymous buttons once. It builds a graph by extending a representative of each distinct vector by every button. Each new experiment starts from reset. The learner sees one terminal reading, rounded to the nearest of five known integer levels from $-2$ to $2$ after Gaussian noise of standard deviation $0.055$.
+
+Suppose a sampled sequence gives a different answer from the graph. Working backwards through the sequence, the learner seeks a prefix representative $u$, button $a$, destination representative $v$ and remaining suffix $t$ such that $Y(uat)\ne Y(vt)$. It adds $t$ to $T$ and rebuilds the graph. It retains the last complete graph at the limit of 768 measurements or 24 nodes. No training query asks whether a proposed graph is correct.
+
+The compiler greedily covers distinguishable node pairs with probes and removes redundant coordinates. It learns a decision tree for the reading and one per retained coordinate. Tests compare a button or an old register to a constant. Leaves copy a register or emit a constant. All updates use the same old vector. We verify every transition against the graph, so compilation earns no prediction gain. Each of the 48 instruments requiring memory used two registers. Freezing any one at reset increased test error in all 96 interventions. All 16 memoryless keyboards used zero registers.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Terminal classification error (\%) for 16 variants per instrument. Each variant has 128 uniform random sequences at each of lengths 48 and 96. The GRU and suffix predictor received the learner's measurements. The other graphs used fixed probes under the same query ceiling. Erasure resets all registers before each action.}
+\label{tab:13digital}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Instrument & Adaptive & GRU & Last $\leq 8$ & One step & Up to two & Erasure\\
+\midrule
+Shuttered lamp & 0 & 3.76 & 7.52 & 0 & 0 & 24.80\\
+Two-slot queue & 0 & 5.76 & 7.54 & 29.03 & 29.03 & 29.03\\
+Numbered dial & 0 & 52.51 & 31.23 & 0 & 0 & 50.02\\
+Keyboard (control) & 0 & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The 20-unit GRU predicts a scalar before rounding. The suffix predictor takes the modal reading for the longest observed suffix of at most eight actions. Across the three memory tasks the mean error reductions in percentage points were 20.68 [18.38, 22.81] against this GRU, 15.43 [14.83, 16.10] against suffix lookup and 9.68 [9.23, 10.13] against each fixed graph. We resampled the 16 intact groups 20,000 times with a four-way Bonferroni adjustment to 95\% percentile intervals. Groups vary layouts and selected parameters of three mechanisms. The intervals describe those variants.
+
+The two-step graph exceeded budget on 32 of 48 instruments and fell back to one step. With a larger allowance it also reached zero error, averaging 902 measurements and 3,834 button presses against 768 and 6,891 for adaptive search. Neither action count nor computation was matched.
+
+\paragraph{A register trace from the pottery workshop.}
+The later tests in Section~\ref{sec:panel} include a device on which none of the first four readings reveals whether a pot has been painted. In group zero, press shape, paint, fire, glaze and unload. In a second run replace paint with a premature glaze, which has no effect. Both runs return $(1,0,1,1)$ before unloading. Below are the five registers of the saved adaptive program after each operation. Bold entries distinguish the two runs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Last action & Painted & Plain & Readings & Register carrying the difference\\
+\midrule
+Shape & $(0,2,0,0,0)$ & $(0,2,0,0,0)$ & $1,1$ & None\\
+Paint or early glaze & $(0,\mathbf{1},0,0,0)$ & $(0,\mathbf{2},0,0,0)$ & $0,0$ & Second\\
+Fire & $(0,0,0,1,\mathbf{1})$ & $(0,0,0,1,\mathbf{2})$ & $1,1$ & Fifth\\
+Glaze & $(\mathbf{1},0,0,1,0)$ & $(\mathbf{2},0,0,1,0)$ & $1,1$ & First\\
+Unload & $(0,2,1,0,0)$ & $(0,2,1,0,0)$ & $1,2$ & Reset to clay\\
+\bottomrule
+\end{tabular}
+\end{center}
+The difference moves between registers. No single coordinate needs a permanent meaning such as a paint flag. The ten-probe program assigns identical codes after the second action and predicts 2 in both runs. The script \texttt{research/trace.py} replays both saved programs against the simulator without fitting them again.
+
+\clearpage
+\subsection{Continuous updates from noisy terminal displacements}
+
+The continuous interface uses a calibrated displacement $x$ in $[-4,4]$ mm. Each device supplies 384 fitting and 128 validation histories of eight commands, half uniform and half random walks with repeats. Only the terminal displacement is measured, with independent Gaussian noise of standard deviation $0.35\sqrt{2}$ mm. The slotted linkage was a known failure. Its earlier diagnostic used a new component at test time. Here the component is available throughout training.
+
+The initial search starts a scalar register at zero. Each of three leaves selects $x/4$, the previous register or zero and adds an offset. Two binary operations combine the leaves using addition, subtraction in either order, multiplication, minimum or maximum. We clip the register to $[-2,2]$ and fit an affine readout. Screening 972 ordered expressions with 125 initial offset triples each on 48 training histories leaves up to 32 distinct finalists for refinement on all 384. Memory requires validation MAE at least 10\% and 0.05 mm below both the static fit and the proposed expression with its register reset at each step.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Terminal MAE (mm) over 256 new 128-command histories per device. Each row uses 16 draws except the last linkage study ($n=32$). The kernel sees the last eight inputs. The follow-up compares the original scalar search and the enlarged search on the same fresh draws. The final column counts selections at orders zero through four.}
+\label{tab:13motion}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrl@{}}
+\toprule
+Protocol & Device & Scalar & Kernel & Enlarged & Fixed order 2 & Counts $(0,1,2,3,4)$\\
+\midrule
+Known family & Linkage & .047 & .382 & -- & -- & --\\
+New family & Spring & .457 & .097 & -- & -- & --\\
+New family & Hydraulic & .266 & .188 & -- & -- & --\\
+\midrule
+Follow-up & Spring & .486 & .113 & .052 & .051 & $(0,0,14,0,2)$\\
+ & Hydraulic & .286 & .192 & .286 & .372 & $(0,16,0,0,0)$\\
+ & Linkage & .053 & .403 & .053 & .622 & $(0,32,0,0,0)$\\
+ & First order & .089 & .124 & .044 & .037 & $(0,13,1,2,0)$\\
+ & Static & .047 & .074 & .047 & .050 & $(16,0,0,0,0)$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The scalar search retained memory on all 16 new linkage draws and none of 16 static controls. It predicted movement of at most 0.05 mm on 99.42\% of unchanged linkage steps and greater movement on 99.30\% of steps moving over 0.05 mm. We excluded 6,218 smaller nonzero changes. Replaying just the final eight inputs gave .140 mm MAE. Fitting the parameters of the known mechanism gave .033 mm. The scalar fit minus this informed control was .014 mm [$-.001,.038$] under six-way adjustment.
+
+After both new families lost to the kernel, we added linear recurrences of orders one to four. We estimated impulse coefficients from terminal readings, refined stable feedback and fitted an affine readout. Selection favored the lowest order within one paired standard error of the best validation MAE, retaining the improvement requirement over the static predictor. The hydraulic deficit persisted.
+
+\paragraph{Holding the current readout fixed.}
+After fitting, we used seven simulator pulses per spring to construct 128 opposite history pairs ending at the same true position at step eight, with zero commands at steps eight and nine. Projecting each learned state onto the span of its readout vector preserved its current prediction exactly. The model's mean within-pair gap at step eight was .066 mm. At step nine the true gap was .532 mm, the intact prediction .530 and the projected prediction .047. Individual MAE rose from .032 to .267 mm. This probes predictive information beyond the current readout without identifying a particular coordinate as velocity.
+
+\clearpage
+\subsection{Which distinctions warrant another experiment?}\label{sec:panel}
+
+After inspecting the digital results we designed a ten-probe control using each button once and each button twice consecutively. We then froze both learners before a separate designer supplied a two-bin dispenser and a pottery workshop. For each device we traversed the synchronous product of the learned program and simulator from reset after training. Agreement at every reachable pair on every action establishes exact prediction for any finite sequence on that specific simulator.
+
+The ten probes solved all 48 earlier memory cases with 190--415 measurements on average by family. On the dispenser they solved 14/16 variants, and on pottery 0/16. The adaptive program solved all 16 in each family. Painting can leave the next firing and glazing readings unchanged yet affect the grade upon unloading. The fixed panel used 235 terminal measurements per pottery device against 768 for adaptive search. It missed only 2.44\% of random long pottery sequences. In a descriptive replay, spending the remaining budget on predetermined random suffixes solved pottery in 47/192 runs across 12 panels per variant. Stopping adaptive search after 96 successful fresh checks reduced its average to 335 measurements and exact solutions to 10/16.
+
+\paragraph{Noisy or delayed evidence.}
+In a separate stress test on the first 48 memory devices, selective repetition used known sensor noise and a uniform prior over levels. It stopped when one level had posterior probability above .9998 or after nine readings. At noise standard deviations .20 and .32 it achieved 48 and 33 exact solutions respectively, against 32 and 11 for triplicate sampling and zero at either noise level for single readings, including repeats in the 768 limit. In the continuous study, 16 additional measurements during long holds allowed deletion of a small offset on 3/32 linkages. After 254 held commands MAE fell from .182 to .083 mm. Random and disagreement-based selection of the added measurements tied.
+
+\subsection{The value of keeping an executable program}
+
+For each group we permuted the buttons three times per initial memory mechanism. These nine slots can include functionally equivalent devices. Each stream has 120 anonymous encounters, either uniform or with 80\% probability assigned to a favored triple that changes every 40 encounters. A cache holds three programs and keeps aggregate counts and acquisition costs by program digest. Forty new random probes must all agree before reuse. A miss incurs the full cost of a fresh fit with the 96-check stopping rule. We precomputed these fixed-seed fits and exposed them only on misses.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mean measurement calls per encounter and adjusted 95\% intervals for cost-weighted retention minus each policy. All policies pay the identification cost. The cost rule uses 1,116 and 1,487 button presses per encounter respectively.}
+\label{tab:13memory}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & Changing & Difference interval & Uniform & Difference interval\\
+\midrule
+Cost-weighted retention & 159.5 & -- & 221.7 & --\\
+Most recent & 164.2 & $[-15.0,5.7]$ & 227.4 & $[-17.1,4.2]$\\
+Most frequent & 220.8 & $[-70.6,-54.0]$ & 233.1 & $[-19.4,-2.4]$\\
+No cache & 330.9 & $[-180.3,-163.8]$ & 329.5 & $[-118.3,-97.1]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The score is measured acquisition cost times a use count decayed by a supplied factor of .94 per encounter. All policies made zero errors on the 96 sampled test strings per encounter. Six comparisons use the same grouped bootstrap with a separate Bonferroni adjustment. Waiving identification for no storage gives 290.9 and 289.5 calls. The cost rule improved on lifetime frequency. Its difference from recency remained unresolved in both streams.

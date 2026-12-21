@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\caption{Two nine-encounter studies. Each column averages 32 streams within a study. Each visit supplies twelve paths. The columns show eight- and 32-step MAE. All learners use the same observations. Neural baselines are vector adaptations. ID denotes classical system identification with an archive.}
+\label{tab:streamcompare}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Study 16}&\multicolumn{2}{c}{Study 17}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Predictor & 8 & 32 & 8 & 32\\
+\midrule
+CWM (16)&.407&1.044&.483&1.008\\
+CWM (17)&---&---&.316&.575\\
+VCD&.507&.974&.516&.840\\
+COMET&.693&1.179&.729&1.078\\
+JEPA&.419&.885&.429&.740\\
+System ID&.273&.686&.296&.570\\
+\bottomrule
+\end{tabular*}
+\end{table}

@@ -1,0 +1,37 @@
+\section{Identifying which component changed}
+\label{sec:factor}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{pulse.pdf}
+\caption{A pulse $(1,0)$ followed by zeros drives a flexure. Changing dynamics alters the oscillation, an initial motion alters the excursion and recalibration reverses one probe. Lines show noiseless responses, symbols the model forecasts. Two of five probes are shown.}
+\label{fig:pulse}
+\end{figure*}
+
+\paragraph{Controlled interventions.}
+Can the learner isolate a change when it sees only the endpoint of each path? In an earlier experiment (Study 15), each intervention changes either the dynamics, the initial condition or a sensor. The learner resets the device, applies commands for a chosen duration and receives five terminal readings (Figure~\ref{fig:pulse}).
+
+For a history of length $T$, a model $M=(F,s,R)$ predicts
+\begin{equation}
+ x_0=s,\quad x_{t+1}=F(x_t,u_{t+1}),\quad
+ \hat y_T=R(x_T).
+ \label{eq:model15}
+\end{equation}
+The learner may change the initial condition $s$, dynamics $F$ or a row of the sensor map $R$ including its intercept. It can also retain or rebuild the model.
+
+\subsection{Two ways to infer the state}
+\paragraph{Redundant measurements.}
+We fit an affine subspace of dimension one to three to the five channels. A prefix and its one-step extension provide a training pair for $F$. To check a sensor, omit its row, infer coordinates from the other four, then regress that reading on those coordinates. A competing edit uses the new reset in the original coordinates.
+
+\paragraph{Hidden motion.}
+When every probe sees the same displacement, adding another copy of that reading cannot reveal velocity at reset. The learner also estimates how each input affects later outputs. It fits eight impulse coefficients per input, arranges them in a block Hankel matrix and uses truncated realizations of orders one through four \citep{hok,era}. In a candidate linear system with transition $A$, input matrix $B$ and sensor map $Cx+b$, we have
+\begin{align}
+ \hat y_T &= b + CA^T s
+     +\sum_{t=1}^{T}CA^{T-t}Bu_t .
+ \label{eq:delay15}
+\end{align}
+Here $A^T$ is a matrix power. With $A,B,C,b$ fixed, the unforced residual identifies $s$ up to the shared null space of $CA^T$ over probed durations.
+
+The learner retains both representations. Validation compares edits of the best matching affine subspace with candidates from all history models and fresh fits.
+
+\subsection{Evidence for a change}
+Each source costs 192 readings. Of 48 target measurements, four record the reset and 32 form prefix pairs, leaving twelve for selection. The schedule is fixed. We added a penalty of 0.12 for rebuilding when memory is available. Appendix~\ref{app:fifteen} measures its effect on the same fitted candidates.

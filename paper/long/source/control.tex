@@ -1,0 +1,48 @@
+\subsection{What survives on earlier benchmarks?}
+\label{sec:retention}
+We froze all predictors and returned to four earlier generators with the same input format. Each supplied 128 new changing objects. All methods saw the same measured histories. This retrospective test includes mechanisms used to build the program library. It measures performance on new instances of familiar problems.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Return to four earlier suites. Each row covers 32 new groups. MAE in mm. The last column counts recoveries out of 128, from Program to Full.}
+\label{tab:returns}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Suite & Program & Kernel & Full & Recovered\\
+\midrule
+Composition &0.603&0.493&0.264&$94\to126$\\
+Nonlinear &1.209&1.149&1.057&$64\to64$\\
+Hidden state &0.690&0.689&0.690&$86\to86$\\
+Sparse events &0.416&0.416&0.411&$1\to1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Full beat both controls on composition and nonlinear responses under a joint family of eight comparisons (Appendix~\ref{app:retention}). One law explained the entire composition gain. The response averages $c_t|a_t\pm b_t|$ across time. Program and Curve each recovered zero of 32 objects. Full recovered all 32. On the nonlinear suite, lower error left recovery unchanged. Both fatigue and capture remained at zero of 32.
+
+On hidden-state dynamics, every object retained its Program error. Sparse events illustrate why we need both metrics. Only 3,730 of 32,768 test histories had a nonzero response. Predicting zero throughout yielded 0.496 mm MAE. Full reached 0.411 mm but recovered only one object. The 128 stable controls produced no extension alarms.
+
+\subsection{Do the forecasts change the final position?}
+We turn seven response laws into a rolling actuator. On 112 new objects, a planner starts at zero and aims at $+6$ or $-6$ mm. It executes six blocks of three commands. Each block shifts the eight-step buffer and adds the unknown response to position. The planner knows this update and receives the exact position after each executed block. It selects among 16 sampled two-block sequences per decision and never refits its model.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Six-decision control. Eight episodes per object. Error is mean absolute final distance in mm. Hits are within 1 mm. The final row supplies the simulator to the same planner.}
+\label{tab:control10}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Predictor & Error & Hits / 896 & Rate\\
+\midrule
+Program&1.166&534&59.6\%\\
+Curve&0.901&629&70.2\%\\
+Kernel&0.964&617&68.9\%\\
+\textbf{Full}&\textbf{0.497}&\textbf{809}&\textbf{90.3\%}\\
+\midrule
+Simulator&0.342&843&94.1\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Full reduced terminal error by 0.669 mm [0.546, 0.804] against Program, 0.403 [0.306, 0.514] against Curve and 0.467 [0.317, 0.622] against Kernel. The intervals cover three comparisons and resample 16 groups of seven objects. The light sensor again favored Kernel. These decisions use the updated input model without the cross-object curve library tested above.

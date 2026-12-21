@@ -1,0 +1,181 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alet et~al.(2018)Alet, Lozano-Perez, and Kaelbling]{alet2018}
+Alet, F., Lozano-Perez, T., and Kaelbling, L.~P.
+\newblock Modular meta-learning.
+\newblock In \emph{Proceedings of the 2nd Conference on Robot Learning}, volume~87, pp.\  856--868. PMLR, 2018.
+
+\bibitem[An et~al.(2026)An, Wu, Dong, Yan, Gui, Chen, Ruan, Wang, Ling, and Tian]{acpc26}
+An, G., Wu, Z., Dong, H., Yan, Y., Gui, Z., Chen, H., Ruan, S., Wang, X., Ling, Y., and Tian, Q.
+\newblock Diagnosing {JEPA} world models with action-conditioned predictive consistency.
+\newblock \emph{arXiv preprint arXiv:2608.12939}, 2026.
+
+\bibitem[Angluin(1987)]{angluin1987}
+Angluin, D.
+\newblock Learning regular sets from queries and counterexamples.
+\newblock \emph{Information and Computation}, 75\penalty0 (2):\penalty0 87--106, 1987.
+\newblock \doi{10.1016/0890-5401(87)90052-6}.
+
+\bibitem[Assran et~al.(2023)Assran, Duval, Misra, Bojanowski, Vincent, Rabbat, LeCun, and Ballas]{ijepa}
+Assran, M., Duval, Q., Misra, I., Bojanowski, P., Vincent, P., Rabbat, M., LeCun, Y., and Ballas, N.
+\newblock Self-supervised learning from images with a joint-embedding predictive architecture.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}, pp.\  15619--15629, 2023.
+\newblock \doi{10.1109/CVPR52729.2023.01499}.
+
+\bibitem[Assran et~al.(2025)Assran, Bardes, Fan, Garrido, Howes, Komeili, Muckley, Rizvi, Roberts, Sinha, Zholus, Arnaud, Gejji, Martin, Hogan, Dugas, Bojanowski, Khalidov, Labatut, Massa, Szafraniec, Krishnakumar, Li, Ma, Chandar, Meier, LeCun, Rabbat, and Ballas]{vjepa2}
+Assran, M., Bardes, A., Fan, D., Garrido, Q., Howes, R., Komeili, M., Muckley, M., Rizvi, A., Roberts, C., Sinha, K., Zholus, A., Arnaud, S., Gejji, A., Martin, A., Hogan, F.~R., Dugas, D., Bojanowski, P., Khalidov, V., Labatut, P., Massa, F., Szafraniec, M., Krishnakumar, K., Li, Y., Ma, X., Chandar, S., Meier, F., LeCun, Y., Rabbat, M., and Ballas, N.
+\newblock {V-JEPA 2}: Self-supervised video models enable understanding, prediction and planning.
+\newblock \emph{arXiv preprint arXiv:2506.09985}, 2025.
+
+\bibitem[Balestriero \& LeCun(2025)Balestriero and LeCun]{lejepa}
+Balestriero, R. and LeCun, Y.
+\newblock {LeJEPA}: Provable and scalable self-supervised learning without the heuristics.
+\newblock \emph{arXiv preprint arXiv:2511.08544}, 2025.
+
+\bibitem[Bardes et~al.(2022)Bardes, Ponce, and LeCun]{vic}
+Bardes, A., Ponce, J., and LeCun, Y.
+\newblock {VICReg}: Variance-invariance-covariance regularization for self-supervised learning.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+
+\bibitem[Bickford~Smith et~al.(2023)Bickford~Smith, Kirsch, Farquhar, Gal, Foster, and Rainforth]{epig}
+Bickford~Smith, F., Kirsch, A., Farquhar, S., Gal, Y., Foster, A., and Rainforth, T.
+\newblock Prediction-oriented {Bayesian} active learning.
+\newblock In \emph{Proceedings of the 26th International Conference on Artificial Intelligence and Statistics}, volume 206, pp.\  7331--7348, 2023.
+
+\bibitem[Bongard et~al.(2006)Bongard, Zykov, and Lipson]{resilient}
+Bongard, J., Zykov, V., and Lipson, H.
+\newblock Resilient machines through continuous self-modeling.
+\newblock \emph{Science}, 314\penalty0 (5802):\penalty0 1118--1121, 2006.
+\newblock \doi{10.1126/science.1133687}.
+
+\bibitem[Cohn et~al.(1996)Cohn, Ghahramani, and Jordan]{cohn}
+Cohn, D.~A., Ghahramani, Z., and Jordan, M.~I.
+\newblock Active learning with statistical models.
+\newblock \emph{Journal of Artificial Intelligence Research}, 4:\penalty0 129--145, 1996.
+
+\bibitem[Dahl(1968)]{dahlorig}
+Dahl, P.~R.
+\newblock A solid friction model.
+\newblock Technical Report TOR-0158(3107-18)-1, The Aerospace Corporation, El Segundo, CA, 1968.
+\newblock {DTIC ADA041920}.
+
+\bibitem[Ellis et~al.(2020)Ellis, Wong, Nye, Sabl{\'e}-Meyer, Cary, Morales, Hewitt, Solar-Lezama, and Tenenbaum]{dreamcoder}
+Ellis, K., Wong, C., Nye, M., Sabl{\'e}-Meyer, M., Cary, L., Morales, L., Hewitt, L., Solar-Lezama, A., and Tenenbaum, J.~B.
+\newblock {DreamCoder}: Growing generalizable, interpretable knowledge with wake-sleep {Bayesian} program learning.
+\newblock \emph{arXiv preprint arXiv:2006.08381}, 2020.
+
+\bibitem[{\'E}ltet{\H{o}} et~al.(2026){\'E}ltet{\H{o}}, Daw, Stachenfeld, and Miller]{atlas26}
+{\'E}ltet{\H{o}}, N., Daw, N.~D., Stachenfeld, K.~L., and Miller, K.~J.
+\newblock {ATLAS}: Active theory learning for automated science.
+\newblock \emph{arXiv preprint arXiv:2606.12386}, 2026.
+
+\bibitem[Ho \& Kalman(1966)Ho and Kalman]{hok}
+Ho, B.~L. and Kalman, R.~E.
+\newblock Editorial: Effective construction of linear state-variable models from input/output functions.
+\newblock \emph{at -- Automatisierungstechnik}, 14\penalty0 (1--12):\penalty0 545--548, 1966.
+\newblock \doi{10.1524/auto.1966.14.112.545}.
+
+\bibitem[James \& Singh(2004)James and Singh]{james2004}
+James, M.~R. and Singh, S.
+\newblock Learning and discovery of predictive state representations in dynamical systems with reset.
+\newblock In \emph{Proceedings of the 21st International Conference on Machine Learning}, 2004.
+\newblock \doi{10.1145/1015330.1015359}.
+
+\bibitem[Juang \& Pappa(1985)Juang and Pappa]{era}
+Juang, J.-N. and Pappa, R.~S.
+\newblock An eigensystem realization algorithm for modal parameter identification and model reduction.
+\newblock \emph{Journal of Guidance, Control, and Dynamics}, 8\penalty0 (5):\penalty0 620--627, 1985.
+\newblock \doi{10.2514/3.20031}.
+
+\bibitem[Kuo \& Folkerts(1976)Kuo and Folkerts]{dahl}
+Kuo, B.~C. and Folkerts, C.
+\newblock Research study on {IPS} digital controller design.
+\newblock {NASA} Contractor Report NASA-CR-149992, Systems Research Laboratories, Champaign, IL, 1976.
+\newblock Section 10.
+
+\bibitem[Lei et~al.(2022)Lei, Sch{\"o}lkopf, and Posner]{vcd2022}
+Lei, A., Sch{\"o}lkopf, B., and Posner, I.
+\newblock Variational causal dynamics: Discovering modular world models from interventions.
+\newblock \emph{arXiv preprint arXiv:2206.11131}, 2022.
+
+\bibitem[Lei et~al.(2024)Lei, Nolte, Sch{\"o}lkopf, and Posner]{comet2024}
+Lei, A., Nolte, F., Sch{\"o}lkopf, B., and Posner, I.
+\newblock Compete and compose: Learning independent mechanisms for modular world models.
+\newblock \emph{arXiv preprint arXiv:2404.15109}, 2024.
+
+\bibitem[Littman et~al.(2001)Littman, Sutton, and Singh]{psr}
+Littman, M.~L., Sutton, R.~S., and Singh, S.
+\newblock Predictive representations of state.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~14, pp.\  1555--1561, 2001.
+
+\bibitem[Liu et~al.(2026)Liu, Huang, and Shi]{act26}
+Liu, Y., Huang, Z., and Shi, J.~Q.
+\newblock I act therefore i am: When is {JEPA}'s action-conditioning enough to learn causal mechanisms?
+\newblock \emph{arXiv preprint arXiv:2609.31161}, 2026.
+
+\bibitem[Murphy(2026)]{mda26}
+Murphy, K.
+\newblock Model discovery agent: {LLM}-assisted bayesian experiment design for data-efficient discovery of mechanistic world models.
+\newblock \emph{arXiv preprint arXiv:2608.09696}, 2026.
+
+\bibitem[Perez \& Feigenson(2022)Perez and Feigenson]{perez}
+Perez, J. and Feigenson, L.
+\newblock Violations of expectation trigger infants to search for explanations.
+\newblock \emph{Cognition}, 218:\penalty0 104942, 2022.
+\newblock \doi{10.1016/j.cognition.2021.104942}.
+
+\bibitem[Pillonetto \& {De Nicolao}(2010)Pillonetto and {De Nicolao}]{pillonetto2010}
+Pillonetto, G. and {De Nicolao}, G.
+\newblock A new kernel-based approach for linear system identification.
+\newblock \emph{Automatica}, 46\penalty0 (1):\penalty0 81--93, 2010.
+\newblock \doi{10.1016/j.automatica.2009.10.031}.
+
+\bibitem[Pullar-Strecker et~al.(2021)Pullar-Strecker, Dost, Frank, and Wicker]{hitting}
+Pullar-Strecker, Z., Dost, K., Frank, E., and Wicker, J.
+\newblock Hitting the target: Stopping active learning at the cost-based optimum.
+\newblock \emph{arXiv preprint arXiv:2110.03802}, 2021.
+
+\bibitem[Schoukens \& Tiels(2017)Schoukens and Tiels]{blocks2017}
+Schoukens, M. and Tiels, K.
+\newblock Identification of block-oriented nonlinear systems starting from linear approximations: A survey.
+\newblock \emph{Automatica}, 85:\penalty0 272--292, 2017.
+\newblock \doi{10.1016/j.automatica.2017.06.044}.
+
+\bibitem[Shahbaz \& Groz(2009)Shahbaz and Groz]{shahbaz2009}
+Shahbaz, M. and Groz, R.
+\newblock Inferring {Mealy} machines.
+\newblock In \emph{{FM} 2009: Formal Methods}. Springer, 2009.
+\newblock \doi{10.1007/978-3-642-05089-3_14}.
+
+\bibitem[Stahl \& Feigenson(2015)Stahl and Feigenson]{stahl}
+Stahl, A.~E. and Feigenson, L.
+\newblock Observing the unexpected enhances infants' learning and exploration.
+\newblock \emph{Science}, 348\penalty0 (6230):\penalty0 91--94, 2015.
+\newblock \doi{10.1126/science.aaa3799}.
+
+\bibitem[Tang et~al.(2024)Tang, Key, and Ellis]{worldcoder}
+Tang, H., Key, D., and Ellis, K.
+\newblock {WorldCoder}, a model-based {LLM} agent: Building world models by writing code and interacting with the environment.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 2024.
+
+\bibitem[Valkov et~al.(2018)Valkov, Chaudhari, Srivastava, Sutton, and Chaudhuri]{houdini}
+Valkov, L., Chaudhari, D., Srivastava, A., Sutton, C., and Chaudhuri, S.
+\newblock {HOUDINI}: Lifelong learning as program synthesis.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~31, 2018.
+
+\bibitem[Wagenmaker \& Jamieson(2020)Wagenmaker and Jamieson]{activeid}
+Wagenmaker, A. and Jamieson, K.
+\newblock Active learning for identification of linear dynamical systems.
+\newblock In \emph{Proceedings of the 33rd Conference on Learning Theory}, volume 125 of \emph{Proceedings of Machine Learning Research}, pp.\  3487--3582. PMLR, 2020.
+
+\bibitem[Zhang et~al.(2020)Zhang, Charoenphakdee, Wu, and Sugiyama]{aggregate20}
+Zhang, Y., Charoenphakdee, N., Wu, Z., and Sugiyama, M.
+\newblock Learning from aggregate observations.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~33, 2020.
+
+\end{thebibliography}

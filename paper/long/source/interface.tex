@@ -1,0 +1,136 @@
+\section{Estimating a connection across devices}
+\label{app:interface20}
+\subsection{What the learner stores}
+The input comprises resets $r\in\R^{4\times5}$, independent uniform commands $u\in\R^{n\times8\times2}$ and readings $y\in\R^{n\times8\times5}$. The fixed budget isolates composition. The five-slot controller and its four operations advance on these same observations. A separate bank keeps the last eight encounters, each with an auxiliary ARX fit and two factors estimated from that visit, regardless of the winning forecast. Earlier targets can become sources.
+
+\paragraph{Feature space and initialization.}
+Write $a,b$ for the commands at one step. We use
+\[
+ \phi(a,b)=(a,b,a^2,b^2,ab,a^3-0.6a,b^3-0.6b,a^2b-b/3,ab^2-a/3).
+\]
+We subtract the reset mean, fit a two-lag ARX model with the current and previous feature vectors, then propagate the fitted recurrence to obtain coefficient matrices $K_\ell\in\R^{9\times5}$ for $\ell=0,\ldots,31$. The top two left singular vectors of $[K_0\,\cdots\,K_7]$ initialize $D$. They describe directions in the space of action features, with no supplied association between columns and physical actuator channels.
+
+\paragraph{Fitting the factors.}
+For fixed $D$, the prior response is $H_\ell^0=D^\top K_\ell$. Let $X$ stack the eight zero-padded lags of $\phi(u)D$ at each measured time, $Z$ stack the centered outputs, and $H^0$ stack the first eight prior blocks vertically. Update the observed part of the response by
+\[
+ H=H^0+(X^\top X+0.75I)^{-1}X^\top(Z-XH^0).
+\]
+Longer lags keep their ARX extrapolation. With this response fixed, take the analogous least-squares correction to $D$ with penalty 0.5 and orthonormalize its columns by QR. After three such drive updates, recompute the response. Normalize the rows of the full horizontal stack $\mathcal H=[H_0\,\cdots\,H_{31}]$ by left multiplication with $(\mathcal H\mathcal H^\top)^{-1/2}$, flooring eigenvalues at $10^{-9}$. The rank, feature family and initialization are design choices.
+
+\paragraph{Target fit.}
+For a proposed ordered pair $(i,j)$ let $B_{ij}$ stack the linear map in Eq.~\eqref{eq:bridge20} from the four entries of $M$ to all centered readings. If $z$ stacks those readings, solve
+\[
+ \widehat m=(B_{ij}^{\top}B_{ij}+0.009 I_4)^{-1}B_{ij}^{\top}z .
+\]
+We assign validation folds by trajectory index modulo three. The positive penalty yields a unique estimate at fixed bases even if the design is rank deficient. It does not identify which source generated the measurements.
+
+\paragraph{Equivalence.}
+The bijection $M\mapsto U^\top M V$ in Section~\ref{sec:connection} preserves the Frobenius norm and carries each unique ridge solution to its counterpart. We changed both bases independently on all 192 original hybrid pairs across three conditions. The largest absolute forecast discrepancy on additional 32-step paths was below $2.14\times10^{-14}$. A general invertible change preserves the unpenalized class but can change the penalty. Similar predictions on finitely many trials need not imply equal drive subspaces.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.93\linewidth]{interface_pairs.pdf}
+\caption{Changing the loads reaching receiver C from drive D. Thin lines join eight-step MAEs for each device before and after mixing. Thick lines give means. Both conditions use the same three training paths and original sources.}
+\label{fig:mix20}
+\end{figure}
+
+\clearpage
+\subsection{Selection and attribution}
+\label{app:select20}
+\paragraph{Candidates.}
+With $k$ previous records the learner compares $3k(k-1)$ two-source choices. For each ordered pair, direct transplantation copies the auxiliary drive and its coupling. The free fit retains the recipient recurrence and the donor action projection, then estimates the coupling across input lags by ridge regression. The calibrated fit freezes the response and drive factors from the preceding section. Comparing the last two options changes the representation as well as the number of fitted coefficients.
+
+Single-source alternatives attach raw linear commands, all nine features or the source's own projection to a stored response, refit the dynamics from a single drive, or connect generic features to a stored recurrence. A refit and earlier controller proposals remain available. Earlier memory can reflect past composition. Disabling pairs removes current cross-record options only. For the new fitted candidates, the risk weights mean error over eight steps by 0.58 and terminal error by 0.42. The unmodified direct transplant has no target connection to fit. We evaluate its predictions on the observed trajectories. After applying the selection margin in Section~\ref{sec:connection}, we refit the chosen connection on all available observations.
+
+\paragraph{An independent predictor.}
+A separate ensemble uses only the current device. It compares 15 ridge candidates including one- to three-lag ARX and a six-tap FIR model with linear, polynomial or saturating features. Recursive validation withholds entire trajectories. We contract companion poles to modulus at most 0.987, estimate output bounds within folds and combine the best five fits by exponential weighting. Eight-step MAE was 0.2055, giving a paired difference of $-0.0316$ [$-0.0494$,$-0.0099$] for the full learner. This comparison gives the latter access to previous devices. The within-history comparison in Table~\ref{tab:hybrid20} measures the incremental value of allowing pairs.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Study 20 by target type. In AB, A supplies the response and B the drive. CD has an additional unknown invertible two-channel mixing. The partial device shares C's response and has a new drive. Correct counts use both physical sources and direction. These counts apply only to hybrids. Lower MAE is better.}
+\label{tab:types20}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Target & Visits & Paired & Correct & MAE & No pair & Improved / worse\\
+\midrule
+AB &32&20&17&.2130&.2268&14 / 6\\
+CD &32&18&13&.1348&.1460&12 / 6\\
+Return &32&3&---&.1377&.1378&2 / 1\\
+Partial &32&4&---&.1497&.1476&3 / 1\\
+Unrelated &32&0&---&.2350&.2350&0 / 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Predefined criteria.}
+A return can supply the original component. The partial target can supply C's response. The original records themselves were selected in 29 of the 30 correct choices. Excluding a source removes every new pair that cites that encounter in either position, preserving standalone options and equivalent records. A strict success requires correct attribution and a reduction of at least 10\% and 0.05 against each of eight alternatives. These are no pairs, the prior controller, refitting, retrieval or refitting, the independent ensemble, admitting direct transplants only, and each of the two source exclusions. The free-fit comparison is separate.
+
+The joint claim required favorable eight-step upper limits against no pairs, the previous controller, the independent ensemble and the direct menu. It also required a nonhybrid upper bound below 0.025, pairing on at most 20\% of nonhybrids, strict cases in at least two families and correct choices on at least half the hybrids. Only the last condition failed. Nonhybrid MAE increased by 0.0007 [$-0.0041$, 0.0068]. Five of seven additional pairings lowered error. We count all seven in the off-target rate.
+
+\clearpage
+\subsection{The role of the drive}
+\label{app:drive20}
+\paragraph{Supplying the original sources.}
+After all decisions in each stream, we evaluated the four-parameter fit on the original receiver and drive in every hybrid. Eight-step MAE was 0.2098, against 0.5934 for direct transplantation, 0.6345 for reversed roles and 0.2560 for the receiver coupled to linear commands. Attaching the full nine-feature basis to the same receiver gave 0.1964. The adjusted difference from this generic basis was 0.0134 [$-0.0033$, 0.0258]. The free fit with the original two sources scored 0.1630 descriptively. These controls show how a poor uncalibrated predictor can exaggerate the value attributed to a particular donor.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Two cases satisfying every strict criterion on the main sample. Exclusions trigger a new selection. Reacquired denotes an independent learning history with the same device order. The free-fit menu retains the unpaired options and direct transplant.}
+\label{tab:strict20}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Eight-step MAE & Mechanical e1 & Hydraulic h5\\
+\midrule
+Deployed pair & .0839&.1441\\
+Exclude receiver from pairs &.1642&.2117\\
+Exclude driver from pairs &.1481&.2117\\
+Disable all pairs &.1642&.2117\\
+Free-fit menu &.1012&.2117\\
+\midrule
+Reacquired, full selection &.0961&.1392\\
+Reacquired, disable pairs &.1310&.1268\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Conditionality of success.}
+Both deployments in Table~\ref{tab:strict20} survived evaluation on 4,096 additional actions with the fitted models fixed. Neither survived the strict test after reacquisition. In the prespecified three-path replication, 42 of 64 hybrids used pairs, 32 had both sources correct and one different case (e3) passed every strict test. MAE was 0.1726 versus 0.1853 without pairs. With six paths per target including the first three, those counts were 20, 16 and zero. MAE fell to 0.1390 versus 0.1429. The primary three-path test, the independent acquisition and the six-path test share the same 32 parameter configurations.
+
+\paragraph{Which errors admit a better pair?}
+In a follow-up on the 4,096-path sample we supplied the original sources and selected the connection by validation. For the 26 declined hybrids, this reduced error in 16, from 0.1984 to 0.1765 on average. Even picking the connection by its test score helped only 17. Among eight wrongly attributed pairs, the original sources helped once and raised mean MAE from 0.1193 to 0.1351. Across all hybrids six of the eight incorrect choices accounted for improvements, and the eight together contributed 29.56\% of the primary net reduction.
+
+\paragraph{A matched interface change.}
+The paired CD follow-up in Figure~\ref{fig:mix20} replaced only the extra mixing by the identity. The history up to that visit, applied commands, observation noise and test paths were fixed. Direct transplantation deteriorated on 31 of 32 systems when mixing was restored. The mean increase for the four-parameter fit was about 0.00006. On a separate replay of the previous study's 32 hybrids, using the original paid A, B and hybrid data, direct, four-parameter and free fits gave 0.3412, 0.2069 and 0.1698 respectively. A generic rewiring gave 0.1631 and refitting alone gave 0.1176. These are development systems for the new learner.
+
+\clearpage
+\subsection{Additional probes, order and reproducibility}
+\label{app:repeat20}
+\paragraph{A fourth trajectory.}
+In a post hoc branch from each three-path encounter we compared random choice, action coverage and a targeted committee. The committee included the best unpaired alternative, the leading pair and the highest-ranked alternatives differing on each side. Each strategy chose from the same 48 actions and received the same noise draw. Branches did not write to subsequent memory. We scored all branches, including the three-path reference, on the same new 4,096 test paths. More data improved prediction under all three rules. Disagreement did not improve the mean over random choice or pure coverage (Table~\ref{tab:probe20}).
+
+\begin{table}[!ht]
+\centering\small
+\caption{Extra measurement on the same history. Hybrids contribute 64 visits and nonhybrids 96. Different test draws account for the change in reference MAE from Table~\ref{tab:hybrid20}.}
+\label{tab:probe20}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Choice & Hybrid MAE & Both correct & Nonhybrid MAE & Extra pairs\\
+\midrule
+No fourth path &.1760&30&.1739&7\\
+Random &.1550&28&.1525&7\\
+Coverage &.1548&25&.1451&4\\
+Committee and coverage &.1566&29&.1457&3\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Order sensitivity.}
+Eight additional runs independently randomized the order within the first four devices and within the five targets, the measurement errors, acquisition actions and test draws. The reductions relative to disabling pairs were 11.33, 14.63, 9.35, 11.30, 15.05, 9.00, 9.85 and 10.83 percent. Their arithmetic mean was 11.42\%. Among 512 repeated hybrid visits, 321 used pairs. The receiver was correct in 320, the driver in 227 and both in 226. The same 32 systems contribute to all eight runs. We treat these as sensitivity analyses, with no additional tests of superiority.
+
+\paragraph{Aggregation.}
+For a family $f$, let $L_f$ and $B_f$ denote hybrid MAE with and without pairing. The primary reduction is $1-\sum_f L_f/\sum_f B_f$. Averaging $1-L_f/B_f$ over the four families gives 8.30\% instead of 6.72\%. The mechanical share is $(B_{\rm mech}-L_{\rm mech})/\sum_f(B_f-L_f)$. The individual changes in Figure~\ref{fig:gain20} use absolute units. Of 32 paired streams, 18 improved, five tied and nine deteriorated.
+
+\paragraph{Audit trail.}
+In Study 17 a mutable list shifted stored snapshots by one visit. The scorer recovered the first record from the second snapshot, restored deterministic initial metadata and checked each bank against its recorded identifiers and digest. In Study 19 the scorer originally compared the three origins of a joint edit in the wrong order. Restoring the learner's initial-state, sensor and dynamics order corrected four joint identifications in the restricted three-path condition. None became a strict win. A separate correction removed unused active-action counts in the two support visits. Both changes left the primary contrasts unchanged.
+
+In Study 20 the three conditions produced 864 encounters and 480 scored targets. The learner used 55,680 five-vectors and evaluated 48,384 ordered pair candidates across all encounters. Recomputing decisions from the observations reproduced every selected model and its candidate risks. A separate run regenerated all 288 observation, decision and forecast files with matching byte digests. The accompanying tables retain the stage, policy, stream and scoring window needed to distinguish prospective comparisons from follow-up diagnostics.

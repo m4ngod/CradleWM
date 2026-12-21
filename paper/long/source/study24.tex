@@ -1,0 +1,50 @@
+\section{From a failed prediction to a usable memory}
+\label{app:study24}
+\subsection{A frozen controller for a single correction and three future tests}
+We froze a new branch of CradleWM, the three competing learners and the comparison plan before three separate internal designers built the test families. Each designer knew a domain brief and the common interface. We requested a scalar hidden process in each case. The learner receives the commands and five noisy measurements. It receives neither the labels below nor a simulator state. There are eight parameter settings per family, with three independent acquisitions from an empty learner per setting. Each acquisition supplies one source $S$ and three subsequent tasks. The tasks begin separately from the same saved source record. An answer on one task cannot inform another.
+
+\begin{table}[!ht]
+\centering\small
+\caption{What changes on a later visit? The $R$ task uses the source dynamics and an orthogonal change of sensors. The $D$ task changes the equations and sensors. The $X$ task uses a source from a different designer at the matching parameter index.}
+\label{tab:world24}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Source $S$ & Evaluator's reference & Related dynamics $D$ & Foreign family $X$\\
+\midrule
+Grain dispenser & Remaining grain & Gravity-fed irrigation & Energy harvester\\
+Energy harvester & Stored energy & Pump and gravity outlet & Magnetic actuator\\
+Magnetic actuator & Magnetic moment & Viscoelastic specimen & Grain dispenser\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The grain dispenser fills before it empties. A wheel delivers the requested mass until the supply runs out. The harvester collects energy from squared drive speed and powers intermittent pulses. The actuator moves toward a saturating magnetic response at a field-dependent rate. No channel reports the reference variable directly. Both resource designers chose hydraulic analogues for $D$. We treat these as changes in the dynamics within a design brief. The stronger $X$ comparison asks whether the rule travels beyond that brief.
+
+\paragraph{When to expand the model.}
+Twelve independent paths supply eight commands each and readings with independent Gaussian noise of standard deviation 0.06. Here all models assume a known zero sensor baseline before the first action. The initial choices are an instantaneous regression, four regressions with finite delays of 1, 2, 4 or 7 steps and a regression on three linear filters with coefficients 0.25, 0.65 and 0.92. Shared input features include constants, linear and quadratic terms and absolute values. We hold out whole paths in three folds. The best model triggers a search if at least two held-out paths have mean absolute error above the greater of 0.075 and 20\% of the channel-centered training RMS.
+
+\paragraph{What can be constructed?}
+The search adds a scalar register with a zero initial value. At each step it constructs an acyclic sequence of nodes with one delayed input. For $m\in\{1,2,3\}$ the recurrence is
+\[
+  v_{tj}=\sigma_j\big(w_j^\top[1,u_t,z_{t-1},v_{t1},\ldots,v_{t,j-1}]\big),
+  \qquad z_t=v_{tm},\qquad 1\leq j\leq m.
+\]
+Each node can use identity, rectification, absolute value or hyperbolic tangent. We start with 28 proposals per size. At each expansion 14 inherit the best smaller graphs. We fit signed weights by damped least squares, eliminating the linear readout at each iteration. A penalty charges for the number of parameters. The readout includes the current nodes, previous register and input features. It can add interactions with the commands and products involving the register. The learner receives no balance equation, inventory operator or capacity parameter. The dimension of the register and the ability to delay a value are supplied.
+\clearpage
+\subsection{How the learner tests a graph and what it retains}
+\label{app:write24}
+The initial predictor and new graph are fixed before the two additional trajectories. We draw 64 candidate pairs with independent five-step histories and a shared three-step suffix. Write $p,q$ for the two predicted response arrays for one pair and $d(p),d(q)$ for their respective differences between histories over the suffix. Each bar below denotes the mean absolute entry over the indicated array. The active policy maximizes
+\[
+ \frac{\overline{|d(q)-d(p)|} + 0.45\,\overline{|q-p|}}
+ {0.35+\overline{|p|}+\overline{|q|}} .
+\]
+Random selection takes the first pair. Coverage rewards distance from training paths and distance within the pair as in Appendix~\ref{app:query23}. The three policies receive the same instrument noise by path slot. The new graph must beat the incumbent by more than 0.02 in measured loss, weighting all steps by 0.58 and final readings by 0.42. It must also pass $Z>1.645$ with the signed contrast defined in Appendix~\ref{app:query23}. If either check fails, the record keeps the incumbent. Even when no graph is proposed, we charge the two paths.
+
+\paragraph{A controlled memory intervention.}
+We serialize the selected graph and its transition weights, or the previous feature map if retained. For source prediction we refit the readout on the same 14 paths, including the active pair. Random and coverage records are compared at the destinations, which receive no source readout. The future learner receives only a serialized computation. On three new trajectories it compares a new readout on that computation to a cold fit by whole-path validation. Local construction repeats the same failure check and graph generation. Selection adds 0.004 to the validation loss of reuse and 0.010 to that of fresh graph construction. We check exact identity of the retained computation and the equality of downstream forecasts when two decisions yield the same record. We also force fresh graph construction as an extra control even when the target would skip it.
+
+\paragraph{What counts as a correction?}
+All thresholds and both margins refer to eight-step terminal MAE on 512 independent test paths. A source correction requires a write and a gain of both 0.05 and 10\% over the incumbent refit on exactly the same 14 paths. A successful loop requires that the target use this corrected computation and beat both disabling memory and keeping the previous record by both margins. Strict reuse additionally tests the forced generator and two memory interventions. We clear the delayed value before every step, once with the selected readout and once after refitting it. We verify that the former gives the same answers as predicting every step from a reset.
+
+\paragraph{What counts as discovery?}
+The source criterion requires every initial option to miss $L$ from Section~\ref{sec:discovery}, an accepted graph that meets $L$, and both margins over the best initial option and the two state interventions. The stronger audit also requires all scored candidates from Study 23 and its manually designed stock model to miss $L$ and lose by both margins. We describe the latter in Appendix~\ref{app:flow23}. These controls enter only after the new controller has made all decisions. They share its fourteen observed paths and a zero reset. To interpret a register, the evaluator fits an affine map from it to the hidden variable on 128 separate trajectories. We require $R^2\geq0.80$ on the 512 test paths, both pooled across time and after centering at each time step. A graph that reaches the numerical limit of 50 is ineligible. The resource transfer criterion requires the stronger audit, trace recovery and strict $D$ reuse on all three acquisitions of a resource setting.

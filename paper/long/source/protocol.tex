@@ -1,0 +1,9 @@
+\section{How CradleWM revises a world model}
+\label{sec:format}
+A learner encounters a sequence of devices without labels identifying their roles or sources. It observes the effects of two commands $u_t\in[-1,1]^2$ on five noisy readings. In Studies 16--23, a visit provides four reset readings and $n$ trajectories of length eight, costing $4+8n$ observed vectors. At test time the learner receives only commands.
+
+\paragraph{What is held fixed?}
+We supply a set of operators, a measurement budget and a search procedure. The learner selects dependencies, fits coefficients and decides which computations to retain. One branch of CradleWM fits a connection between two stored components (Study 20). A second branch proposes new state updates and evaluates them on another instrument (Studies 21--23). Both extend the Study 19 controller. Study 24 links a correction to a later prediction in a new controller with a general graph language. Study numbers identify archived protocols.
+
+\paragraph{Evaluation.}
+We score mean absolute error (MAE) over five clean terminal readings on new paths, primarily at eight steps. A substantial gain must reach both 0.05 in absolute MAE and 10\% relative to the control. A new acquisition regenerates learning data and test paths for the same setting. We average repetitions within settings, then resample settings within each family, keeping each comparison paired. We adjust intervals within each planned block (Appendices~\ref{app:trials23}, \ref{app:paired20} and~\ref{app:gates24}).

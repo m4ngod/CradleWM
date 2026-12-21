@@ -1,0 +1,47 @@
+\section{Composing a drive and a receiver}
+\label{sec:connection}
+Consider a drive that maps a command to a load and a receiver that maps a sequence of loads to sensor readings. We estimate both factors for every device. The learner stores up to eight records and can take the drive from one record and the response from another.
+
+\subsection{Learning a common interface}
+Write $\phi(u)$ for a row of nine polynomial features of the two commands. For source $j$, $D_j\in\R^{9\times2}$ projects these features onto two drive channels. The response of source $i$ at delay $\ell$ is $H_{i,\ell}\in\R^{2\times5}$. The combined forecast is
+\begin{equation}
+\hat y_t=\bar r+\sum_{\ell=0}^{t-1}
+\phi(u_{t-\ell})D_j M H_{i,\ell}.
+\label{eq:bridge20}
+\end{equation}
+We freeze both factors. The new device supplies the mean reset $\bar r$ and the data for a ridge estimate of the four entries of $M$. The factorization uses a low-rank approximation to an estimated impulse response followed by alternating fits (Appendix~\ref{app:interface20}).
+
+The interface absorbs arbitrary orthogonal choices of basis. For orthogonal $U,V$, replacing $D$ by $DU$ and $H$ by $V^\top H$ leaves the forecast unchanged when $M$ becomes $U^\top M V$. The ridge penalty is unchanged as well. Consequently, two distinct drives spanning the same feature subspace can tie under every input. Better prediction and correct source attribution need separate tests.
+
+\paragraph{Decision rule.}
+Each ordered pair competes under direct transplantation, free rewiring and Eq.~\eqref{eq:bridge20}. Free rewiring fits a coupling across input lags, retaining the donor action projection and recipient recurrence. The alternatives include refitting, individual source modules, generic action features and prior controller proposals. The learner accepts a pair only when its estimated error is below $0.96$ times the best unpaired alternative's error minus $0.002$. Validation for fitted connections withholds entire trajectories. The comparison disabling new pairs retains the same history and all alternatives.
+
+
+
+\subsection{Three new families with a frozen learner}
+Each stream starts with four devices in random order, with twelve trajectories apiece. Five further devices arrive in random order, with three trajectories apiece. Two combine earlier components. One returns unchanged, one retains a receiver but has a new drive, and one is unrelated. We evaluate on 512 new paths per horizon and device.
+
+\begin{table}[t]
+\centering\small
+\caption{Frozen Study 20 learner on new hybrids. Each family has 32 hybrids acquired twice. Free permits direct transfer and free rewiring. Full also permits the four-coefficient fit. Twice counts devices meeting the original strict criteria on both acquisitions.}
+\label{tab:newbridge}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Family & No pairs & Free & Full & Twice\\
+\midrule
+Optical resonators & .2327 & .2222 & .2092 & 1\\
+Ionic storage & .1750 & .1625 & .1581 & 0\\
+Transmission lines & .1477 & .1468 & .1126 & 3\\
+\midrule
+Pooled & .1851 & .1772 & .1600 & 4\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+After the original 64-hybrid study, we froze the learner and tested it on optical resonators, ionic storage systems and transmission lines. We repeated all 48 streams from empty memory with new data. The two hybrids per stream yielded 96 distinct devices (Table~\ref{tab:newbridge}).
+
+\paragraph{Prediction.}
+Allowing pairs reduced MAE by 13.60\% at eight steps and 11.24\% at 32. Against a search that included free rewiring, adding Eq.~\eqref{eq:bridge20} reduced eight-step error by 9.70\%, a difference of $-0.01719$ [$-0.02521$, $-0.01048$]. All three families gained on average. Transmission lines contributed 66.23\% of the incremental gain. In a retrospective check excluding that family, the reduction against free rewiring was 4.53\%.
+
+\paragraph{Component recovery.}
+The learner chose the correct components in the correct order on 67 of 96 hybrids in the first acquisition and 63 in the second. It used pairs on 8/144 and 10/144 other visits, respectively. A strict success also requires both margins against eight alternatives, including removing either source from the pairing search. Ten devices qualified initially, eight on reacquisition and four on both. Seventeen of the 18 successes used the four-parameter fit. Reversing signs in the learned drive projections, while preserving the size of the search, raised mean MAE from 0.1600 to 0.1783 in a separate diagnostic (Appendix~\ref{app:bridgefresh}).

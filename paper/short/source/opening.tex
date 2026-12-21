@@ -1,0 +1,24 @@
+\begin{abstract}
+We propose CradleWM, a world model that learns physical rules by trying to falsify its own predictions. Inspired by how infants investigate surprising events, it constructs a rival explanation, acts where the two explanations disagree and stores the state update that survives the test. We intervene separately on the experiment, the hidden state and the rule passed to a new instrument. In simulated magnetic actuators, the learned state tracked the unobserved magnetic moment in all 24 acquisitions (mean held-out $R^2=0.947$). Swapping states between histories nearly quadrupled prediction error. Across three device families, saving the corrected rule reduced eight-step error by 25.83\% after a sensor change. In a post hoc replay with fixed hypotheses and the same write criterion, active choice reduced subsequent error by 5.74\% versus random choice. On identical observations, CradleWM led task-trained vector versions of JEPA and COMET in all 24 settings, reducing mean error across three tasks by 45.03\% and 55.05\%, respectively.
+\end{abstract}
+
+\section{Introduction}
+When a toy appears to pass through a wall, infants tend to bang it against a surface. When it appears to hover in midair, their exploration shifts toward dropping it \citep{stahl}. In a separate experiment, revealing an opening in the wall removed the extra exploration \citep{perez}. These observations suggest a design principle for a world model. \emph{The nature of a surprise should guide the next experiment.}
+
+Consider a simulated actuator driven by two currents. A learner predicts its response from the last three commands. Repeated errors lead it to construct a rival rule that carries one number forward. To distinguish them, the learner chooses two different histories that end in exactly the same commands. The old rule predicts identical final readings. The rival predicts a gap of 1.828. The observed gap is 1.702 (Figure~\ref{fig:case}).
+
+What should the learner remember about this experiment? Saving the two readings would help if those commands recurred. Saving the rule that produced the gap lets the learner predict the effect of a history it has never seen. It can even use the rule when a new instrument changes every measurement.
+
+The distinction is testable. We can replay the same new task twice, once with the old rule and once with the correction. If the new rule encodes the physics that produced the surprise, its benefit should survive a change of sensor coordinates.
+
+\paragraph{Beyond JEPA.}
+A joint-embedding predictive architecture learns to predict a target representation from context \citep{ijepa}. Action-conditioned models can use latent predictions to plan toward a goal \citep{vjepa2}. CradleWM uses the consequences of imagined actions to choose a physical test of its own transition rule. The outcome can change the computation that defines its state.
+
+\paragraph{Our contribution.}
+We develop a learning architecture in which the same executable hypothesis determines which histories to compare and what the learner can carry to a new instrument. This makes the learning process open to three direct tests.
+
+\emph{What did the learner discover?} We compare the state with a physical quantity hidden from the learner. We then exchange states between histories while preserving their distribution.
+
+\emph{What traveled?} We give two copies of the learner identical new observations. Only one receives the corrected update. Both can build a new local model.
+
+\emph{What did the experiment contribute?} We hold the competing rules fixed and change how the learner chooses its actions. This separates the effect of selecting actions from the effect of retaining the corrected rule.

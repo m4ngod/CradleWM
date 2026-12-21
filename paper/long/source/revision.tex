@@ -1,0 +1,64 @@
+\section{How the incumbent was built}
+\label{sec:revision}
+The diagnostic tests in Appendix~\ref{sec:pair} assume that an experiment can isolate the suspected fault. We now study a harder observation problem. The learner receives a single noisy response contrast for an entire command history. It sees neither the local responses nor a label for the fault.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{revision.pdf}
+\caption{One encounter with the program learner. The first 48 measurements serve both diagnosis and fitting. The 16 review outcomes are hidden until candidate predictions are fixed. Review can leave the previous prediction in place. Forecast evaluation and six-decision control use separate object draws.}
+\label{fig:revision}
+\end{figure*}
+
+\subsection{From individual programs to a library}
+Let $X\in[-1,1]^{8\times 3}$ be a history. One paid experiment returns $y=d(X)+\eta$ in mm, where $d$ is the expected change from a calibrated reference and $\eta\sim\mathcal N(0,2\sigma^2)$ with $\sigma=0.35$ mm. The simulator provides the contrast directly. The learner selects 48 distinct histories from 192, starting with eight common probes. It can choose further histories by coverage, forecast disagreement and uncertainty (Appendix~\ref{app:edits}).
+
+We start with a bank of dynamical models that includes low-dimensional state transitions. To extend it, we search over four generations of expressions. Each generation transforms a command stream or combines two streams. Residuals from the existing predictor help determine which expressions survive. A sparse readout converts the surviving expressions into response predictions.
+
+We retain programs that won on earlier objects. To compare them across different channel assignments, we evaluate them on the same 192 unlabelled histories under all six permutations of three channels. Repeated responses up to an affine transformation define candidate operations. From 71 adopted programs, six templates recur at least twice, giving 30 distinct calls. The library uses 8,448 previously measured contrasts. A new object can compose calls, transform an argument or use an existing forecast. We call the resulting incumbent \emph{Program}. Appendix~\ref{app:precursors} separates expression search from program reuse.
+
+\subsection{When to look for another operation}
+Fit the old candidates on the first 36 observations. For the next 12, let $E$ be the smallest root mean squared error (RMSE) among their forecasts and zero. Trigger a search if
+\[
+ E>\max\{1.75\sqrt{2}\sigma,\ 0.15\,{\rm RMS}(y_{37:48})\}.
+\]
+This screen asks whether even the best candidate misses appreciable variation. The 12 observations come from the acquisition sequence. We use them again when refitting on all 48. For 24 fitting contrasts the corresponding split is 18 and six. A separate set of 16 observations decides adoption.
+
+\subsection{A function inside a program}
+At a candidate location $s$, trace the input $z_{st}(X)$ to an operation and the weight $w_{st}(X)$ with which its output contributes to the result. The \emph{Curve} model fits
+\begin{equation}
+ \widehat d_s(X)=b+\sum_{t=1}^8 w_{st}(X)\,g(z_{st}(X)).
+ \label{eq:edit}
+\end{equation}
+For example, a transducer may first multiply two channels, apply a nonlinear response to each product and then average over time. Here $z_{st}=X_{t1}X_{t2}$ and $w_{st}=1/8$. Applying $g$ to the average product places the nonlinearity at a different point in the computation.
+
+Tracing the stored programs and adding elementary combinations of the three channels yields 219 distinct candidate locations under a numerical equivalence check. For a given location write $g(u)=\phi(u)^\top\beta$, with a constant, a linear term and Gaussian basis functions. Row $i$ of the regression design is
+\[
+ A_{i:}=\sum_t w_{st}(X_i)\,\phi(z_{st}(X_i))^\top .
+\]
+Ridge regression fits $\beta$ directly from aggregate readings. We rank locations and basis widths by conditional leave-one-out error. Each candidate uses the same data to construct its design, so we use this score for search and reserve adoption for new observations.
+
+\paragraph{Which part of a function can travel?}
+Let $M=[\mathbf{1},A]$ be the source design and $N$ the design at a proposed destination with the same basis and a fixed calibration. In the noiseless linear model, all coefficients that give the same source predictions give the same destination predictions exactly when
+\begin{equation}
+ \ker M\subseteq\ker N .
+ \label{eq:transfer}
+\end{equation}
+Indeed, two source-compatible parameter vectors differ by an element of $\ker M$. Their destination predictions agree if and only if $N$ annihilates that difference. For a mean, adding a constant to $g$ and subtracting it from $b$ leaves the response unchanged. If the new weights sum to a quantity that varies by history, the same change becomes observable. We therefore allow a new gain, a local level and an intercept when testing a frozen function. Equation~\eqref{eq:transfer} applies to a fixed basis and calibration. The experiment below selects a location and recalibrates on target observations. We measure transfer empirically.
+
+\subsection{Learning which signals to read}
+The curve can fail even at the right location. If a brake responds to motion along an unknown direction, changing the response to a single coordinate leaves out the other force. If the brake stores a decaying history, fitting an instantaneous function can lose the order of the inputs.
+
+After inspecting these failures, we added two candidate families. The spatial candidate learns a unit vector $q\in\R^3$ and uses $z_t=U_t^\top q$ in Eq.~\eqref{eq:edit}, where $U$ is the command sequence, its increments or its running sum. The temporal candidate selects channel $j$ and learns a unit vector $a\in\R^8$, predicting
+\[
+ b+g\!\left(\sqrt{3}\sum_{t=1}^8 a_tX_{tj}\right).
+\]
+Only the candidate with lower fitted risk advances to review. The learner has no mechanism label. We call this procedure with both candidate families the \emph{Full} model.
+
+\subsection{The incumbent sets the standard}
+All contenders commit to predictions on the same 16 review inputs before seeing their noisy outcomes $y$. Let $p$ be a proposal and $b$ the current prediction vector. Adoption requires
+\begin{align*}
+ p^\top y &> 3.5\sqrt{2}\sigma\,\|p\|_2,\\
+ \|y-p\|^2 &<0.8\min\{\|y\|^2,\|y-b\|^2\},\\
+ \sum_i G_i &>\max_i G_i,\quad G_i=|y_i-b_i|-|y_i-p_i|.
+\end{align*}
+The last condition requires a net absolute-error gain even after removing the largest win. Starting from Program, we review Curve and then the selected input change. They share the same review vector. These thresholds govern selection. The subsequent evaluation uses 256 untouched histories per object.

@@ -1,0 +1,121 @@
+\section{Sequential experiments and intervention tests}
+\label{app:streamdesign}
+\subsection{Design and units of analysis}
+We used five successive, internally frozen evaluations. In each round we fixed the learner and comparison plan before four separate AI design sessions wrote the new simulators. Designers received the physical domain, measurement contract, intervention classes, scale and stability constraints. They had no access to the learning code or scores. Earlier families became available for development in subsequent rounds. Local manifests check file identity and do not certify an independent timestamp. Each estimate applies to the four designs tested in that round.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Where each result applies. Each family contributes eight streams. Measurement counts include four resets. A path contains eight measured steps. The main test windows give equal weight to encounters within a stream.}
+\label{tab:protocol20}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.285\linewidth}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}@{}}
+\toprule
+Study & Simulated families & Data per encounter & Main test window\\
+\midrule
+16 & Mechanics, fluids, circuits, optics & 12 paths, 100 vectors & Nine encounters, mixed predictor families\\
+17 & Conveyors, heat exchange, motors, acoustics & 12 paths, 100 vectors & Nine encounters, last three for memory policy\\
+18 & Cranes, hydraulics, optics, power conversion & Two initial devices at 12 paths, then 1--12 & Nine subsequent encounters, fixed and adaptive budgets\\
+19 & Torsion, gas sorption, magnetism, watercraft & 1--12 paths from the first encounter & All eleven, last nine for the separate three-path policy\\
+20 & Mechanics, heat exchange, circuits, hydraulics & Four initial devices at 12 paths, then 3 or 6 & Two hybrids and three nonhybrids reported separately\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Observation and prediction.}
+A stream starts with empty memory. A call to the learner signals the encounter boundary. Each trajectory resets to the current preparation. Independent Gaussian noise with standard deviation 0.06 corrupts each scalar at acquisition. An input has two components in $[-1,1]$. The learner has access to neither intervention labels nor simulator state. It commits predictions before the evaluator scores the clean endpoints. There are 128 test paths per visit and horizon in Studies 16--19 and 512 in Study 20. We average absolute errors in simulator units without rescaling each family. Repeated policies and new test inputs preserve the same underlying systems. Tables~\ref{tab:paired1617} and~\ref{tab:paired1820} give all 57 planned comparisons with within-study multiplicity correction.
+
+\paragraph{Streams.}
+In 16 and 17, two devices A and B precede three separate changes to A's initial condition, sensor and dynamics, their joint change, a difficult new system, a return of A or B, and a hybrid of A's response with B's drive. The initial and sensor interventions preserve the original reset reading. In 18 and 19, the single changes are shuffled. After the joint change come a challenging system C and a distractor. A return, a hybrid and a relative of C follow in randomized order. Study 20 uses a separate design (Appendix~\ref{app:interface20}).
+
+\paragraph{Comparability.}
+A method evaluated on the actions bought by another shares its observations and noise. Independently rolling policies can change both their measurements and the memory they build. A conditional replay changes a decision from a common history without writing it back. A comparison against a supplied source uses information reserved for scoring. We distinguish these cases throughout. Matching observations places no equality constraint on parameter count, training schedule, search effort or persistent bytes.
+
+\paragraph{Case-level success.}
+For a proposed forecast of error $e$ and a set of reference errors $\mathcal B$, we require
+\[
+  e\leq\min_{b\in\mathcal B}\min(0.90b,b-0.05).
+\]
+This is an effect-size filter applied to individual visits. We separately check which earlier records were actually used, including whether a sensor edit changed the specified channel. A stream-level interval summarizes a different quantity, the mean paired effect over all eligible visits, including decisions that leave the forecast unchanged. Identical predictions can therefore count as a tie in a table and fail the case-level test.
+
+\clearpage
+\subsection{Making the same computation available for revision}
+\paragraph{Multiple families (16).}
+Six uniform paths precede three paths chosen from 48 by disagreement, then three reserved paths. The initial controller can retain a direct-state fit, a predictive-state fit, lag and input subspaces, validated edits and response tables. A poor validation fit triggers a residual expression search. A separate controller with local transfers disabled still learns new programs. Its performance coincided with retrieval-or-refitting on 286 of 288 visits. The two comparisons therefore carry nearly the same information. Replacing selected actions with uniform draws gave MAE 0.4063 against 0.2667 for system identification at eight steps. Exact early retrieval on returns was 29/32, falling to 22/32 after full selection. The learner chose the correct hybrid direction twice, with one strict win and none on uniform replay.
+
+\paragraph{Common recurrence (17).}
+Each predictor has two history delays and a leaky register per channel. Initial registers can change without changing the recurrence. A sensor edit changes a single row. A law edit replaces the temporal map, including its residual program and the input coupling, while preserving the input transform, initial registers and sensor. A cross-device candidate can reuse a temporal rule and drive basis and refit their coupling. The temporal rule can itself read actions. The three initial calibration paths recur across encounters. Three fresh random paths precede three selected and three further random paths. Three-fold validation holds out complete paths before refitting. The earlier learner sees these same data.
+
+Residuals determine projections, thresholds, products and nested subtrees. Of 288 deployments, 86 used a program. Removing numerical constants when comparing structures left 33 first occurrences, 12 of which cleared the gain thresholds against both disabling synthesis on that visit and disabling it for the entire stream. The eight-step benefit was concentrated in the motor family. Deleting every program without refitting crossed the loss threshold in 63 of the 86 deployments. Deleting the last tree alone did so in 15. During long rollouts the bound on internal values was active for 129 of 5,898,240 scalars.
+
+\paragraph{Retention.}
+The bank holds five complete models with calibration records and provenance. Its priority combines past validation savings on removing the proposals citing a record with separation between calibration responses. The value rule recovered 29 of 32 exact returns. First-in first-out, least recently used and diversity alone recovered 0, 15 and 20. Their mean forecast errors over the last three visits were close (Table~\ref{tab:paired1617}). Among 96 local changes, 16 initial, 31 sensor and 12 law edits cleared both margins over the old source. Only two sensor edits also beat refitting by those margins. Correct hybrid direction occurred in five cases with no strict gain. Neither 16 nor 17 achieved a qualifying joint repair.
+
+\paragraph{Matched controls.}
+The classical learner selects among 44 finite impulse response (FIR), autoregressive with exogenous inputs (ARX) and kernel ARX candidates by trajectory folds, with and without historical models. The three neural controls are local adaptations to five-vector trajectories. No visual checkpoint supplies features. The vector JEPA uses a 12-dimensional embedding, an exponential moving average target with retention 0.97, a 32-dimensional recurrent predictor and a variance penalty. It learns from suffixes after zero, two or five observed steps. Among checkpoints through 160 AdamW updates, three reserved paths select a predictor via a linear ridge readout. Only the readout is refit on all twelve paths. Testing always starts from reset.
+
+The VCD adaptation uses five latent coordinates with independent ten-unit recurrent mechanisms, a shared graph and local binary intervention masks. It fits the nominal regime for 128 updates, then uses 24 joint and 84 local steps per later visit. COMET assigns each probe to a slot. Five competing residual networks learn on ordered slot pairs, with 98 competition steps after initial warm-up and 64 composition steps. Each learner retains its own history. Study 17 reused the implementations with the new observations. Study 16 included these neural comparisons in its planned family. Study 17 recorded them descriptively.
+
+\clearpage
+\subsection{Budget, program induction and active testing}
+\paragraph{A limited vocabulary (18).}
+Five predictors carry auxiliary two-lag fits and up to three calibration traces. A separate store holds four learned operations. A new conditional operation can hold, write or update a scalar register. The interpreter and operations available to the search are fixed. A new instruction requires at least six paths and sufficient residual error. Novelty compares operator topology, dependencies and input supports to earlier full-data menus in the same stream, ignoring fitted constants. Reuse preserves the operation, though the caller may change.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Study 18, nine visits after support. Local counts are out of 96 single changes and require correct provenance and strict gains over both the unmodified model and a fresh fit. Recall and strict hybrid wins each have 32 opportunities. Cost counts five-vectors per visit.}
+\label{tab:b18}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Policy & Cost & 8-step MAE & Refit & Local & Recall & Hybrid wins\\
+\midrule
+Three repeated &28&.4788&.5974&69&27&0\\
+Three new &28&.4926&.5659&67&14&1\\
+Six &52&.3687&.3878&21&27&0\\
+Adaptive &69.06&.3215&.4726&54&27&0\\
+Twelve &100&.3087&.3048&1&25&0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Three repeated paths yielded 21 successful initial edits, 32 sensor edits and 16 law edits. The learner could form a correctly sourced hybrid on 27 visits but chose one on only two. Disabling the register language leaves the earlier expression grammar available. With three paths this gave 0.4771, close to the full 0.4788. At twelve paths the previous learner led 0.3021 to 0.3087. The post hoc expanded refitting control scored 0.5555 on three new paths.
+
+\paragraph{Stopping with fixed actions (18).}
+The learner checks for a return or evidence of a specific change after one, two or three trials and can stop for predictive accuracy at six. The counts at 1, 2, 3, 6 and 12 were 27, 31, 25, 47 and 158. With a single path the last three steps supply an in-sample score. The policy saved 30.94\% after support and 25.32\% overall. Upper bounds on excess MAE relative to twelve paths were 0.0201 and 0.0372 at the two horizons. The planned criterion required at least 20\% savings at the lower bound and both upper error limits below 0.025. Redistributing the realized observation totals evenly after the experiment yielded 0.3334 and 0.8175, versus 0.3215 and 0.7804 with stopping. The redistribution uses future knowledge of the budget.
+
+\paragraph{Choosing actions as well as duration (19).}
+A common calibration path can identify a return. With evidence of a gain or initial change on three paths the learner may challenge a proposed edit using a fourth. It otherwise checks prediction quality at six and nine and stops by twelve. Among 352 visits, 23, 52, 99, 102 and 76 used one, four, six, nine and twelve paths respectively. This cost 22,648 vectors. Each decision draws a pool of 48 candidate paths and uses at most twelve predictors. For each of action features and deviations from the weighted committee mean, write $H_j=X_j^\top X_j$ for a path Gram matrix and $G$ for the pool mean. The score uses the fractional decrease
+\[
+ 1-\frac{\operatorname{tr}((P+H_j)^{-1}G)}{\operatorname{tr}(P^{-1}G)}
+\]
+for the current precision $P$. The rule normalizes and saturates the gains, gives disagreement less than 40\% weight and updates the two precisions after each choice. No hypothetical reading enters the fit.
+
+\clearpage
+\subsection{What the active controller did and what helped}
+\label{app:active19}
+\paragraph{Programs and their use.}
+The controller can grow a graph of up to five recurrent nodes by fitting residuals and exposing earlier nodes to later ones. It can also learn one- or two-dimensional function tables. The four-operation store admits a candidate on validation evidence even when another forecast wins. In contrast to Study 18, the control disabling this language also disables expression trees. It scored 0.1975 against 0.1842 for the active learner. Intact retrieval or refitting scored 0.1825. Of 115 selected structures unseen earlier in the stream, 28 cleared both margins against removing new proposals and against disabling the language throughout. Two also used previous state and suffered a strict loss upon clearing it. Sixteen exact operation reuses yielded no strict win over both omission and refitting. Of 66 correctly sourced local edits that beat the original, five also beat a fresh fit by both margins. All five recalibrated sensors.
+
+\paragraph{Coordination.}
+Nine of 32 streams contained all seven behaviors. These comprised selecting an action different from coverage alone, stopping after an active block, deploying a new program, using a state-reading instruction, correctly editing a component, restoring an exact model and reusing an operation. The stricter intersection requires a targeting win over both matched policies, early stopping, a novel program with verified memory benefit, a strict local win, exact recovery, beneficial reuse and a strict hybrid win. No stream satisfied this intersection. For strong coordination we also required a strict within-visit chain in at least two families, the corresponding stream intersection in at least two families, and both targeting and stopping criteria. The controller did not meet these conditions.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Two decisions retained for examination after inspecting Study 19. We fixed the acquired histories and drew 4,096 new paths for each visit. Removing connections preserves node memory. Clearing memory intervenes only on the attached program. The base recurrence remains.}
+\label{tab:a19}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Stream and visit & CWM & Random & Coverage & Remove class & Cut links & Clear memory\\
+\midrule
+Magnetic c1, sixth &.1605&.2181&.1982&.1982&.1605&.1605\\
+Torsion a0, tenth &.4424&.5930&.6232&.5159&.6619&.6970\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In c1, refitting led at three paths, an old law was revised after six and a new tree won at nine. The expanded test left advantages of about 0.038 against coverage and removal of the winning class. In a0 the two connections in a five-node graph mattered. Reacquiring experience twelve times yielded no repeat of the novel memory benefit on this visit. A fresh fit had the same prediction in both original examples. 
+
+\paragraph{Capacity.}
+The active learner retrieved all 21 returns whose original predictor remained available. All eleven misses involved an evicted B. In a separate paired trajectory experiment we reversed the returning device and changed the sampling seeds. Five extra slots for retrieval alone increased exact returns from 20 to 32. The cost of returns fell from 1,056 to 384 vectors, and total cost from 22,648 to 22,072. Mean storage rose from 40.3 to 47.4 KiB, with increases of 0.00061 and 0.00042 in error. On a four-stream historical regression with 41 encounters each, active MAE was 0.2897, versus 0.3256 for fresh fits and 0.2831 for system identification. This regression translated older devices to the new control and reading format, changing their measurement budgets. In a pottery task, two histories differed in whether a decoration had been applied before firing. In none of the four instances did it predict both outcomes correctly.
+
+\paragraph{History and discovery.}
+Of 29 correctly located initial changes, two beat refitting at eight steps and 28 at 32 in the expanded test. Only two passed the strict long-horizon comparisons. In Studies 16--19 the difficult-device criterion required every member of a finite prior menu to miss a threshold of 0.20 times the centered response RMS, with scale floored at 0.1. The selected new structure had to beat the best old candidate strictly and cross the threshold. None of the 32 challenges in each primary challenge arm qualified as discoveries. In Study 18 at full budget, even hindsight selection improved on the old menu only seven times, without crossing the threshold.

@@ -1,0 +1,87 @@
+\clearpage
+\subsection{Independent effects of storage, experimental choice and model class}
+\label{app:gates24}
+\begin{table}[!ht]
+\centering\small
+\caption{Study 24. Each row contains 24 acquisitions. Fail counts sources where every initial option missed $L$. Write counts accepted graphs. Correct requires both source gain margins. Discover includes the initial menu and state interventions. Trace counts accepted graphs recovering the reference variable. Audit adds the previous project menu to discovery. The last three columns concern the remapped instrument $R$. Strict includes the two interventions and forced fresh induction.}
+\label{tab:gates24}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{6}{c}{Source $S$} &\multicolumn{3}{c}{Later instrument $R$}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-10}
+Family &Fail& Write& Correct& Discover& Trace & Audit& Reuse& Loop& Strict\\
+\midrule
+Dispenser &20&4&2&1&0&0&2&1&0\\
+Harvester &3&9&0&0&2&0&4&0&0\\
+Magnetic &24&24&24&24&24&2&24&24&22\\
+\midrule
+Total &47&37&26&25&26&2&30&25&22\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Every initial winner triggered the search on noisy validation paths. Only 47 acquisitions required a new predictor under the clean accuracy criterion. This difference is especially pronounced on the energy harvester. Of its 24 acquisitions, 21 already had an adequate model in the initial menu. Two accepted graphs closely tracked the energy reserve. Neither beat the prior by the required margins. On the dispenser, one graph passed the internal discovery test but failed to recover the grain level. Table~\ref{tab:gates24} separates the predictive and physical criteria.
+
+\begin{table}[!ht]
+\centering\small
+\caption{All eight planned contrasts. Each comparison uses the same 24 settings, averaging three acquisitions before resampling. Differences are CradleWM minus the indicated control. The last three rows average $S,R,D$ equally. The interval excludes zero for the comparison with identification, which also required a favorable direction in each family.}
+\label{tab:effects24}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}llrrrrrl@{}}
+\toprule
+Task & Control & CWM & Control MAE & Difference & Lower & Upper & Pass\\
+\midrule
+$R$ & Previous record & .15183 & .20471 & $-.05288$ & $-.06905$ & $-.03995$ & Yes\\
+$R$ & No record & .15183 & .20471 & $-.05288$ & $-.06905$ & $-.03995$ & Yes\\
+$R$ & Random query & .15183 & .16211 & $-.01028$ & $-.02623$ & $.00162$ & No\\
+$R$ & Coverage query & .15183 & .15595 & $-.00412$ & $-.01217$ & $.00325$ & No\\
+$D$ & Previous record & .16377 & .17079 & $-.00702$ & $-.01529$ & $.00013$ & No\\
+\midrule
+$S,R,D$ & Vector JEPA & .13949 & .25374 & $-.11426$ & $-.12678$ & $-.10228$ & Yes\\
+$S,R,D$ & COMET adaptation & .13949 & .31029 & $-.17080$ & $-.18239$ & $-.15859$ & Yes\\
+$S,R,D$ & Identification & .13949 & .17028 & $-.03079$ & $-.03702$ & $-.02494$ & No\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+We drew 30,000 paired bootstrap samples within the three fixed families, with percentile tails $0.025/8$. Pre-correction and no-record controls coincide because each original feature map is already available locally with no reuse penalty. These two rows measure one contrast in this design. The magnetic devices supplied 92.06\% of the pooled reduction at $R$. With random and coverage queries the learner wrote 29 and 32 graphs, respectively. Automatically recording every proposal gave MAE 0.15022 at $R$. The previous-record comparison isolates the effect of the corrected memory. The random, coverage and automatic-write controls test whether the active policy selects better records.
+
+At $D$, 17 visits used the new graph. Three completed the loop, all magnetic, and one harvester transfer made prediction substantially worse. At $X$, three visits used the graph and one suffered a substantial loss. Neither $D$ nor $X$ had a strict reuse. The primary resource criterion required strict reuse at $D$ with a successful source audit and trace recovery on three consecutive acquisitions of one setting.
+\clearpage
+\subsection{Comparing frozen predictors on identical trajectories}
+\label{app:competition24}
+Each learner receives the same fourteen source trajectories and three trajectories on each subsequent task. CradleWM selects the last two source paths. At each destination the competing learners can select a fresh local model, the frozen source predictor or an affine or quadratic map of its predictions. The JEPA learner can also fit a new linear map of the predicted representation. We select among fits by holding out whole paths and refit the chosen configuration on all the available paths. We report errors for each role separately, including the foreign test $X$ outside the primary average.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Terminal MAE at two horizons. The first four rows average all families for each role. The next three rows average the three primary tasks within each family. ID selects from 44 identification models. Neural learners are task-trained vector adaptations.}
+\label{tab:frozen24}
+\begin{tabular*}{.985\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ &\multicolumn{4}{c}{Eight steps}&\multicolumn{4}{c}{32 steps}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Evaluation & CWM & JEPA & COMET & ID & CWM & JEPA & COMET & ID\\
+\midrule
+Source $S$ & .1029&.2803&.3319&.1523&.1111&.2893&.3378&.1580\\
+Remapped $R$ & .1518&.2596&.3087&.1923&.1647&.2692&.3171&.2014\\
+Changed $D$ & .1638&.2213&.2902&.1662&.1951&.2253&.2890&.1685\\
+Foreign $X$ & .1960&.2937&.3524&.2285&.2130&.3003&.3615&.2357\\
+\midrule
+Dispenser &.1570&.2315&.2947&.1630&.1923&.2379&.2991&.1687\\
+Harvester &.1596&.2252&.2917&.1557&.1636&.2290&.2893&.1563\\
+Magnetic &.1019&.3046&.3445&.1922&.1150&.3168&.3554&.2030\\
+\midrule
+Primary mean &.1395&.2537&.3103&.1703&.1570&.2613&.3146&.1760\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Vector JEPA.}
+The encoder combines an isometric lift with a learned nonlinear residual. A 32-dimensional recurrent predictor uses actions and the visible prefix of sensor embeddings. The target encoder follows a moving average. The loss combines prediction of masked embeddings, agreement across masks and a variance floor. We choose among six training durations from zero to 160 updates. A ridge probe maps predicted embeddings to readings without updating the encoder.
+
+\paragraph{COMET adaptation.}
+Each of five experts predicts a scalar increment from a recipient channel and a context channel. Expert competition follows a warm-up. Five additional networks learn the winning assignments while the experts are fixed. At test time the model assigns experts using its own forecast history and the commands. The five slots here are scalar measurements, in place of visual objects.
+
+\paragraph{Classical identification.}
+We fit six finite impulse response models, 32 autoregressive models with exogenous commands and six kernel autoregressions. Lag order, polynomial features, regularization and kernel width vary. The accompanying implementation gives the tuning grids and adaptation rules. Training costs vary. These tests compare predictors under one common data collection policy. Each method could obtain different data if allowed to choose the source experiments for itself.
+
+The 24 setting-level primary means all favored CradleWM over each neural adaptation. Sixteen favored it over identification. In the harvester family, the $D$ comparison favored identification by 0.02956 at eight steps. This difference reversed the sign of that family's three-task mean. The planned test for an advantage in every family therefore passed against the two neural adaptations only.

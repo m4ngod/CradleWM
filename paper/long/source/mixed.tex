@@ -1,0 +1,53 @@
+\subsection{Which component changed?}
+\label{sec:mixed}
+\paragraph{Mixed-device experiment (15H).}
+For each of 16 parameter groups we fit one bank of 12 simulated devices. Four expose independent state directions through redundant probes, four expose one scalar through five probes, and four provide components for new machines. Eight sources return unchanged and with three separate interventions each. We add eight new machines. Each of these 40 encounters starts with the same immutable bank. We had seen each mechanism family during development. Parameter settings were held out.
+
+The test uses 256 new action sequences per encounter and horizon. We report mean absolute error (MAE) over all five noiseless terminal outputs in simulator units. No observations arrive during prediction. We resample 16 intact groups 20,000 times and correct the four planned comparisons jointly. Both the memory and target-only methods use the same 48 noisy target measurements. The former also uses 2,304 prior measurements per bank and searches more candidates.
+
+\begin{table}[t]
+\centering\small
+\caption{Single changes in 15H. Each row has 128 cases. Located requires the correct source and component, including the probe index. Source adds the improvement margin over the unmodified source. Both also requires that margin over learning from scratch, a retrospective test.}
+\label{tab:15local}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Change & Located & Source & Both\\
+\midrule
+Dynamics & 122 & 115 & 7\\
+Initial state & 93 & 93 & 76\\
+Sensor & 124 & 124 & 103\\
+\midrule
+Total & 339 & 332 & 186\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Two standards for success.}
+A repair must select the correct source and edit, retain the other two components exactly and reduce eight-step error by at least 10\% and 0.05 relative to the source in that representation. Rebuilding never counts as a repair. We also ask whether the same forecast clears both margins against a fresh fit. This distinction changes the interpretation of dynamics edits (Table~\ref{tab:15local}). Of 128 changes in dynamics, 115 passed the source test and only seven passed both. Mean MAE was 0.428 against 0.422 from scratch. A sensor edit often leaves an entire useful trajectory intact. There, the corresponding errors were 0.220 and 0.459.
+
+\begin{table}[t]
+\centering\small
+\caption{Eight-step forecasts in 15H. Fresh selects between two source-free fits. Lag is an additional regression with an intercept for each duration. The last three rows isolate the hidden-state family and its unfamiliar counterparts.}
+\label{tab:15mae}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Cases & $n$ & CWM & Fresh & Lag\\
+\midrule
+All encounters &640&.331&.579&.543\\
+Single changes &384&.327&.661&.513\\
+\midrule
+Hidden start &64&.243&1.735&.278\\
+New dynamics &64&.268&.265&.209\\
+New machines &64&.344&.332&.255\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{A hidden initial condition.}
+All five probes in the hidden-state family read zero at reset, even after recalibration. The learner correctly repaired 64 of 64 changes in the hidden start, compared with 29 of 64 in the other family. In the latter, it chose to rebuild on the remaining 35. The simulator makes the hidden perturbation visible at step eight. The fresh linear history model assumes a zero initial condition, so we added a regression on lagged actions with a separate offset for each duration. This control narrowed the gap from 1.492 to 0.035 on hidden starts and won on changed dynamics in that family (Table~\ref{tab:15mae}).
+
+\paragraph{Which branch won?}
+All 256 encounters from the redundant-projection systems selected the direct model. All 256 encounters from the scalar hidden-state systems selected a history model. These are selections from two supplied families. The learner was free to switch families and had no family label. The sharp split reflects the different observation structures of the simulators.
+
+\paragraph{The cost of favoring repair.}
+Across all 640 encounters, memory reduced eight-step MAE relative to fitting from scratch by 0.248 [0.236, 0.261]. The controller retained 120 of 128 unchanged devices and rebuilt 113 of 128 new ones. Raising the reconstruction penalty increased qualifying repairs from 255 to 332, a gain of 20.1 percentage points [17.7, 22.4]. Overall error changed by $+0.0013$ [$-0.0021$, 0.0048]. On new machines it rose by 0.0076 [0.0002, 0.0176]. More frequent repair came at a measurable cost when the bank lacked the right machine.

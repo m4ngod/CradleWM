@@ -1,0 +1,36 @@
+\subsection{Study sequence and measurement contract}
+\label{app:15design}
+We use 15A--15H to distinguish the successive studies from appendix letters. All are internal simulations. We recorded local hashes for the first learner and plan before separate AI sessions constructed the first device and component suites. The designers received the action and observation format, broad intervention types, scale and stability constraints. For 15E and 15G we fixed the respective revised learner before another session supplied new families. The hidden-state designer was explicitly asked for stable low-order systems with a common reset reading and a detectable later effect. Evaluation scripts implement the plans. Local hashes check file integrity and do not establish independent review or external preregistration.
+
+\begin{table}[h]
+\centering\small
+\caption{Development sequence. Each study uses 16 parameter groups. A new parameter draw from a revealed family tests a revision under that family. A new family tests a previously fixed learner under a new mechanism.}
+\label{tab:15series}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\toprule
+Study&Source information&Question and design\\
+\midrule
+15A&One known source&Four new devices. Which single part changes, and can edits recombine?\\
+15B&Paired donor&Four new component families. Can a learned univariate table transfer?\\
+15C&One known source&New 15A draws. Do revised transitions improve long rollouts?\\
+15D&Unlabelled operation pool&New 15B draws. Add a two-input table and test alternative wiring.\\
+15E&Unlabelled operation pool&Four new families with a shared actuator function or mechanism.\\
+15F&Eight sources&New 15A and 15E draws. Choose a parent or build a fresh model.\\
+15G&Four sources&Four new linear systems with hidden motion. Add a history realization.\\
+15H&Twelve sources&New draws from 15A, 15E and 15G. Compare reconstruction penalties.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Inputs.}
+Each query begins from the device's fixed initial condition. Each of five terminal readings receives independent Gaussian noise with standard deviation 0.06. A source consumes 960 scalars and a target 240. Four reset queries are followed by 84 or 16 pairs of related queries, respectively. Each pair measures a random prefix of length one to eight and its extension by one action. The remaining 20 or 12 readings validate forecasts at lengths drawn in sequence from $1,2,3,4,6,8$. Controls have independent uniform coordinates in $[-1,1]$. In 15H the sampling schedule is shared by all candidate models. The final test averages absolute residuals over five channels and 256 fresh histories at each of lengths eight and 32. It supplies no intermediate observations or simulator states. Errors are in simulator units throughout this appendix.
+
+\paragraph{Construction of a mixed bank.}
+The first four sources model spin, heat transport through a thermal diode, a shuttle and competitive adsorption. In this family the physical state has redundant affine projections. A recalibrated probe retains its reading at the original reset. Another four sources supply the components of Table~\ref{tab:15ops}. Four more simulate a damped flexure, thermal contact, a mixing cascade and a beam with two modes. In the latter family every sensor observes the same scalar with a different gain. The simulator changes a transition matrix, injects an invisible initial condition, or changes one sensor gain. The hidden perturbation is scaled to affect the output at step eight. The evaluator subtracts the fixed reset offset from all measurements of these systems, including unfamiliar examples, before adding noise.
+
+\paragraph{Independence of encounters.}
+For each bank, 32 targets come from eight sources with four conditions each. Four additional targets share a component with a donor and four are unfamiliar linear systems. All 40 read the same stored bank without writing to it. The eight-source study 15F used the first two groups of sources only. Table~\ref{tab:15series} separates these tests from the subsequent offline assembly exercise.
+
+\paragraph{Data and implementation.}
+The first two suites used parameter groups 0--15. Studies 15C and 15D reused their respective generator families with groups 16--31. The final study draws groups 48--63 for the direct devices and component donors, 16--31 for the returning linear systems and 32--47 for unfamiliar linear systems. The simulation uses random integer seeds for the learner's probes. Task indices remain in the scorer. The callable interface returns an open-loop predictor, a decision record and identifiers for each component. The replay compares the stored values of selected components with their recorded sources. We reproduced the 39 result files for 15A--15H and the 15F replay with a second process count.

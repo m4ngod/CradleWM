@@ -1,0 +1,61 @@
+\section{Separating component reuse from connection fitting}
+\label{app:attribution}
+\subsection{A factorial replay on the original devices}
+The original comparison in Table~\ref{tab:hybrid20} measures the incremental value of opening the pair menu within the final controller. We reconstructed the candidates and validation scores at all 288 visits. At each target we held the preceding history fixed and replayed selection under four menus. The common starting point removes earlier combinations and applies the Study 20 selection rule to the remaining legacy candidates. This step already changes the Study 19 result. No counterfactual decision changes the next visit.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Retrospective factorial replay. The first row gives the original controller for orientation. Targets include two hybrids and three other devices in each of 32 streams. The last two columns concern hybrids alone.}\label{tab:factorial23}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Eight-step MAE} & \multicolumn{2}{c}{Pairs chosen}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Candidate set & Hybrids (64)& Other (96)& All (160)& Any & Correct\\
+\midrule
+Study 19 controller & .25652 & .20837 & .22763 & \multicolumn{2}{c}{Different menu}\\
+Common legacy set & .25049 & .20839 & .22523 & 0&0\\
+Add single sources & .18642 & .17346 & .17864 & 0&0\\
+Add pairs only & .16641 & .19387 & .18288 & 59&44\\
+Add both & .17390 & .17416 & .17406 & 38&30\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The fraction $({.25652}-.18642)/({.25652}-.17390)$ is 84.85\% using unrounded errors. Changing the entry order changes the marginal reduction from pairs by 0.07157 [0.05934, 0.08359], an exploratory 95\% interval from 20,000 stratified stream resamples. Averaging the two orders assigns reductions of 0.04830 to pairs and 0.02829 to single sources relative to the common menu. These are conditional summaries of competing options. With single sources added last, hybrid MAE rose by 0.00750, while pair use on other targets fell from 32 to seven of 96. The combined menu gave the lowest error across all 160 visits.
+
+A stored response with generic action features accounted for 57 of the 64 no-pair decisions. Making just that group available gave 0.18705. Restricting the outer search to the at most five records retained by the old controller still reduced hybrid MAE from 0.19507 to 0.18739 when pairs were enabled. Matching record identities leaves computation and storage size unmatched.
+
+\input{gain20}
+\clearpage
+\subsection{Testing the same learner in three nonmechanical families}
+\label{app:bridgefresh}
+We retained the Study 20 controller, measurement schedule, selection penalties and strict event definition. Separate internal designers supplied an optical resonator, ionic storage system and electrical transmission line. Each family has 16 parameter settings. Four sources receive 12 paths each and five targets receive three each. We kept device order and settings constant across two acquisitions and regenerated learning paths, noise and 512 evaluation paths per horizon. The two hybrids per setting yield 96 distinct targets and 192 measured hybrid visits. All forecasts from both acquisitions were committed before clean scoring.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Component recovery and strict success. Correct requires both physical sources in the right order. The last column counts the intersection of strict successes by device, including its hybrid role. Each acquisition contributes 32 hybrids per family.}
+\label{tab:repeatnew}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{First acquisition}&\multicolumn{3}{c}{Reacquisition}&\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Family & Used & Correct & Strict & Used & Correct & Strict & Both\\
+\midrule
+Optical & 21 & 18 & 2 & 19 & 17 & 1 & 1\\
+Ionic & 25 & 22 & 1 & 19 & 17 & 1 & 0\\
+Transmission & 27 & 27 & 7 & 29 & 29 & 6 & 3\\
+\midrule
+All & 73 & 67 & 10 & 67 & 63 & 8 & 4\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The learner used pairs on 8/144 and 10/144 other visits. Both acquisitions thus met the selection targets of at least half the hybrids correctly paired, at most 20\% pairing elsewhere, and strict successes in two or more families. The four recurring hybrids came from three streams. Seventeen of 18 strict successes used the four-parameter fit. Requiring both margins against the free-rewiring menu as an additional retrospective test left nine and seven successes, still with four in common. Removing transmission lines after inspection left mean reductions of 9.93\% against no new pairs and 4.53\% against the menu with free rewiring.
+
+\paragraph{Do the learned input directions matter?}
+We repeated the selection with four predetermined sign changes to nonlinear rows of the learned drive projections, holding the linear part, number of candidates, connection dimension and competition fixed. Averaging errors across variants raised eight-step MAE from 0.1600 to 0.1783 in the new families. In the original three nonmechanical families, the corresponding means over two acquisitions were 0.1935 and 0.1921. This diagnostic changes the learned drive features while keeping the size of the connection search constant.
+
+\paragraph{A limit with correct factors.}
+On the original nonmechanical hybrids the first no-pair error was 0.1993. Given the original physical sources, fitting the connection normally gave 0.2393. We then minimized $\|y-Bm\|_1/n$ on the actual clean test readings, holding the factors and reset fixed. Here $m$ stacks the entries of $M$, and $B$ is the implied design. A feasible fit gives an upper bound. A dual vector with entries bounded in absolute value by one orthogonal to the columns of $B$ gives a lower bound after accounting for numerical residuals. The gaps were below $7\times10^{-8}$. This calculation uses the test answers and is solely a diagnostic.
+
+The best in-sample error was 0.2236 with the original pair and 0.2221 allowing every available record with the same physical parts. Under the latter choice, 27/48 hybrids could not beat no pairing in the first acquisition and 26/48 in the second. The intersection comprised five heat exchangers, ten circuits and six hydraulic systems. Five fitted offsets reduced these counts to three, seven and three. The offsets can also absorb errors in the dynamics. These bounds concern the stored factors on those paths.

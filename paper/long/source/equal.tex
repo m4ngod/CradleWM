@@ -1,0 +1,29 @@
+\paragraph{Equal numbers of candidate locations.}
+\label{app:equal}
+The two restricted sets in Table~\ref{tab:location} differ by 102 positions. To separate the effect of the count from the composition of the search space, we repeated the analysis at a common budget of 63 positions. The baseline consists of all 63 generic positions. For the alternative, consider a uniformly sampled subset of 63 of the 165 positions traced from programs. Both arms keep the same incumbent, alarm, data, four basis sizes per position and one proposal for review. The alternative is an expectation across subsets of a fixed archive.
+
+Rank the $n$ program positions by the conditional fitting score of their best curve, breaking ties by basis configuration and then position. In a uniformly drawn $k$-subset the best available position has rank $r$ with probability
+\[
+  \Pr(R=r)=\frac{\binom{n-r}{k-1}}{\binom{n}{k}},
+  \qquad 1\leq r\leq n-k+1.
+\]
+The subset must include rank $r$, exclude all better ranks and supply $k-1$ worse ranks. For each possible winner we evaluate the same decision against Program. We weight the resulting test losses and recovery indicators by the probabilities above. Each subset sends one frozen proposal to review. This calculation averages performance across libraries, with no averaging of their predictions and no selection by review or test error. We checked the probabilities by enumerating small populations and the shortcut against 96 direct subset fits.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Retrospective count-matched comparison, 128 objects in each domain. Values under random subsets are expectations over all 63-position subsets of the program archive. Positive gain favors the program-derived locations. Intervals resample 32 paired groups, conditional on the archive, and cover both comparisons.}
+\label{tab:equal}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrlrr@{}}
+\toprule
+&\multicolumn{2}{c}{MAE (mm)}&&\multicolumn{2}{c}{Recovery (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+Domain & Generic & Subsets & Gain [95\% interval] & Generic & Subsets\\
+\midrule
+Source &0.269&0.386&$-0.117$ [$-0.128$, $-0.107$]&92.2&82.1\\
+Target &2.219&1.419&$0.800$ [$0.756$, $0.845$]&24.2&49.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired group bootstrap uses 20,000 draws with seed 411203. The target calculations were constructed around earlier families of operations. A random subset can omit relevant contexts, especially when only a few positions expose the required input. Matching the count leaves differences in expression structure, operator history and cost. The result measures which library supplies useful candidates for these tasks.

@@ -1,0 +1,27 @@
+\section{What makes a computation reusable?}
+\label{sec:lineage}
+The component tests began with a simpler question. If a predictor lacks the right response function, where should a learner put the new one? In the earlier scalar experiments an object supplies a single noisy displacement contrast after eight actions. There are no local response labels. A candidate computation predicts
+\[
+  \widehat d(X)=b+\sum_{t=1}^{8}w_{jt}(X)\,g(z_{jt}(X)).
+\]
+The program location $j$ determines which signal the function reads and how the outputs combine. For example, $g$ may act on a product of two inputs before averaging. A curve at the output of the old program cannot distinguish two histories already mapped to the same value.
+
+\paragraph{Location and shape.}
+On 128 paired target devices, fitting an output curve gave 2.484 mm MAE. Fitting an internal curve gave 0.254. Searching the same locations with eight fixed shapes gave 2.012. The location itself mattered. Searching 63 generic locations met the recovery threshold on 31 of 128 targets. The 165 locations traced from earlier programs recovered 127. A separate kernel comparator reached 0.214 mm. Appendices~\ref{sec:revision} and~\ref{sec:findings} give the review rule, the comparison at equal numbers of locations and the transfer conditions.
+
+\paragraph{What can transfer through a change of readout?}
+Write $M$ for a source design matrix and $N$ for a destination design using the same function basis and fixed calibration. All coefficients giving the same source predictions yield identical destination predictions exactly when
+\[
+  \ker M\subseteq\ker N .
+\]
+Indeed, the difference of two source-compatible vectors lies in $\ker M$. If the destination sees this difference, measurements at the source alone cannot determine the new output. For example, adding a constant to a local function and subtracting it from the intercept leaves a mean unchanged. The same alteration can change a weighted sum when the weights do not sum to a constant. This motivates fitting a new calibration when we transfer a fixed function (Appendix~\ref{sec:revision}).
+
+\paragraph{Composing familiar operations.}
+We later fixed a controller before a separate session designed four scalar devices. The controller chose experiments and composed functions up to three layers deep. Across 64 source devices it reached 0.695 mm against 0.764 for an earlier automatic search, 0.771 for serial search and 0.718 for a HOUDINI adaptation. The simultaneous intervals separated the first two comparisons. Only three new compositions beat all five specified controls by both margins, all on thermal devices. When the probe moved, none of the 13 approved multilayer programs survived target selection and review. In a heated support the old formula omitted a newly relevant heater. Extracting its square-and-accumulate operation and changing the inputs rescued that example (Appendix~\ref{app:fourteen}).
+
+\paragraph{Learning a rule and using it.}
+On an earlier prospective suite the HOUDINI adaptation scored 0.756 mm against 0.816 for our graph search. After those mechanisms became known, only four of 128 targets used an induced rule after review. Automatic search scored 0.6492 mm and serial search 0.6485 mm. None cleared the margin against all three controls. In a separate calibration study a library learned from eight demonstrations reduced error on two new apparatuses from 0.582 to 0.487 mm relative to a kernel with access to the same archive. An earlier compiler tied the newer one (Appendix~\ref{app:twelve}).
+
+\paragraph{Why separate the decisions?}
+The automatic and serial searches produced identical forecasts on 123 of the 128 targets. On another benchmark, removing the part of state invisible to the current readout increased next-step error from 0.032 to 0.267 mm (Appendices~\ref{app:eleven} and~\ref{app:thirteen}). These observations motivated two checks in Study 15. We record the computation actually called, and we change the initial state while holding the reset measurement fixed.
+

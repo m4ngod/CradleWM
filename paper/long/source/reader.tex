@@ -1,0 +1,33 @@
+\subsection{Using both sides of an experiment}
+Eight pairs give 16 readings. Their eight differences cancel pair-specific offsets. Even with an unknown global zero point, the readings contain seven further independent directions of variation in the pair means. We retain these directions and weight them by how much the instrument drifts.
+
+
+Stack the $2n$ readings in pair order in $Y$. Let $H$ have orthonormal rows perpendicular to the all-ones vector in $\R^n$. Use the transformation
+\[
+T=\frac{1}{\sqrt{2}}\begin{bmatrix}
+ I_n\otimes [1,-1]\\ H\otimes [1,1]
+\end{bmatrix},\qquad
+z=TY=\begin{bmatrix}d\\m\end{bmatrix}.
+\]
+Here $d$ retains every difference and $m$ records how the pair means vary across trials. Suppose $b_i$ are independent Gaussian offsets of variance $\tau^2$, independent of the history response and the side errors. In the transformed coordinates the noise covariance is
+\[
+ R_\tau=\operatorname{diag}(\sigma^2 I_n,
+                 (\sigma^2+2\tau^2)I_{n-1}).
+\]
+Any fixed global offset disappears. Arbitrary offsets specific to each pair can affect $m$. The difference-only ablation drops the bottom block of $T$ entirely.
+
+\textbf{Value of a level measurement.} Let $U$ be the target contrast. For a fixed jointly Gaussian response model, let $C=\operatorname{Cov}(U,m\mid d)$ and $V=\Var(m\mid d)$ at $\tau=0$, including side noise. Under independent offsets the reduction in conditional mean squared error is
+\begin{equation}
+ C(V+2\tau^2 I)^{-1}C^\top .
+\label{eq:gain}
+\end{equation}
+To see this, remove the conditional means given $d$. The least squares coefficient for the remaining levels is $C(V+2\tau^2 I)^{-1}$. Gaussian conditioning makes the linear projection exact. Diagonalizing $V$ expresses the gain as a sum of terms $c_j^2/(\lambda_j+2\tau^2)$. The formula gives a design criterion for this Gaussian model. Pair means reduce squared error precisely when they predict residual variation after conditioning on the differences. Each direction loses value as the drift variance grows. We test how this criterion translates to absolute error with a mixture of kernels.
+
+\subsection{Predictive alternatives}
+For each representation $r$ let $K_r$ be its Gram matrix on individual support histories and $k_r$ the row of query-to-support covariances for the left history minus that for the right history. For the continuous motion study normalize $K_r$ and $k_r$ by the mean diagonal of the difference block of $TK_rT^\top$. For scale $\alpha$ and drift $\tau$ the conditional prediction is
+\begin{align}
+ S&=\alpha^2 TK_rT^\top+R_\tau,\\
+ \widehat U_{r,\alpha,\tau}&=\alpha^2 k_r T^\top S^{-1}z .
+\end{align}
+We average these values using weights proportional to the candidate prior times
+$|S|^{-1/2}\exp(-z^\top S^{-1}z/2)$. Inputs to the candidate functions are observed commands. In the motion protocol, centering and scaling use the support inputs alone. In the stopping study, the feasible command bank defines the reference measure. As in kernel methods for system identification \citep{pillonetto2010}, each kernel encodes a hypothesis about which histories have similar responses.

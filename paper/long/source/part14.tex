@@ -1,0 +1,55 @@
+\section{A single controller for eight-step instruments}
+\label{app:fourteen}
+\paragraph{Sequence of design decisions.}
+We froze the controller, baseline wrapper and analysis plan locally. A fresh AI session without conversation history was then asked to construct four different physical toy simulators with paired readouts, 16 settings per family, a mix of immediate and history-dependent effects, and typical displacement standard deviation of 1.5--4 mm. The designer received the observation contract, a request for row-wise deterministic functions and tests of shape, scale and repeatability. It was instructed to avoid reading project files. We fixed the resulting functions before simulation. The run and summary scripts implement the earlier plan. No language model supplies actions, predictions or judgments during fitting or scoring. The design is internally sequenced. File hashes alone cannot establish secrecy.
+
+\paragraph{Devices.}
+In Plate, three actuators support a rigid plate with nonlinear springs. The probe reads the height at a point. Thermal integrates squared heater voltages with decay and exchange between two columns carrying a bar. Puck moves when the distance to its anchor exceeds a load-dependent friction radius. Fork composes three successive axis rotations at each step. Its probe measures horizontal displacement. Each target changes the measurement point, projection or tip. The source pairing is provided. The 16 parameter configurations permute deterministic grids. Variation across groups describes those configurations with one set of sampled inputs and measurement noise per setting.
+
+\paragraph{Purchase and prediction.}
+Each entry of each $8\times3$ command array is independently uniform on $[-1,1]$. Use the group, family and role indices after seed 14261220 to initialize NumPy's default generator. Draw 464 histories and 208 potential independent Gaussian noise values with standard deviation $0.35\sqrt2$ mm. The first 192 histories are candidates, followed by 16 for review and 256 for noiseless testing. A committee trains on the first 18 examples and ranks candidate sets on six. Up to six distinct formulas vote. If the mean standard deviation of their forecasts exceeds half the noise standard deviation, the controller acquires the 12 largest disagreements among 156 eligible histories. It reserves histories 37--48 for internal selection. Otherwise it uses the first 48. Both policies have the same review and test arrays.
+
+\paragraph{What a generated expression contains.}
+A stream begins with one input channel. Available transformations are absolute value, square, $\tanh(2x)$, scaled sum and difference, product, delay, first difference, a leaky sum with decay 0.65, cumulative sum, running maximum and writing one stream when another is positive. A disabled write keeps the old value. Intermediate streams are clipped to $[-12,12]$. The search reads terminal values or time averages. Starting with one layer it expands six parents twice, ranking candidates by absolute correlation scores with a sparse fit's residual and the signal, weighted 1 and 0.3. The random control permutes parents instead, with seed 14021. Candidate counts can differ slightly after duplicate removal. A greedy regression path fits 1, 2, 4, 7 or 10 features when available, using standardized columns and ridge penalty 0.9. The 12 internal examples select a proposal by mean squared error plus 0.012 per feature and 0.015 per unit of summed expression depth. All 48 readings refit its weights. The 16 new labels first test the earlier predictor against zero, then the challenger against the surviving forecast. All contestants commit their review predictions before seeing these labels.
+
+\begin{table}[htbp]
+\centering\small
+\caption{All eight prespecified differences in MAE (mm). Negative favors the common controller. We resampled 16 intact groups 20,000 times with seed 140033 and used Bonferroni-adjusted percentile intervals. The descriptive intervals condition on four device families.}
+\label{tab:14all}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Role & Comparison & CWM & Alternative & Difference & Interval\\
+\midrule
+Source & Auto & .69460 & .76434 & $-.06974$ & $[-.11693,-.02652]$\\
+Source & Serial & .69460 & .77120 & $-.07660$ & $[-.12950,-.02963]$\\
+Source & HOUDINI adaptation & .69460 & .71767 & $-.02307$ & $[-.06349,.02259]$\\
+Source & One layer & .69460 & .71573 & $-.02113$ & $[-.05802,.00952]$\\
+Source & Random parents & .69460 & .70042 & $-.00582$ & $[-.04311,.02798]$\\
+Source & Fixed queries & .69460 & .69544 & $-.00084$ & $[-.07616,.07370]$\\
+Target & Cold & .69260 & .69231 & .00029 & $[.00000,.00114]$\\
+Target & Mismatched source & .69260 & .69231 & .00029 & $[.00000,.00114]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Attribution.}
+Active choices changed the sampled histories on 63 of 64 sources. All source competitors except the fixed-query control replayed those selections. Compute and historical priors differed. The accepted source routes were eight pointwise fits, two input combinations, two shallow temporal fits and thirteen multilayer fits. None of 16 zero controls accepted a modification. The other 16 controls applied a last-step linear law with gain 3.5. A strict win requires adoption and a reduction in MAE of at least 10\% and 0.05 mm against the best of Auto, Serial, the HOUDINI adaptation, one layer and random parents. For transfer we require a multilayer source call and substitute cold and mismatched-source search for random parents. Cold retains local structure growth. A mismatch offers the next family's source cyclically within the same group. Neither comparison omits devices without an available source.
+
+\paragraph{What failed during transfer?}
+Only the internal selector for a single plate chose the offered formula. Its target error rose from 0.218 to 0.236 mm despite acceptance. As an exploratory diagnostic we forced the 13 multilayer source formulas onto their corresponding targets and refitted their coefficients on the 48 observations. Before review all 13 lost to cold search, averaging 1.810 versus 0.627 mm on these same targets. Only one forced proposal passed the usual review. The source formula could encode the original sensor as well as the dynamics. Moving the entire formula therefore changes more than a calibration constant.
+
+\paragraph{A worked example.}
+The first thermal source learned two states from voltages $x_{tj}$. Numbering the channels from zero, its fitted response was
+\[
+z_{tj}=0.65z_{t-1,j}+x_{tj}^2,\qquad z_{0j}=0,\quad j\in\{0,2\},\qquad
+\widehat y=7.372z_{8,0}+2.935z_{8,2}-9.313.
+\]
+This composition remembers recent heating on the left and shared channels. Its source MAE was 0.501 mm. The earlier sequential Full model scored 0.557 and the kernel scored 0.567. The probe moves from 12\% to 82\% of the distance along the bar on the target device. The formula lacks the right heater input $x_{t1}$. Replacing its coefficients alone led to 2.278 mm error.
+
+After seeing that failure, we tried all six input permutations for each multilayer source. We kept its operations fixed, fitted coefficients on 36 target observations, selected the permutation on the other 12 and refitted on all 48. The first thermal error fell to 0.563 mm against 0.458 for local search. Over the 13 cases, the mean raw error fell to 1.022 mm. Two permutations won the internal comparison against local search and neither passed review. The original eight contrasts above exclude both exploratory replays.
+
+\paragraph{Retrospective fragment reuse.}
+The same source contains the operation $x\mapsto\sum_{t=1}^{8}0.65^{8-t}x_t^2$. Extracting subexpressions let the target use that operation on all three inputs and a separate square on the final right-hand input. Test MAE on the first thermal target fell to 0.146 mm. The target learner chose the four terms and their coefficients. Researchers supplied fragment extraction and the decay. Across all 13 multilayer sources three fragment proposals passed review. Two beat local learning, whole-formula refitting, permutation and an operation substitution by both margins. The 13-target mean fell from 0.627 to 0.595 mm. Over all 64 targets, keeping local predictions when no source was available, the mean fell from 0.692 to 0.686 mm. The first example contributed 75\% of the total gain. These exploratory results motivated the component tests in Section~\ref{sec:assembly}.
+
+\paragraph{Scope.}
+These single-output instruments have fixed eight-step histories. The five-output learner in Section~\ref{sec:factor} makes a different measurement contract explicit. It retains separately addressable dynamics, initial state and observation parameters and can learn numerical operations within specified function classes.

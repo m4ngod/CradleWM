@@ -1,0 +1,14 @@
+\paragraph{Why a correct source can still fail.}
+Suppose two linear realizations are related by an invertible change of coordinates $Q$. Replacing $(A,B,C,s)$ by
+\[
+ (QAQ^{-1},\ QB,\ CQ^{-1},\ Qs)
+\]
+preserves every forecast, by substitution in Eq.~\eqref{eq:delay15}. Now insert an initial state $s'$ learned in the first coordinates into the second realization. If we copy its numbers without transforming them, the error at length $t$ due solely to this mismatch is
+\[
+ CA^t(Q^{-1}-I)s'.
+\]
+This term can be nonzero even when both original predictors are exact. Component identity alone cannot establish compatibility. We test the exchanged components on fresh action sequences. We do not estimate $Q$ in the replay.
+
+\paragraph{A direct test of the exchange.}
+As a diagnostic we disabled combinations that simultaneously replace dynamics and state in the history representation. Error increased from 0.674 to 0.799 across all 512 cases. On the hidden systems with only those two interventions, error rose from 0.701 to 1.262. The exchange thus helped on average despite the coordinate ambiguity. In the full replay 33 of those 64 cases used exactly the intended components.
+

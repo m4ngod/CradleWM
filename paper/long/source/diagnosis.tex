@@ -1,0 +1,12 @@
+\subsection{When can an edit be identified?}
+A low prediction error alone cannot locate a fault. Consider the two alternative changes $s\mapsto s+\delta$ and $b\mapsto b+d$ in Eq.~\eqref{eq:delay15}. On any set of probed lengths $\mathcal T$ they give identical mean measurements if and only if
+\[
+ CA^t\delta=d\qquad(t\in\mathcal T).
+\]
+This follows by subtracting the common forced response at each length. Varying the input at a fixed length cannot resolve this ambiguity in a linear system. A second probe that measures the disputed coordinate, or a different duration for which the equality fails, can resolve it. Conversely, a change to $B$ affects the forced response. Repeating a duration with different actions gives evidence about that change even with a common offset.
+
+\paragraph{Two checks on apparent identification.}
+We constructed observationally identical pairs in which an offset could arise in the initial state or sensor, or a gain in the actuator or sensor. For the first version of the five-output learner we set a redundancy threshold for withholding attribution. In all 64 ambiguous encounters it withheld a diagnosis. The storage rule rejected each provisional edit, although the learner could still use it to predict. With a second channel sensitive to the disputed coordinate, the learner classified all 64 interventions correctly. These examples test a supplied decision rule in two well-separated regimes.
+
+A second check concerned a shortcut. On the first single-change suite, a rule that counted the probes whose reset means moved by more than 0.2 identified all 192 interventions when told that one change had occurred. It falsely flagged every unchanged device. We then changed a probe's slope while preserving its value at reset. On a replay of 64 such cases the rule missed every probe. The revised learner localized all 64 and cleared the source improvement margin in 62. The mixed study uses this recalibration throughout.
+

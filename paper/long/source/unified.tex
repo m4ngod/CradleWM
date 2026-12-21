@@ -1,0 +1,37 @@
+\section{Precursor with a single displacement sensor}
+\label{sec:unified}
+For each device the learner gets 192 possible experiments. Each is an eight-step sequence of three controls in $[-1,1]$. The learner may buy 48 noisy terminal displacements. A further 16 readings decide whether the proposed calculation should replace the existing one. The same procedure applies to a support plate, heated columns, a sliding puck and a rotating fork. A second probe on each device tests transfer.
+
+\paragraph{Choosing experiments.}
+After 24 purchases, a committee of candidate programs forecasts the remaining pool. If their average disagreement exceeds half the measurement noise standard deviation, we buy the 12 histories with the most disagreement. Otherwise we take the next 12. Twelve random measurements reserved from the fitting budget select the program.
+
+\paragraph{Choosing a computation.}
+We provide arithmetic, pointwise nonlinearities, time operations and a conditional write that otherwise keeps the previous value. The controller fits sparse combinations of terminal and average responses. It selects intermediate streams by their association with the residual and the original signal, then builds further expressions around them. A program can stay shallow, use a memory operation or compose up to three layers. The learner chooses the inputs, operations and readout coefficients. The researchers set the primitives, maximum depth, cost penalty and review rule. The fallback includes the curve and projection models described in Appendix~\ref{sec:revision}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Prospective simulation. Source MAE in mm by device, 16 settings per row. Auto is the earlier graph or serial selector. Houd. is a finite HOUDINI adaptation. Flat disables multilayer generation in the new controller. All receive the same measurements.}
+\label{tab:14main}
+\begin{tabular*}{.78\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Source & Auto & Houd. & Flat & CWM\\
+\midrule
+Plate & .558 & .482 & .313 & .336\\
+Thermal & .659 & .686 & .686 & .621\\
+Puck & .844 & .802 & .796 & .789\\
+Fork & .996 & .900 & 1.067 & 1.033\\
+\midrule
+Mean & .764 & .718 & .716 & .695\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What changed?}
+We froze the algorithm and eight comparisons before a separate AI agent designed the mechanisms from the sensor contract and scale constraints. Each test used 256 unseen histories. Source MAE improved over Auto by 0.070 mm [0.027, 0.117] and over serial search by 0.077 [0.030, 0.130]. The difference from the HOUDINI adaptation included zero. The plate contributed 0.056 mm to the gain over Auto. Flat did even better there (Table~\ref{tab:14main}). Changing the query policy alone saved 0.001 mm [$-0.074$, 0.076]. Appendix~\ref{app:fourteen} reports the complete family of comparisons.
+
+\paragraph{Three useful compositions.}
+The controller replaced its fallback on 25 of 64 sources. Thirteen replacements used multiple layers. Three beat the best of five prespecified alternatives by both 10\% and 0.05 mm. All three were thermal devices. In one case the learner squared two input streams separately and accumulated each with decay 0.65. The decay was supplied. The ordering and choice of streams were learned. The model reached 0.501 mm against 0.960 without composition. Adding the earlier sequential controller and kernel to the five controls in a retrospective check left only this case.
+
+\paragraph{A direct test of reuse.}
+We offered the 25 accepted structures to their paired targets and refitted the readout coefficients. Only one shallow formula won selection and review. The other 63 targets matched cold learning. Mean error was 0.6926 mm with the offer and 0.6923 without. The unused structures included all 13 multilayer programs.
+

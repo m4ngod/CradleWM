@@ -1,0 +1,52 @@
+\panelpage{magnet}{\textbf{What does the new variable represent?} A. The same affine map aligns the learned state with the magnetic moment on both paths in Figure~\ref{fig:case}. Color identifies the path. B. The same map on 512 unseen paths of eight steps. The diagonal marks equality. Only the evaluator sees magnetic moment.}{fig:state}
+\section{Discovering a physical state}
+\label{sec:physical}
+The actuator in Figure~\ref{fig:case} follows a field-dependent relaxation law. What does the learner's recurrence remember about this process after each action?
+
+\subsection{An executable hypothesis}
+Write $x,y$ for the current commands and $z$ for the previous state. In the second acquisition of setting c7, the learned update, rounded to three decimals, was
+\begin{align}
+ a&=[-.045+1.026x+.814y+1.030z]_+,\nonumber\\
+ b&=\tanh(.002+.881x+.577y \nonumber\\
+  &\hspace{39mm}+.186z-.190a),\nonumber\\
+ z'&=-.001-.514x-.298y+.712z\nonumber\\
+ &\hspace{39mm}+.187a+1.125b .
+ \label{eq:recovered}
+\end{align}
+Here $[\,\cdot\,]_+$ denotes the positive part. The reference moments at the end of the two selected histories were $0.212$ and $-0.325$. The fitted update preserved their opposite signs after alignment (Figure~\ref{fig:state}A).
+
+To evaluate the state we fit one scalar affine map per acquisition on 128 separate calibration paths. In this case it was $0.693z-0.036$. It explained 96.2\% of moment variance on unseen paths (Figure~\ref{fig:state}B). At the source, the graph reduced terminal MAE from 0.24584 to 0.06734. With new sensors the unchanged update scored 0.12727, compared with 0.25780 for forced local construction.
+
+\subsection{Across all eight magnetic settings}
+All 24 magnetic acquisitions recovered the moment. Held-out $R^2$ ranged from 0.914 to 0.974, averaging 0.947. Subtracting the across-path mean at each time from both traces gave a mean of 0.948. Thus the association persists among paths at the same step. Fourteen updates used two nodes and ten used three.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{\textbf{Intervening on memory.} Mean terminal MAE for 24 magnetic acquisitions. $S$ is the original instrument and $R$ has new sensors. An exchange moves the penultimate value to the next test path, leaving the final command in place.}
+\label{tab:erase}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Intervention & $S$ & $R$\\
+\midrule
+Use the learned update & \textbf{.06715} & \textbf{.11537}\\
+Keep the old rule & .20607 & .26142\\
+Clear at every step & .19784 & .22392\\
+Clear and refit the readout & .20309 & .24956\\
+Exchange values across paths & .26230 & ---\\
+Construct a fresh rule & --- & .22801\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\paragraph{Does the predictor use the recovered quantity?}
+A register might correlate with a physical variable even if the readout ignores it. Exchanging states increased source error in every magnetic acquisition. On average, error rose by a factor of 3.91 (Table~\ref{tab:erase}). Even a readout trained specifically to compensate for a cleared state incurred three times the original error. The predictor depended on which history had produced the value.
+\subsection{What identifies the state?}
+Consider the two force channels. With coil currents $x,y$, field $B$ and moment $m$, they report $x(B+3m)$ and $y(B+3m)$. For two histories that share their current command, the field is identical. The force difference reduces to
+\begin{equation}
+  (\Delta F_1,\Delta F_2)=3(x,y)\,\Delta m.
+  \label{eq:actuator}
+\end{equation}
+The hidden state has a measurable consequence whenever the current is nonzero and the two histories leave different moments. The learner receives neither this relation nor the channel identities. It finds a pair that exposes the consequence through differences between its own forecasts.
+
+Earlier work learns latent coordinates from observations \citep{champion,chenstate}. Here the learner also chooses a physical test of a proposed coordinate before committing to it.

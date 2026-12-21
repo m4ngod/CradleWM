@@ -1,0 +1,144 @@
+% Generated from the five primary.csv files by figures/comparisons.py.
+\clearpage
+\section{Paired estimates for the sequential experiments}\label{app:paired20}
+Each group names the model under test and the visits included in its mean.
+The prediction outcome is mean absolute error over five channels at the last step of an unseen action sequence.
+For each method we first average visits within a stream, then give all 32 streams equal weight.
+The difference $\Delta$ subtracts the control from the model before rounding.
+A negative value favors the model. W/T/L counts streams with lower, tied or higher values.
+
+We draw 20,000 paired bootstrap samples of whole streams, resampling eight streams with replacement
+within each of the four fixed simulator families. For a stage with $m$ prespecified comparisons,
+the percentile limits use tail probabilities $0.025/m$ and $1-0.025/m$.
+The five stages contribute $8,13,12,12,12$ comparisons respectively.
+Intervals describe variation within each set of simulator families.
+\begin{table}[!ht]
+\centering\small
+\caption{Prediction and retention on two successive sets of 32 streams. Each visit supplies twelve traces. Each horizon uses 128 unseen action sequences per visit.}\label{tab:paired1617}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.38}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcrrrcr@{}}
+\toprule
+Comparison method & Horizon & Model & Control & $\Delta$ & Adjusted interval & W/T/L \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Stage 16}\quad\textit{CradleWM with multiple predictor families, all nine visits}} \\
+\addlinespace[0.5pt]
+VCD vector adaptation\textsuperscript{R} & 8 & 0.4067 & 0.5071 & $-0.1003$ & $[-0.1381, -0.0665]$ & 22/0/10 \\
+COMET vector adaptation\textsuperscript{R} & 8 & 0.4067 & 0.6926 & $-0.2859$ & $[-0.3012, -0.2678]$ & 32/0/0 \\
+JEPA vector adaptation\textsuperscript{R} & 8 & 0.4067 & 0.4188 & $-0.0120$ & $[-0.0255, +0.0024]$ & 15/0/17 \\
+System identification with archive\textsuperscript{R} & 8 & 0.4067 & 0.2731 & $+0.1336$ & $[+0.1236, +0.1444]$ & 2/0/30 \\
+Retrieve an intact model\textsuperscript{C} & 8 & 0.4067 & 0.9519 & $-0.5452$ & $[-0.5631, -0.5292]$ & 32/0/0 \\
+Retrieve or refit\textsuperscript{C} & 8 & 0.4067 & 0.4184 & $-0.0116$ & $[-0.0201, -0.0040]$ & 20/0/12 \\
+Disable local edits and composition\textsuperscript{R} & 8 & 0.4067 & 0.4183 & $-0.0115$ & $[-0.0200, -0.0039]$ & 20/0/12 \\
+Fit from scratch & 8 & 0.4067 & 0.4153 & $-0.0085$ & $[-0.0182, +0.0004]$ & 19/0/13 \\
+\addlinespace[3.5pt]
+\multicolumn{7}{@{}l}{\textbf{Stage 17}\quad\textit{CradleWM with editable predictors and five memory slots, all nine visits}} \\
+\addlinespace[0.5pt]
+Stage 16 on the same observations\textsuperscript{R} & 8 & 0.3160 & 0.4834 & $-0.1674$ & $[-0.1888, -0.1474]$ & 32/0/0 \\
+System identification with archive\textsuperscript{R} & 8 & 0.3160 & 0.2959 & $+0.0201$ & $[+0.0113, +0.0277]$ & 5/0/27 \\
+System identification from scratch & 8 & 0.3160 & 0.2958 & $+0.0202$ & $[+0.0109, +0.0282]$ & 4/0/28 \\
+Disable expression synthesis\textsuperscript{R} & 8 & 0.3160 & 0.3421 & $-0.0261$ & $[-0.0289, -0.0228]$ & 10/18/4 \\
+Disable local edits and composition\textsuperscript{R} & 8 & 0.3160 & 0.3147 & $+0.0013$ & $[-0.0062, +0.0066]$ & 12/0/20 \\
+\addlinespace[3pt]
+Stage 16 on the same observations\textsuperscript{R} & 32 & 0.5753 & 1.0078 & $-0.4325$ & $[-0.4925, -0.3747]$ & 32/0/0 \\
+System identification with archive\textsuperscript{R} & 32 & 0.5753 & 0.5701 & $+0.0052$ & $[-0.0182, +0.0277]$ & 12/0/20 \\
+System identification from scratch & 32 & 0.5753 & 0.5734 & $+0.0020$ & $[-0.0318, +0.0277]$ & 12/0/20 \\
+Disable expression synthesis\textsuperscript{R} & 32 & 0.5753 & 0.6402 & $-0.0648$ & $[-0.1684, +0.0058]$ & 7/18/7 \\
+Disable local edits and composition\textsuperscript{R} & 32 & 0.5753 & 0.5831 & $-0.0078$ & $[-0.0568, +0.0270]$ & 14/0/18 \\
+\addlinespace[3.5pt]
+\multicolumn{7}{@{}l}{\textbf{Stage 17}\quad\textit{Value-based retention, final three visits}} \\
+\addlinespace[0.5pt]
+First in, first out\textsuperscript{R} & 8 & 0.4774 & 0.4765 & $+0.0009$ & $[-0.0005, +0.0025]$ & 12/1/19 \\
+Least recently used\textsuperscript{R} & 8 & 0.4774 & 0.4773 & $+0.0001$ & $[-0.0019, +0.0018]$ & 9/10/13 \\
+Diversity alone\textsuperscript{R} & 8 & 0.4774 & 0.4780 & $-0.0006$ & $[-0.0045, +0.0022]$ & 8/16/8 \\
+\bottomrule
+\end{tabular*}\par
+\vspace{4pt}
+\begin{minipage}{\textwidth}\footnotesize
+\textsuperscript{R}The control maintains its own state on the same observations.
+\textsuperscript{C}The control selects from the focal model's existing history.
+An intact-model lookup falls back to a fresh fit when the archive is empty.
+The neural controls learn from vectors within each stream.
+The retention comparisons measure forecast error over visits 7--9. Exact recovery is a separate outcome.
+\end{minipage}
+\end{table}
+\clearpage
+\begin{table}[!ht]
+\centering\small
+\caption{Observation budgets, active sensing and composition. Stages 18 and 19 use 128 test paths per visit and horizon. Stage 20 uses 512. Cost is the fraction of a 100-vector budget spent per visit.}\label{tab:paired1820}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcrrrcr@{}}
+\toprule
+Comparison method & Horizon & Model & Control & $\Delta$ & Adjusted interval & W/T/L \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Stage 18}\quad\textit{Three traces, nine visits after support}} \\
+\addlinespace[0.5pt]
+Fit from scratch & 8 & 0.4788 & 0.5974 & $-0.1185$ & $[-0.1407, -0.0958]$ & 30/0/2 \\
+Retrieve or refit\textsuperscript{C} & 8 & 0.4788 & 0.5712 & $-0.0924$ & $[-0.1142, -0.0706]$ & 30/0/2 \\
+System identification with archive\textsuperscript{R} & 8 & 0.4788 & 0.5886 & $-0.1097$ & $[-0.1565, -0.0723]$ & 25/0/7 \\
+System identification from scratch & 8 & 0.4788 & 0.6342 & $-0.1554$ & $[-0.2019, -0.1137]$ & 29/0/3 \\
+Exclude swaps and joint assembly\textsuperscript{C} & 8 & 0.4788 & 0.4776 & $+0.0012$ & $[-0.0044, +0.0059]$ & 2/27/3 \\
+\addlinespace[3.5pt]
+\multicolumn{7}{@{}l}{\textbf{Stage 18}\quad\textit{Adaptive stopping, nine visits after support}} \\
+\addlinespace[0.5pt]
+Twelve traces\textsuperscript{P} & 8 & 0.3215 & 0.3087 & $+0.0128$ & $[+0.0065, +0.0201]$ & 2/1/29 \\
+Six traces\textsuperscript{P} & 8 & 0.3215 & 0.3687 & $-0.0473$ & $[-0.0616, -0.0325]$ & 30/0/2 \\
+System identification with archive\textsuperscript{R} & 8 & 0.3215 & 0.3866 & $-0.0652$ & $[-0.0786, -0.0533]$ & 28/0/4 \\
+Twelve traces\textsuperscript{P} & 32 & 0.7804 & 0.7634 & $+0.0170$ & $[-0.0011, +0.0372]$ & 10/1/21 \\
+Twelve traces\textsuperscript{P} & Cost & 0.6906 & 1.0000 & $-0.3094$ & $[-0.3247, -0.2925]$ & 32/0/0 \\
+\addlinespace[3.5pt]
+\multicolumn{7}{@{}l}{\textbf{Stage 18}\quad\textit{Twelve traces, nine visits after support}} \\
+\addlinespace[0.5pt]
+Disable register induction\textsuperscript{R} & 8 & 0.3087 & 0.3081 & $+0.0006$ & $[-0.0002, +0.0022]$ & 5/20/7 \\
+Stage 17 on the same observations\textsuperscript{R} & 8 & 0.3087 & 0.3021 & $+0.0066$ & $[+0.0017, +0.0115]$ & 7/0/25 \\
+\addlinespace[3.5pt]
+\multicolumn{7}{@{}l}{\textbf{Stage 19}\quad\textit{Active sensing and stopping, all eleven visits}} \\
+\addlinespace[0.5pt]
+Random actions with stopping\textsuperscript{P} & 8 & 0.1842 & 0.1955 & $-0.0113$ & $[-0.0165, -0.0059]$ & 27/0/5 \\
+Equal-count random replay\textsuperscript{C} & 8 & 0.1842 & 0.1917 & $-0.0075$ & $[-0.0119, -0.0035]$ & 25/0/7 \\
+Equal-count coverage replay\textsuperscript{C} & 8 & 0.1842 & 0.1869 & $-0.0027$ & $[-0.0064, +0.0005]$ & 21/0/11 \\
+Disable the program language\textsuperscript{R} & 8 & 0.1842 & 0.1975 & $-0.0134$ & $[-0.0201, -0.0081]$ & 28/0/4 \\
+Stage 18 on the same observations\textsuperscript{R} & 8 & 0.1842 & 0.1897 & $-0.0056$ & $[-0.0127, +0.0003]$ & 15/2/15 \\
+Retrieve or refit\textsuperscript{C} & 8 & 0.1842 & 0.1825 & $+0.0016$ & $[-0.0023, +0.0051]$ & 12/0/20 \\
+System identification with archive\textsuperscript{R} & 8 & 0.1842 & 0.1963 & $-0.0122$ & $[-0.0170, -0.0071]$ & 24/0/8 \\
+Active sensing, twelve traces\textsuperscript{P} & 8 & 0.1842 & 0.1681 & $+0.0161$ & $[+0.0113, +0.0216]$ & 4/0/28 \\
+Active sensing, twelve traces\textsuperscript{P} & 32 & 0.2886 & 0.2823 & $+0.0063$ & $[-0.0202, +0.0311]$ & 12/0/20 \\
+Active sensing, twelve traces\textsuperscript{P} & Cost & 0.6434 & 1.0000 & $-0.3566$ & $[-0.3705, -0.3420]$ & 32/0/0 \\
+\addlinespace[3.5pt]
+\multicolumn{7}{@{}l}{\textbf{Stage 19}\quad\textit{Three traces, nine visits after support}} \\
+\addlinespace[0.5pt]
+Fit from scratch & 8 & 0.3153 & 0.3195 & $-0.0042$ & $[-0.0160, +0.0069]$ & 16/0/16 \\
+Retrieve or refit\textsuperscript{C} & 8 & 0.3153 & 0.3159 & $-0.0006$ & $[-0.0098, +0.0099]$ & 17/0/15 \\
+\addlinespace[3.5pt]
+\multicolumn{7}{@{}l}{\textbf{Stage 20}\quad\textit{Autonomous selection, three traces on each of two hybrids per stream}} \\
+\addlinespace[0.5pt]
+Exclude new pairs\textsuperscript{C} & 8 & 0.1739 & 0.1864 & $-0.0125$ & $[-0.0234, -0.0007]$ & 18/5/9 \\
+Stage 19 on the same observations\textsuperscript{R} & 8 & 0.1739 & 0.2565 & $-0.0826$ & $[-0.1098, -0.0555]$ & 30/0/2 \\
+Fit from scratch & 8 & 0.1739 & 0.2527 & $-0.0788$ & $[-0.0992, -0.0576]$ & 29/0/3 \\
+Single-device ARX/FIR ensemble & 8 & 0.1739 & 0.2055 & $-0.0316$ & $[-0.0494, -0.0099]$ & 24/0/8 \\
+Allow direct transplants\textsuperscript{C} & 8 & 0.1739 & 0.1864 & $-0.0125$ & $[-0.0234, -0.0007]$ & 18/5/9 \\
+Allow transplants and free rewiring\textsuperscript{C} & 8 & 0.1739 & 0.1770 & $-0.0031$ & $[-0.0101, +0.0056]$ & 14/12/6 \\
+Exclude new pairs\textsuperscript{C} & 32 & 0.2155 & 0.2264 & $-0.0109$ & $[-0.0246, +0.0057]$ & 19/5/8 \\
+\addlinespace[3.5pt]
+\multicolumn{7}{@{}l}{\textbf{Stage 20}\quad\textit{Autonomous selection, three traces on each of three nonhybrids per stream}} \\
+\addlinespace[0.5pt]
+Exclude new pairs\textsuperscript{C} & 8 & 0.1742 & 0.1735 & $+0.0007$ & $[-0.0041, +0.0068]$ & 5/25/2 \\
+\addlinespace[3.5pt]
+\multicolumn{7}{@{}l}{\textbf{Stage 20}\quad\textit{Four-parameter alignment with oracle sources, two hybrids per stream}} \\
+\addlinespace[0.5pt]
+Direct transplant & 8 & 0.2098 & 0.5934 & $-0.3836$ & $[-0.4002, -0.3681]$ & 32/0/0 \\
+Response with nine generic features & 8 & 0.2098 & 0.1964 & $+0.0134$ & $[-0.0033, +0.0258]$ & 12/0/20 \\
+Alignment with sources reversed & 8 & 0.2098 & 0.6345 & $-0.4247$ & $[-0.4431, -0.4076]$ & 32/0/0 \\
+Response with two linear inputs & 8 & 0.2098 & 0.2560 & $-0.0462$ & $[-0.0581, -0.0349]$ & 28/0/4 \\
+\bottomrule
+\end{tabular*}\par
+\vspace{4pt}
+\begin{minipage}{\textwidth}\footnotesize
+\textsuperscript{P}The control follows its own observation policy from empty memory.
+\textsuperscript{R}It learns its own history on matched observations.
+\textsuperscript{C}It uses the focal model's history. Equal-count replays leave later memory unchanged.
+The Stage 20 restricted menus retain all nonpair options.
+The last four rows use original source identities supplied after selection.
+\end{minipage}
+\end{table}

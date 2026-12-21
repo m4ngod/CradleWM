@@ -1,0 +1,59 @@
+\section{Choosing a history and attempting to refute a predictor}
+\label{app:query23}
+\subsection{Probe and decision rules}
+We draw 64 pairs of independent uniform two-channel histories of length eight, replacing the last three commands of the second path by the corresponding commands of the first. All comparisons in a trial use the same pair pool. Random selection takes the first pair. Coverage maximizes the mean of the two distances to the closest training path plus 0.4 times the distance between paths, using mean squared input distance. The active score is Eq.~\eqref{eq:active23}. Predictions are fixed before the experiment. No measured probe is used to refit either hypothesis or to modify the main stream.
+
+Let $d_a,d_b\in\mathbb{R}^{15}$ be the two predicted contrasts, $q$ the measured contrast and $s=0.06$ the standard deviation of independent noise per reading. Signed evidence toward $b$ is
+\[
+ Z=\frac{(d_b-d_a)^\top(q-(d_a+d_b)/2)}
+ {\max(10^{-9},s\sqrt{2}\|d_b-d_a\|_2)}.
+\]
+For the two-identity experiment we average the two error indicators with a half penalty for a tie. Each unknown identity receives independent noise. Competing policies share noise by measurement slot. If we require $|Z|>1.645$ for a decisive rejection, the active method makes 124 correct and 39 incorrect decisive choices, leaving 29 undecided. The threshold measures instrument noise and excludes model uncertainty. The primary error rate uses nearest contrast on all 192 decisions.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Study 23. Conditional separation on the selected actions. The last two columns integrate over measurement noise on the same pairs using either the learned contrasts or the true simulator contrasts as decision templates. They are post hoc and never used to choose an action.}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & True RMS gap & Zero gap & Opposite direction & Learned & True templates\\
+\midrule
+Active & .6311 & 13/96 & 9/96 & 28.28\% & 7.81\%\\
+Random & .2213 & 27/96 & 15/96 & 40.13\% & 17.32\%\\
+Coverage & .2988 & 26/96 & 18/96 & 37.75\% & 16.34\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Each RMS gap averages the 15-dimensional norm divided by $\sqrt{15}$ over the selected pairs. A negative inner product between forecast and true difference counts as opposite direction. For a nondegenerate projection, substituting noise-free observations into $Z$ gives means $\mu_C,\mu_D$ with unit-variance Gaussian noise. The expected error is $[\Phi(\mu_C)+\Phi(-\mu_D)]/2$. With true templates it becomes $\Phi(-\|d_D-d_C\|_2/(2s\sqrt{2}))$ using the true contrasts. Eight of the thirteen active zero gaps came from drivetrains. Six of the nine sign errors were detectors.
+
+\paragraph{A symmetric coverage check.}
+The original implementation computes coverage against the training paths of the most recently learned model $D$. Using the pooled histories of $C$ and $D$ changes 45 of 96 choices and improves coverage error from 40.10\% to 38.54\%. With the primary tail probabilities, the exploratory active-minus-coverage difference is $-0.10938$ [$-0.20313$, $-0.02083$]. The original and revised comparators use the same pool and noise.
+
+\clearpage
+\subsection{Open correction on remapped and unrelated targets}
+A rival must differ from the incumbent by more than 0.04 in mean absolute predicted readings over 64 independent unlabeled paths. We take the first qualifying model in validation order and otherwise retain the incumbent. Every visit here had a rival. A switch requires $Z>1.645$. The training budget and both models stay fixed. We judge a switch on the mean terminal error of 512 new paths. We call it a substantial correction or reversal only if the better model wins by both margins. The primary endpoint gives equal weight to $R$ and $N$ and includes all decisions.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Open decisions. Possible corrections and reversals count visits on which the rival is substantially better or worse. The last column uses test error to pick the better frozen model and is unavailable to the learner.}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Target & Corrected & Reversed & Retain & Active & Random & Coverage & Oracle\\
+\midrule
+$R$ & 15/17 & 5/30 & .31329 & .29584 & .29444 & .29480 & .27912\\
+$N$ & 5/5 & 3/30 & .28436 & .27891 & .28373 & .29112 & .27445\\
+Both & 20/22 & 8/60 & .29883 & .28737 & .28909 & .29296 & .27679\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The active method switched 67 times. Of these, 39 changes met at most one of the required margins. Random selection switched 53 times and coverage switched 66 times. In these three branches the final MAE depends on both the frequency of switching and the size of the errors at the visits that change. A higher count of corrections need not imply lower average error on each role.
+
+\subsection{A separate experiment on three fresh acquisitions}
+We fixed the two supplementary procedures before inspecting the main aggregate outcomes, using acquisitions 4--6 of the same 32 settings. They do not update the primary analysis. One changes the enrollment information available for the identity test. The other changes the selection and switching criteria in the open task.
+
+\paragraph{Repeated measurements on aligned inputs.}
+Both known devices first execute the same twelve independent paths with independent noise. We store their noisy response trajectories. The active test repeats the two paths with the greatest squared response discrepancies across all steps. The controls use the first two paths or the two with greatest input distance. The nearest template under squared error gives the answer. With fresh measurement noise, errors were 0/192, 39/192 and 21/192 respectively. For the shifted-input test each command $u$ becomes $0.85u+0.15v$, with $v$ drawn independently from the uniform command distribution. Selection and templates use only the original measurements. The counts were 9, 61 and 49 errors. Active errors by family were seven buoy, one detector, zero drivetrain and one queue. This test changes both the available history and decision statistic relative to testing entirely new actions.
+
+\paragraph{Using the full probe response.}
+On the original unaligned training schedule we kept the same rival rule. We ranked pairs by mean absolute forecast disagreement, using weights 0.58 for all steps and 0.42 for the last. We divided this score by 0.2 plus the mean absolute forecast across both models and paths. A switch requires at least 0.02 lower weighted loss on the two observed paths. The policy corrected 23/27 substantial errors and reversed 3/36 good decisions. It beat retaining the incumbent by 0.01717 [0.00621, 0.02898]. It did not beat both equal-cost policies. Applying the original suffix rule on these fresh acquisitions gave 0.2912 MAE, a descriptive comparison.

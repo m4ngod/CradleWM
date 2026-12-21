@@ -1,0 +1,15 @@
+\begin{abstract}
+We propose CradleWM, a world model that learns through active falsification. After a failed prediction, it can construct a new state update, design an experiment to challenge the current rule and retain the correction. In simulated magnetic actuators, the learned state tracked the unobserved magnetic moment in all 24 acquisitions (mean held-out $R^2=0.947$). Across three device families, writing the tested rule to memory reduced eight-step prediction error by 25.83\% after a sensor change. With identical observations across three tasks, CradleWM led both neural baselines in all 24 settings. Mean eight-step error fell by 45.03\% relative to vector JEPA and 55.05\% relative to a COMET adaptation. Choosing actions by disagreement cut errors in distinguishing two known mechanisms from 41.67\% to 27.60\%. On 96 hybrids, calibrated composition reduced error by 13.60\% versus disabling composition and 9.70\% versus free rewiring.
+\end{abstract}
+
+\section{Introduction}
+Two sequences of commands to a magnetic actuator end with the same three inputs. The actuator responds differently. What should a world model remember about the earlier commands, and how can it test its answer?
+
+A joint-embedding predictive architecture (JEPA) learns to predict a representation of an outcome from its context \citep{ijepa,vjepa2}. We argue that a world model should also be able to challenge and revise the mechanism behind its prediction. CradleWM represents a hypothesis as an executable rule. It simulates rival rules under candidate actions, then runs an experiment where the rules disagree.
+
+\paragraph{Learning from interventions.}
+Different surprises elicit different exploratory actions in infants \citep{stahl,perez}. In CradleWM, a prediction error can trigger a search for a new internal state. For the actuator, the learner builds a rule for updating one number after each command. We can compare that number with the magnetic moment hidden from the learner, erase the state or change the sensors while keeping the rule intact.
+
+\paragraph{Contributions.}
+CradleWM learns computations that can be retained, edited and composed. We isolate the effects of composition, experimental choice and memory on future predictions. We compare CradleWM with JEPA under matched observations (Section~\ref{sec:study24}) and compare representations under matched inference (Section~\ref{sec:matched-rep}).
+

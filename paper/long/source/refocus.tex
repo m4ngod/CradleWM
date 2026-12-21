@@ -1,0 +1,43 @@
+\subsection{Which part of the gain comes from pairing?}
+The original 64 hybrids let us reconstruct each decision under different sets of available predictors (Table~\ref{tab:hybrid20}). Relative to the previous controller, Study 20 reduced MAE by 32.21\%. With new pairs disabled, the remaining changes retained 84.85\% of that improvement.
+
+\begin{table}[t]
+\centering\small
+\caption{Terminal MAE on 64 hybrids. Rows above the rule change the available pairings while holding the observations and prior history fixed. The lower rows change the learner or its access to memory.}
+\label{tab:hybrid20}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Available predictors & 8 steps & 32 steps\\
+\midrule
+Full selection & .1739 & .2155\\
+No new pairs & .1864 & .2264\\
+Add direct transplant only & .1864 & .2264\\
+Add transplant and free fit & .1770 & .2159\\
+\midrule
+Previous controller (19) & .2565 & .3115\\
+Fit from scratch & .2527 & .3084\\
+Independent ID ensemble & .2055 & .2583\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Enabling pairs lowered eight-step MAE by 6.72\%, a difference of $-0.0125$ [$-0.0234$,$-0.0007$]. The 32-step interval crossed zero. The eight-step contrast with free rewiring was $-0.0031$ [$-0.0101$, 0.0056]. Against the single-device system identification ensemble the full learner gained 0.0316 [0.0099, 0.0494].
+
+\paragraph{Overlapping contributions.}
+We replayed each decision from the same history. Let $E_{sp}$ be hybrid MAE when a common set of legacy fits is augmented by single-source candidates if $s=1$ and paired candidates if $p=1$. The reduction from pairing depends on the alternatives available.
+\begin{equation}
+  \Delta_s = E_{s0}-E_{s1},\qquad
+  I = \Delta_0-\Delta_1 .
+  \label{eq:interaction}
+\end{equation}
+Pairs alone lowered MAE by 0.08409. With single-source candidates present, they lowered it by 0.01252. The retrospective difference $I=0.07157$ [0.05934, 0.08359] measures overlap in the benefits of these two options. Indeed, adding single sources last raised hybrid error by 0.00750 while improving performance on the other targets. The full menu gave the best mean across all visits to targets (Appendix~\ref{app:attribution}).
+
+\paragraph{Source identity.}
+The learner selected 24 calibrated pairs and 14 free fits. All 38 used the correct receiver. Thirty had the correct drive, two short of the planned 32. Two passed all eight strict comparisons on the first acquisition and neither repeated. The learner used pairs on seven of 96 nonhybrids, with an upper limit of 0.0068 on the mean error increase (Appendix~\ref{app:select20}).
+
+Mechanical systems supplied 82.79\% of the gain from pairing (Figure~\ref{fig:gain20}). In five cases the learner substituted a hydraulic spool for a propeller. Both generate loads that rise faster than linearly over part of the command range. All five substitutions improved prediction. The other three families together gained 1.44\%.
+
+\paragraph{Changing just the interface.}
+In a paired experiment on 32 devices, we turned on an extra mixing of the two channels, with the same sources, actions and noise. Given the correct sources, transplant error rose from 0.4461 to 0.6403. Calibrated error moved from 0.19191 to 0.19197 (Figure~\ref{fig:mix20}). Individual errors rose in 20 cases. The learner's own selections scored 0.1230 and 0.1355.
+
+With the original sources supplied on all 64 hybrids, MAE was 0.2098 for calibration and 0.1964 with generic polynomial features in place of the donor drive. The adjusted difference spanned zero. Even fitting $M$ on test outcomes left 21 of 48 nonmechanical hybrids unable to beat the unpaired alternative on either acquisition. Five extra offsets reduced this count to 13 (Appendix~\ref{app:bridgefresh}).

@@ -1,0 +1,95 @@
+\section{Mechanisms, controls and additional comparisons}
+\label{app:sites}
+\paragraph{Source functions and target designs.}
+Let $a,b,c$ denote a random permutation of the channels and $\overline{\cdot}$ a time mean. A source reads $\overline{g(a)}$ up to an object-specific gain. Local families include an oscillatory wave, a derivative of a Gaussian (snap), a smooth depression (notch) and a two-step saturating response (relay). Their new outer calculations, up to scale, are respectively
+\[
+ (a_8-a_1)\overline{g(b)},\qquad
+ \bar a\, g(b_8),\qquad
+ \frac{1}{7}\sum_{t=2}^8 (\Delta a_t)^2g(b_t),\qquad
+ \frac{1}{7}\sum_{t=2}^8 b_t g(\Delta a_t).
+\]
+Relay can call the function outside its original input range. Each target family initially occupies one position. The crossed study in Appendix~\ref{app:acquisition} covers the 12 unused combinations. There, exchanging the chosen commands across targets gives 0.759 mm. With the same 16 fitting measurements as active reuse, the raw kernel alternative gives 0.531 mm. With 48 fitting histories selected by archive-informed static coverage, the cold curve and raw kernel give 0.457 and 0.201 mm. All these budgets also charge 16 review measurements, unused by the raw kernel.
+
+\paragraph{Restricting the locations.}
+Before numerical deduplication, we restrict the search to either generic candidates or those traced from previous programs. A numerical fingerprint concatenates weighted moments of orders zero through three on 24 unlabelled histories, normalizes scale and sign and rounds to seven decimal places. Nine fingerprints occur in both sets. We freeze the archive, alarm, fallback, measurement sequence and review rule. No fitted source function is transferred in this comparison. The original 32 groups supply the data, so the analysis tests attribution on the original tasks.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Location ablation. Each condition has 128 objects per domain. Paired differences subtract the unrestricted Curve MAE. Intervals cover the four restricted comparisons. Only the pool of locations for the new operation changes.}
+\label{tab:location}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Domain & Available locations & Count & MAE & Recovered & Adopted & Difference [interval], mm\\
+\midrule
+Source & Generic &63&0.269&118&115&0.0106 [0.0003, 0.0229]\\
+ & Traced from programs &165&0.259&119&116&0 [0, 0]\\
+ & Union &219&0.259&119&116&---\\
+Target & Generic &63&2.219&31&33&1.965 [1.882, 2.041]\\
+ & Traced from programs &165&0.254&127&127&0 [0, 0]\\
+ & Union &219&0.254&127&127&---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The union improved on the generic arm for 96 targets and worsened one. Wave, snap and notch each went from zero to 32 recoveries. Relay remained at 31. Counts of recovered objects can exceed adoptions because the incumbent can already meet the recovery criterion.
+
+\input{equal}
+
+\paragraph{Direction, history and recombination.}
+For the withheld laws set $u_t=a_t\cos\theta+b_t\sin\theta$ with a fresh uniform angle on $[0,2\pi)$. Flux averages $c_t u_t/\sqrt{w^2+u_t^2}$. Clutch averages $c_t(\sqrt{r^2+(\Delta u_t)^2}-r)$ over the seven transitions. Detuning averages $L(u_t)-L(0)$ with $L(v)=w^2/(w^2+(v-m)^2)$. Each law has an independent signed gain. Widths for flux and detuning are uniform on $[0.22,0.45]$ and $[0.26,0.39]$ respectively, $r$ on $[0.12,0.37]$ and $m$ on $[0.35,0.49]$.
+
+The original challenge uses a Gaussian-weighted light response, a sine of a product, a logarithm of squared increments relative to a reference and a sinusoidal readout of a damped sum. The history suite adds a hyperbolic tangent of a signed difference of two smooth time windows. The recombination suite combines previously encountered formulas through a product, an absolute difference, a cubed input or relative motion. Three shift tests concentrate commands near zero, correlate them across time or increase their magnitudes. They alter the response scale as well as the input law. Table~\ref{tab:additional} reports the Full scores separately.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Additional Full results, in mm. The first three numeric columns are paired reductions in ordinary MAE with simultaneous intervals in the same 12-comparison family as Table~\ref{tab:frontier}. Removal disables spatial input changes on direction and recombination, and disables temporal input changes on history. Shift gives raw Full MAE on 48 further histories per object.}
+\label{tab:additional}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Suite & Against Program & Against Curve & Against removal & Shift\\
+\midrule
+Direction &1.096 [0.941, 1.254]&0.941 [0.754, 1.118]&0.941 [0.754, 1.118]&0.233\\
+History &0.682 [0.588, 0.778]&0.368 [0.312, 0.423]&0.367 [0.312, 0.419]&0.533\\
+Recombination &0.767 [0.620, 0.904]&0.437 [0.284, 0.576]&0.433 [0.281, 0.570]&0.490\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Returning to prior generators}
+\label{app:retention}
+We audited the four older generators with compatible input and review formats using indices 856--887, disjoint from earlier draws and archive construction. Every group includes all four changing laws and a stable control. The nonlinear generator adds a linear control, recovered on 32 of 32 instances. Together these yield 512 changing objects and 160 controls. We kept the Stage 10 implementation and the six-template archive fixed. The reference Program therefore includes later improvements relative to the initial expression experiments. We compare methods within this retest.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Paired differences for the historical retest in Table~\ref{tab:returns}. Negative favors Full. Adjusted 95\% intervals cover eight comparisons. The last columns give MAE for Curve and a zero forecast, and the number of objects on which Full improved or worsened relative to Program.}
+\label{tab:revisit}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Suite & Full minus Program & Full minus Kernel & Curve & Zero & Better / worse\\
+\midrule
+Composition &$-0.339$ [$-0.421,-0.273$]&$-0.229$ [$-0.312,-0.162$]&0.603&3.856&32 / 0\\
+Nonlinear &$-0.152$ [$-0.252,-0.065$]&$-0.092$ [$-0.186,-0.014$]&1.161&3.422&14 / 1\\
+Hidden state &0 [0, 0]&0.001 [$-0.008$, 0.015]&0.690&4.213&0 / 0\\
+Sparse events &$-0.005$ [$-0.017$, 0]&$-0.005$ [$-0.017$, 0]&0.412&0.496&2 / 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fold response fell from 1.603 mm for Program to 0.247 for Full. Kernel gave 1.583. In the nonlinear suite Full recovered all 32 preload and all 32 odd-loss responses. Its fatigue MAE was 2.581 and capture MAE was 1.388 mm. Full issued a nonzero forecast on at least one test action for only 51 of the 128 sparse objects. The proportion of nonzero test responses was counted after scoring to interpret the low zero-forecast MAE.
+
+\subsection{Query replay after a change of function}
+\label{app:replay}
+For the 40-measurement study we fixed all 24 fitting indices to those chosen in one world, then replayed both worlds on identical fitting, review and test inputs. Under the original queries, adoption fell from 47 to one of 128, a reduction of 35.9 percentage points [27.3, 44.5]. Under the altered queries it fell from 49 to one, a reduction of 37.5 points [28.9, 46.1]. Both intervals use 32 groups, seed 201220 and a two-comparison correction. With the original queries, transferring the curve on altered targets increased mean error from 0.572 to 0.576 mm. With the altered queries it reduced error from 0.557 to 0.553. Replaying a sequence across worlds is an offline diagnostic. Only the on-policy cells describe deployment.
+
+\paragraph{Control procedure.}
+For the first and second proposed blocks let $\hat d_1,\hat d_2$ be predicted displacements after advancing the command buffer. If the present position is $s$ and the goal is $s^*$, minimize
+\[
+ 0.33\,|s+\hat d_1-s^*|+|s+\hat d_1+\hat d_2-s^*|.
+\]
+At the final decision minimize $|s+\hat d_1-s^*|$. Execute only the first block. Methods share the initial buffers, goals and future command proposals. Their executed choices can yield different subsequent buffers and positions. Noise affects calibration only. The simulator row measures the residual error of the sampled planner with exact dynamics.
+
+\paragraph{Reproduction.}
+The supplement includes the protocols, code and aggregate scores. Bootstrap seeds are 39185 (Curve and location restriction), 810620 (return), 593476 (crossed acquisition), 710041 (Full) and 61395 (control). Two corrections to the initial auxiliary tables concern the direction of recovery wins and source identity on altered targets. All MAEs and paired intervals are unchanged.
