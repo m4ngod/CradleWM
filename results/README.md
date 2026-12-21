@@ -1,5 +1,7 @@
 # Reading the aggregate results
 
+For the 21 December update, see the [study index](../research/studies.md), [Stage 24 planned contrasts](../research/stage24/results/primary.csv), [family summaries](../research/stage24/results/summary.csv) and [conditional experiment replay](../research/stage24/results/conditional.csv).
+
 For the December 20 update see the [program studies and paper source](../paper/README.md), [equal-count location comparison](../paper/matched/means.csv) and [Stage 11–13 evidence guide](../research/README.md). These experiments use different outcome definitions. The 25.7%, 42.6% and 76.9% reductions in the motion study use the **matched** JEPA column as denominator. The trajectory predictor is reported separately.
 
 The original tables cover three simulation protocols. The visual planning extension is described below. A brake trial measures a continuous velocity history. A learning or alignment trial measures a pair of commands built from an action alphabet. Comparing a millimetre score to a normalized error or counting a pair as one physical history gives a misleading comparison.
@@ -74,4 +76,3 @@ Y/Z tested 1,728 fresh objects after the W/X length failures had been inspected.
 [vision.csv](vision.csv) contains aggregate results from the final appendix. The columns identify the study, number of independent groups, number of cases, condition, method, metric, unit, estimate and optional paired interval. A blank interval means no interval is supplied for that row. A count is in tasks or cases. Differences in success rates are in percentage points (pp). Preserve the order of subtraction in the metric name. Estimates on the same tasks are paired and repeated observations do not increase the number of independent settings.
 
 The original R1 planner uses geometric calibration. The shared-feature study replaces that input path with a coordinate head on a frozen visual encoder. The two-strike study allows a reset. The diagnostic study introduces controlled physical and sensor changes, and the PushT study uses a separate adapter. The input controls and some matched-budget comparisons were added after inspecting initial results. These are simulator experiments.
-

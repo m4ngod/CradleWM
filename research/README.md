@@ -1,6 +1,11 @@
-# From editing a calculation to learning what to remember
+# CradleWM research
 
-[English preprint](../CradleWM-1.0-Preprint.pdf) · [Editable paper and earlier studies](../paper/README.md) · [Repository](../README.md)
+[Studies 14–24 and verification commands](studies.md) · [Short edition](../paper/short/CradleWM-Short.pdf) · [Long edition](../paper/long/CradleWM-Long.pdf) · [Latest experiment](stage24/README.md)
+
+## Studies 11–13
+
+
+[Stage 13 preprint](https://github.com/m4ngod/CradleWM/blob/4c18f31b5968c0f7f31e56a93c7a123e77e8c789/CradleWM-1.0-Preprint.pdf) · [Editable paper and earlier studies](../paper/README.md) · [Repository](../README.md)
 
 Start with two pots. Paint the first one. Try to glaze the second one before firing, when the glaze cannot stick. The instruments give exactly the same four readings. When the pots leave the kiln, one scores 1 and the other 2. A useful model must keep a distinction it cannot read from the current output.
 
@@ -39,4 +44,3 @@ The accompanying Chinese reports follow the original order of the work. The Engl
 - Stage 12 separates the fitted response of a component from the calculation that calls it. Trials A, D and F introduced new apparatus designs after each learner freeze. C and E revisit known designs. B studies retrieval. A gain over the paired kernel need not be a gain over the previous compiler.
 - Stage 13 uses two distinct interfaces. A resettable finite system can be checked exactly after fitting. Continuous motion is evaluated on sampled histories. The recurrence family was expanded by researchers after a failed first test. The retention study counts measurements saved when instruments return. Its cost rule is supplied.
 - The study-specific locks track internally frozen files. They do not establish an independent timestamp or external replication. Public distribution manifests cover the shared files. The simulator code, protocols, fitted programs and score tables support inspection of the experiments. Private review notes, raw measurement logs and historical neural checkpoints are excluded.
-

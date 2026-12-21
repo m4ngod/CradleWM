@@ -1,0 +1,16 @@
+panel,scope,n,eligible,possible,numeric,discovery,confirmed,targeted,active_win,reuse_c,strict_reuse,wrong_source,off_target,from_c_on_n,joint
+efgh,first,32,32,3,1,1,1,32,2,4,1,1,1,1,0
+efgh,second,32,32,3,2,2,2,30,3,4,1,5,6,1,0
+efgh,both,32,32,1,0,0,0,30,0,0,0,1,0,0,0
+e,first,8,8,0,0,0,0,8,0,1,0,1,0,0,0
+e,second,8,8,0,0,0,0,7,2,1,0,4,4,0,0
+e,both,8,8,0,0,0,0,7,0,0,0,1,0,0,0
+f,first,8,8,3,1,1,1,8,0,2,1,0,1,1,0
+f,second,8,8,3,2,2,2,8,1,1,0,0,1,0,0
+f,both,8,8,1,0,0,0,8,0,0,0,0,0,0,0
+g,first,8,8,0,0,0,0,8,0,0,0,0,0,0,0
+g,second,8,8,0,0,0,0,8,0,1,0,0,0,0,0
+g,both,8,8,0,0,0,0,8,0,0,0,0,0,0,0
+h,first,8,8,0,0,0,0,8,2,1,0,0,0,0,0
+h,second,8,8,0,0,0,0,7,0,1,1,1,1,1,0
+h,both,8,8,0,0,0,0,7,0,0,0,0,0,0,0

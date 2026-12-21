@@ -1,0 +1,37 @@
+# Studies 14–24
+
+[Short paper · 13 pages](../paper/short/CradleWM-Short.pdf) · [Long paper · 71 pages](../paper/long/CradleWM-Long.pdf) · [Stage 24](stage24/README.md) · [Earlier studies](README.md)
+
+The short paper examines how one learner can challenge its predictions and carry a corrected rule to another instrument. The long paper traces how the architecture developed. The studies use different devices, measurement budgets and definitions of success.
+
+## Run the public checks
+
+From the repository root, choose either command with Python and NumPy. The reference environment used Python 3.13.7 and NumPy 2.4.6 on CPU.
+
+~~~sh
+python -B research/verify_studies.py
+python -B research/verify_studies.py --replay
+~~~
+
+Both commands verify [file hashes](studies.sha256), code locks, simulators, aggregate calculations and selected examples. The second also regenerates the 9,216 conditional experiments in the short paper. The [latest guide](stage24/README.md) describes the full simulation and analysis.
+
+## Research index
+
+| Stage | Question | Code or design | Summary |
+| --- | --- | --- | --- |
+| 14 | Can one learner choose experiments and construct programs on different devices? | [Thermal example](stage14/demo14.py) | [Primary comparisons](stage14/results/primary.csv) |
+| 15 | Which part of an instrument model should change? | [Learner](stage15/cradle15.py) | [Component transfer](stage15/extra/transfer_summary.csv) |
+| 16 | How does a library of programs evolve across devices? | [Protocol](stage16/PLAN.md) | [Primary comparisons](stage16/results/primary.csv) |
+| 17 | Which structures survive a new sequence? | [Protocol](stage17/PLAN.md) | [Memory](stage17/results/memory.csv) |
+| 18 | How do measurement budgets affect learning? | [Protocol](stage18/PLAN.md) | [Mechanisms](stage18/results/mechanisms.csv) |
+| 19 | Which learning behaviors occur across streams? | [Protocol](stage19/PLAN.md) | [Counts](stage19/results/new/counts.csv) |
+| 20 | Can a learner align and combine modules from different devices? | [Alignment](stage20/src/align20.py) | [Comparisons](stage20/results/main/primary.csv) |
+| 20 follow-up | How much does composition contribute under matched histories? | [Design](stage20_review/PLAN.md) | [Factorial analysis](stage20_review/results/factorial.csv) · [Held-out contrasts](stage20_review/results/contrasts.csv) |
+| 21 | Can a learner build a rule after existing candidates fail? | [Design](stage21/PLAN.md) | [Contrasts](stage21/results/main/contrasts.csv) |
+| 22 | What changes when model selection and refitting use separate passes? | [Refit design](stage21b/SECOND.md) | [New mechanisms](stage21b/results/full/contrasts_mn.csv) |
+| 23 | Which actions distinguish competing physical explanations? | [Action selection](stage23/intervene.py) | [Probes](stage23/results/main/probes.csv) · [Follow-up](stage23/results/followup/tests.csv) |
+| 24 | Does a tested correction improve later predictions? | [Working example](stage24/README.md) | [Main contrasts](stage24/results/primary.csv) · [Replay](stage24/results/conditional.csv) |
+
+Stage 22 retains its original directory name `stage21b`. The Stage 14 baseline uses code in the sibling Stage 11 directory. The Stage 20 follow-up uses Stage 20's modules.
+
+This update distributes manuscript sources, research code, protocols and aggregate tables. Individual evaluations, fitted records and original measurements are excluded. Some historical scripts expect local intermediate files from the corresponding training and scoring runs. The commands above work directly from a checkout. Keep each experiment in its own working directory when generating results.

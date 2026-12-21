@@ -1,12 +1,34 @@
 # Beyond JEPA · CradleWM and a New Generation of World Models
 
-Yuhang Yang · Independent Researcher
+Yuhang Yang · Independent Researcher · 21 December 2026
 
-The current English preprint extends the [19 December edition](https://github.com/m4ngod/CradleWM/blob/8d118d82093ce154ff64cdca604f5aa0f41926c7/CradleWM-1.0-Preprint.pdf). Its editable sources are in [source](source/). The historical program experiments and the equal-size comparison use the archived code and aggregate evidence in this directory. The [three subsequent studies](../research/README.md) have separate simulators, fitted programs, tests and instructions.
+| Edition | PDF | Browse | LaTeX bundle |
+| --- | --- | --- | --- |
+| Short · 13 pages | [Read the short paper](short/CradleWM-Short.pdf) | [Source](short/source/article.tex) · [Replay](short/figures/REPLAY.md) | [Download ZIP](short/CradleWM-Short-LaTeX.zip) |
+| Long · 71 pages | [Read the long paper](long/CradleWM-Long.pdf) | [Source](long/source/article.tex) · [Table checks](long/figures/) | [Download ZIP](long/CradleWM-Long-LaTeX.zip) |
+
+The short edition devotes its eight-page main text to one learner. Pages 2–3 describe how it tests a candidate update, pages 5–7 separate the effects of state, storage and action selection, and page 8 compares four models. The long edition includes the research history, the original comparisons and the learned magnetic recurrence on page 71. The additional conditional replay appears in the short edition.
+
+## Build either current edition
+
+In a fresh checkout, open `short/source` or `long/source`. In a standalone bundle, open `source` after extraction. Both contain the figures, bibliography and local style files. Use a TeX Live installation with pdfLaTeX and BibTeX.
+
+~~~sh
+pdflatex -interaction=nonstopmode -halt-on-error article.tex
+bibtex article
+pdflatex -interaction=nonstopmode -halt-on-error article.tex
+pdflatex -interaction=nonstopmode -halt-on-error article.tex
+~~~
+
+Each ZIP contains the named manuscript, bibliography, local style files and figures for typesetting. The [research directory](../research/studies.md) contains the algorithms and aggregate tables. For the short paper, [replay the experiment from the simulators](../research/stage24/README.md). Additional plotting and analysis scripts in the figures directories use locally generated study outputs. The two public PDFs carry the author's name. Their hashes and the source bundle hashes are listed in the [release manifest](../research/studies.sha256).
+
+## Historical manuscript and analyses
+
+The [20 December Stage 13 edition](https://github.com/m4ngod/CradleWM/blob/4c18f31b5968c0f7f31e56a93c7a123e77e8c789/CradleWM-1.0-Preprint.pdf) extends the [19 December edition](https://github.com/m4ngod/CradleWM/blob/8d118d82093ce154ff64cdca604f5aa0f41926c7/CradleWM-1.0-Preprint.pdf). Its editable sources are in [source](source/). The historical program experiments and the equal-size comparison use the archived code and aggregate evidence in this directory. The [three subsequent studies](../research/README.md) have separate simulators, fitted programs, tests and instructions.
  
 The equal-size comparison averages over uniform subsets of 63 out of 165 program-derived locations, with a single proposal per review. The expected recovery fraction differs from the observed fraction for the complete set. The motion study separates the matched JEPA comparison from the trajectory predictor. The new material follows changes of grammar, experiment design and memory capacity, including the outcomes that motivated each revision.
 
-## Build the paper
+## Build the historical Stage 13 paper
 
 From source/ in a fresh extraction, use pdfLaTeX (tested on TeX Live 2026) with the standard LaTeX packages. A prebuilt bibliography and vector figures are included.
 

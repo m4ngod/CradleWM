@@ -1,3 +1,11 @@
+# Research update (2026-12-21)
+
+* Publish the [13-page short edition](paper/short/CradleWM-Short.pdf) and [71-page long edition](paper/long/CradleWM-Long.pdf) of *Beyond JEPA. CradleWM and a New Generation of World Models*. Each has a standalone source bundle and a browsable manuscript. The established preprint link serves the short edition.
+* Add the Stage 14 shared learner and Stage 15 component updates, fitted programs and diagnostics. Include the sequential studies through Stage 19 and the Stage 20 module composition study with its matched-history and held-out follow-up.
+* Publish the mechanism construction studies from Stages 21 and 22, the active experiments from Stage 23 and the unified Stage 24 learner, instrument-transfer tests, state interventions and comparator implementations.
+* Separate the original eight Stage 24 contrasts from the conditional experiment replay added in the short edition. Add a command to verify both editions and the public study records.
+* Provide [aggregate tables and study protocols](research/studies.md). The public replay refits the learner directly from the simulators and compares the three policy means. Individual score tables, saved decisions and raw measurement files are excluded. The original 1.0.0 API is unchanged.
+
 # Research update (2026-12-20)
 
 * Update the English preprint through Stage 13 under the original title. Preserve the previous editions in Git history and add editable sources, bibliography and vector figures.
@@ -20,4 +28,3 @@
 * Keep the current predictor on rejection. Record paired scores and expose a serial update API that commits both forecasts before measuring the challenge. Reject duplicate histories and invalid inputs.
 * Preserve the R5b active policy, scalar and eigensystem candidate classes and default zero response. Previous zero-reference decisions were replayed.
 * Separate the core from the retrospective three-contact, planar planning and robot video adapters. Include a repeated-encounter experiment with an abrupt change of law.
-
