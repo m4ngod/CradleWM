@@ -16,7 +16,7 @@ The braked shaft and sliding stage each couple motion to another evolving state.
 
 \section{Prediction under matched observations}
 \label{sec:bench}
-We returned to the six families of Table~\ref{tab:loop}. Each learner received the same 14 source paths, including the two CradleWM selected, and three new-sensor paths. We held observations fixed and let computation vary. Vector JEPA predicts masked embeddings \citep{ijepa,vjepa2,vic}. Our COMET adaptation uses competing experts \citep{comet2024}. Classical identification (ID) selects among 44 models.
+On the six families of Table~\ref{tab:loop}, all methods saw 14 source paths (two selected by CradleWM) and three new-sensor paths. Computation varied. Vector JEPA predicts masked embeddings \citep{ijepa,vjepa2,vic}. COMET uses competing experts \citep{comet2024}. ID selects among 44 models.
 
 \begin{center}
 \begin{minipage}{\columnwidth}
@@ -40,7 +40,7 @@ Slider & \textbf{.1711} & .3122 & .4462 & .1916\\
 \end{minipage}
 \end{center}
 
-CradleWM reduced eight-step error by 60.07\%, 70.25\% and 39.39\% respectively. It led on 44, 48 and 37 of 48 settings. With changed dynamics included, our earlier three-family study found reductions of 45.03\%, 55.05\% and 18.08\% (Table~\ref{tab:horizons}).
+Against JEPA, COMET and ID, CradleWM cut eight-step error by 60.07\%, 70.25\% and 39.39\%, winning 44, 48 and 37 of 48 settings, respectively. On the pumped tank, eight-step MAE for CradleWM and JEPA was $.09344$ vs.\ $.10997$ at the source and $.17588$ vs.\ $.13770$ after remapping. At 32 steps, remapped MAE was $.26809$ vs.\ $.14778$. Including changed dynamics, the earlier three-family study found reductions of 45.03\%, 55.05\% and 18.08\% (Table~\ref{tab:horizons}).
 
 \paragraph{From surprise to reusable knowledge.}
-Surprise can expose a physical violation \citep{plato}. Prior systems distinguish hypotheses by action \citep{sde,resilient,bongard07,plan2explore} or combine model proposals with experimental design \citep{atlas26,mda26}. Predictive states encode history through tests \citep{psr}, and programs can change through interaction \citep{worldcoder}. In this earlier graph experiment an accepted rival predicts a history effect, faces that test and travels without its sensor weights. The expansion study can instead replace a pilot and test the new proposal separately.
+Surprise can expose a physical violation \citep{plato}. Prior systems distinguish hypotheses by action \citep{sde,resilient,bongard07,plan2explore} or combine model proposals with experimental design \citep{atlas26,mda26}. Predictive states encode history through tests \citep{psr}, and programs can change through interaction \citep{worldcoder}. The graph predicts a history effect and, if validated, transfers without its sensor weights. The expansion study tests each replacement for the pilot separately.

@@ -27,17 +27,23 @@ Horizon & Graph search & JEPA & COMET & ID\\
 Vector JEPA predicts masked embeddings with a recurrent action-conditioned predictor and a moving target encoder \citep{ijepa,vjepa2,vic}. A separately fitted probe predicts readings. The encoder maps five readings to twelve features. The 32-unit predictor trains with four prefix masks, a variance floor and up to 160 AdamW updates, selected by validation. The COMET adaptation uses five competing experts \citep{comet2024}. ID includes linear, autoregressive and kernel models. Alternatives can retain a source predictor, recalibrate it or fit locally. Vector JEPA can also recalibrate the latent probe. We train each predictor on the observations available within its task.
 \newpage
 \subsection{Prediction across two horizons}
-Relative to vector JEPA, graph search reduced mean terminal MAE by 60.07\% at eight steps and 54.57\% at 32, winning 44 and 43 of the 48 paired settings. At eight steps the reductions were 70.94\% at the source and 49.20\% after remapping. The absolute eight-step gains over JEPA, COMET and ID were $.15304$, $.24025$ and $.06611$. Intervals adjusted for the three comparisons were $[.13758,.16756]$, $[.22610,.25356]$ and $[.05460,.07724]$.
+CradleWM achieved lower mean eight-step terminal MAE than vector JEPA in five of six system families and 44 of 48 settings (Table~\ref{tab:models}). On the pumped tank, sensor remapping reversed CradleWM's lead at the source.
 
-On the pumped tank the graph search led JEPA at the source but lost after remapping. At eight steps the remapped errors were $.17588$ and $.13770$. At 32 they were $.26809$ and $.14778$. ID won the eight-step two-instrument mean on that family (Table~\ref{tab:models}). The transfer step can reverse a source advantage even when the underlying process stays fixed.
+At eight steps, CradleWM reduced MAE relative to vector JEPA by 60.07\% overall, 70.94\% at the source and 49.20\% after remapping. At 32 steps, it reduced mean MAE by 54.57\% and won 43 of 48 settings. The absolute eight-step gains over JEPA, COMET and ID were $.15304$, $.24025$ and $.06611$. Intervals adjusted for the three comparisons were $[.13758,.16756]$, $[.22610,.25356]$ and $[.05460,.07724]$.
 
 \subsection{How strong is the local alternative?}
-A separate six-family replication used twelve acquisitions per setting. The original definition required a source improvement and actual reuse with gains over the previous record and no record of at least $.05$ and $10\%$ each. Of 576 acquisitions, 478 passed. The recipient-only strict test compares against forced graph reconstruction and two erasures. It passed 419 times, falling to 338 with local bounded search. All these successes also passed the source margin empirically. These counts use a different reference and absolute margin from Table~\ref{tab:chain}.
+In a separate six-family replication, 478 of 576 acquisitions completed the learning loop (Table~\ref{tab:loop}). Each required a source improvement and actual reuse with gains of at least $.05$ and $10\%$ over both the previous record and no record. The strict recipient test adds forced graph reconstruction and two state erasures as controls. CradleWM achieved 419 strict transfer successes, including 338 that also surpassed the expanded local reconstruction baseline with bounded search. All 419 met the source margin.
 
-In that replication offering every fitted proposal with local veto gave $.10891$ versus $.11204$ with the source gate. The gain was $.00313$ $[.00088,.00587]$. Forced use of all proposals yielded $.10502$. When the process changed from a harvester to a pumped tank, forced transfer increased error in all 96 attempts. A local decision can protect against a changed process and discard useful features under a pure change of sensors.
+In this replication, offering every proposal with local veto reduced MAE from $.11204$ with the source gate to $.10891$, a gain of $.00313$ $[.00088,.00587]$. Mandatory adoption yielded $.10502$.
 
-\paragraph{A physical reference.}
-On a separately designed simulated film, 42 of 48 acquisitions wrote a graph. Mean held-out $R^2$ for the hidden molecular fraction was $.925$ among these 42. Across all 48 trials, 31 cleared both predictive margins. Two other mechanical devices produced no writes in 96 acquisitions. The film provides a direct check on how closely a learned state follows a physical quantity.
+\paragraph{Transfer across mechanisms.}
+In the earlier cohort, harvester rules met the strict reuse criterion in 48 of 96 transfers to a gravity-fed tank. Forcing the same proposals on a pumped tank raised error relative to the previous record in all 96 attempts (Appendix~\ref{sec:memory}).
+
+\paragraph{Recovering a physical state.}
+On a separately designed simulated film, CradleWM wrote 42 graphs in 48 acquisitions. These graphs tracked the hidden molecular fraction with mean held-out $R^2=.925$. Across all 48 trials, 31 cleared both predictive margins.
+
+\paragraph{Adapting the state dimension.}
+The initial graph search produced no writes in 96 acquisitions on a braked shaft and a sliding stage. In 48 fresh acquisitions on these devices, a dense recurrent model with adaptive state dimension wrote 25 rules, of which recipients reused 13 (see the mechanical outcomes below Table~\ref{tab:rnn27}).
 \clearpage
 \section{Relation to established methods}
 \label{sec:related}
