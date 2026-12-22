@@ -38,11 +38,11 @@ Representative & .17381 & 4.34\% & .13764\\
 \end{center}
 
 \paragraph{Where did the gain come from?}
-The representative probe reduced MAE by 26.36\% relative to blind selection. Shuffling choices within destination type attributed 88.23\% of this gain to allocating slots across types. Calibration alone came close. The gain over random pairs was .00093 (adjusted interval $[-.00093,.00255]$).
+The representative probe achieved $.17381$ MAE across all cases versus $.17530$ for calibration alone and $.23603$ for blind selection. Shuffling choices within destination type attributed 88.23\% of the 26.36\% improvement over blind selection to slot allocation across types. The gain over random pairs was $.00093$ (adjusted interval $[-.00093,.00255]$).
 
 \subsection{When calibration cannot identify a rule}
-A secondary spring engages only when an action projected onto a unit vector exceeds a stop at .52 or .71. Reversing the mounting flips the sign of its contribution. For calibration in $[-.30,.30]^2$, every projection is at most $.30\sqrt{2}<.52$. From reset, both modes therefore give identical noisy observation laws for any number of calibration paths.
+A secondary spring engages when a projection onto a unit vector exceeds .52 or .71. Reversing the mounting reverses its force. Calibration actions in $[-.30,.30]^2$ project to at most $.30\sqrt{2}<.52$, so both mountings yield identical observation laws from reset at any calibration budget.
 
-We trained one predictor per mounting and randomized which to trust initially. For each draw both modes faced the same three calibration paths, candidate pairs and noise. With equal priors any response-blind switch rate $s$ gives accuracy $(1-s)/2+s/2=1/2$. We then allowed one full-range pair and fixed the decision rule across policies.
+We fit one predictor per mounting and chose one at random. Both modes shared three calibration paths, candidate pairs and noise per draw. With equal priors, any response-blind switch rate $s$ yields accuracy $(1-s)/2+s/2=1/2$. Each policy then used one full-range pair and the same decision rule.
 
 Across 24 settings, six fitted pairs per setting and 32 draws per pair, the history contrast corrected 4,606 of 4,608 wrong choices and kept all 4,608 correct ones. Accuracy reached \textbf{99.98\%}, versus 85.87\% for random pairs, 91.92\% for coverage and 90.80\% for maximum energy. The gain over coverage was 8.06 percentage points (adjusted interval $[6.27,9.91]$).

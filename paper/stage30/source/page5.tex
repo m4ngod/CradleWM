@@ -8,7 +8,7 @@ Fit an affine response to twelve paths. For a unit vector $v$ let $b_v=\max_{u\i
 \[
  z_t=f\!\left(\rho z_{t-1}+[v^\top u_t-\tau]_+\right).
 \]
-The alternatives use the identity or a saturating nonlinearity with $f(0)=0$. By induction, the coordinate is zero on every path inside the convex hull of past commands. Adding it to one reading yields another executable predictor with exactly the same fitted values. Untried commands outside that hull can separate predictions. This guarantee is specific to the chosen family. Four observed corners silence the entire dictionary even if memory depends on two large, opposite commands in sequence.
+The alternatives use the identity or a saturating nonlinearity with $f(0)=0$. By induction, the coordinate is zero on every path inside the convex hull of past commands. Adding it to one reading yields another executable predictor with exactly the same fitted values. Untried commands outside that hull can separate predictions. Four observed corners silence the entire dictionary even if memory depends on two large, opposite commands in sequence.
 
 We generate 336 such alternatives by varying the direction, threshold, decay and activation. The learner starts an experiment if the largest RMS history difference over these alternatives and 64 pairs exceeds twice the sensor noise standard deviation. This criterion tests what the current data leave open.
 

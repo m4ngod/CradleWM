@@ -1,22 +1,22 @@
 \begin{abstract}
-Infants test surprising events by acting on the objects involved. We propose \textbf{active falsification} as a biologically inspired paradigm for world models. In CradleWM a prediction guides an experiment, and the outcome teaches the model how to update its internal state. The learner repeats a command after different histories and uses the difference in responses to learn how much of the past to retain. A second instrument tests the learned rule through new sensors. Across 432 dynamic trials on six simulated devices, all three exploration strategies produced identical recipient predictions with fixed rules. Once the learner could revise its rules, targeted experiments reduced recipient error by $3.81\%$ relative to random exploration and $3.49\%$ relative to ensemble disagreement at the same interaction budget.
+Infants investigate surprising events by acting on objects. We propose \textbf{active falsification} as a biologically inspired paradigm for world models. CradleWM designs experiments to expose where its predictions fail. It repeats a command after different histories and uses the discrepancy between predicted and measured history effects to revise its state equation. A second instrument tests the learned rule through new sensors. Across 432 dynamic trials on six simulated devices, three exploration strategies produced identical recipient predictions with fixed rules. With rule revision, targeted experiments reduced recipient error by $3.81\%$ relative to random exploration and $3.49\%$ relative to ensemble disagreement at the same interaction budget.
 \end{abstract}
 
 \section{How does experience become knowledge?}
 An infant who sees an object appear to pass through a wall may bang it on a surface. After seeing an object appear to defy gravity, the infant may drop it \citep{stahl}. Providing a plausible explanation can change how long exploration lasts \citep{perez}. The choice of action reveals which expectation the child is testing.
 
 \paragraph{From prediction to active falsification.}
-Joint-embedding predictive architectures learn to predict a target representation from context \citep{ijepa,vjepa2}. We give predictions a second role. They tell the learner which experience to seek next.
+Joint-embedding predictive architectures learn to predict a target representation from context \citep{ijepa,vjepa2}. In active falsification, the learner uses its predictions to design an experiment that could rule out a whole class of explanations.
 
-\textbf{CradleWM} constructs competing explanations that agree on familiar actions. It chooses an experiment that could rule out an entire class of explanations. The discrepancy it seeks becomes a training signal for a new state equation. The learner can then pass that equation to another instrument, which learns its own way to read the state.
+\textbf{CradleWM} uses the same comparison to choose an action and learn from it. Before acting, it predicts which commands will give different responses after different histories. After acting, it uses the error in that predicted difference to train a state equation. A second instrument receives the equation and learns how to read the state through its own sensors.
 
 \paragraph{One command, two histories.}
 Consider a duct with five pressure taps. Gentle commands leave a side cavity quiet. Stronger commands may elicit an immediate response or start an oscillation. The learner tried the same command from rest and after four other commands. The third tap read $-.672$ and $-.068$. An instantaneous predictor gave $-.522$ both times. A recurrent predictor gave $-.560$ and $-.091$.
 
-The difference tells us that the past matters. How much of it should the model retain when the next command arrives? We let the learner estimate that dependence from the very experiments it chose to expose memory.
+The two readings expose the influence of history. The next question is how much of that history to retain when a new command arrives. CradleWM learns this dependence from the experiment it designed to reveal it.
 
-\paragraph{What the learner can teach.}
-We separate two decisions experimentally. Which actions should the model try? What may it change after observing their consequences? Figure~\ref{fig:editgain} shows how the two decisions interact. The value of choosing a question emerges when its answer can change the state equation.
+\paragraph{From an experiment to transferable knowledge.}
+We vary which questions the learner asks and whether it uses the answers to revise its rules. Figure~\ref{fig:editgain} shows how these decisions interact. With targeted experiments, revision reduced recipient error by more than twice as much as it did with random exploration.
 
 \paragraph{Prediction on common observations.}
 A separate benchmark tests the graph-search version of CradleWM against a task-trained vector JEPA on the same observations. Across six systems, graph search reduced mean eight-step prediction error by $60.07\%$ (Section~\ref{sec:matched28}).
