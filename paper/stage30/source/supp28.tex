@@ -1,4 +1,4 @@
-\section*{Reproducing the initial fixed-rule study}
+\section*{Reproducing the Initial Fixed-Rule Study}
 \label{app:diag28}
 \paragraph{Reset and alignment.}
 For every diagnostic pair, sample eight commands independently from the legal square. Let $A$ be the first four and $B$ the next four. Simulate both $AB$ and $BA$ from reset. Rotate the second sequence of readings by four positions to align commands. A match compares the same block and within-block position in two contexts. Only the first command of a block compares an empty prefix to a nonempty one. The later matches also share the preceding part of that block. The learner has no mode labels or access to the simulator reference.
@@ -22,7 +22,7 @@ Each acquisition begins with twelve uniformly sampled paths in $[-.23,.23]^2$. T
 Every policy transmits only the chosen features. At the recipient compare a local affine fit and a fit with imported features, using leave-one-path-out error on the three remapped paths. Prefer local learning unless the added features reduce mean absolute error by more than .004. All coefficients are then fitted to the three paths. The only information about the instrument available to the learner is in these observations. Reuse accuracy assumes reset and action semantics persist through remapping.
 
 \clearpage
-\section*{Paired evidence for model revision}
+\section*{Paired Evidence for Model Revision}
 \paragraph{Sampling and controls.}
 Each sample has three fixed designs, eight settings per design and four independent acquisitions per setting. The three modes share the same initial observations and exogenous draws. The earlier history policy uses the original matched-suffix audit pools. The new policies use their first paths to form crossed pairs. All four-pair policies have equal observation budgets. Only the matched three-way arms fix both candidates and audit pools. The secondary search admits the earlier proposal as a fourth candidate, assigning it to the current-law class if empty, to instantaneous if all retentions vanish, and to the dynamic class otherwise. It competes on the same four crossed pairs as the original three. In the known instantaneous cohort, 53 of the 96 earlier proposals contained only zero-retention features.
 

@@ -2,7 +2,7 @@
 Infants investigate surprising events by acting on objects. We propose \textbf{active falsification} as a biologically inspired paradigm for world models. CradleWM designs experiments to expose where its predictions fail. It repeats a command after different histories and uses the discrepancy between predicted and measured history effects to revise its state equation. A second instrument tests the learned rule through new sensors. Across 432 dynamic trials on six simulated devices, three exploration strategies produced identical recipient predictions with fixed rules. With rule revision, targeted experiments reduced recipient error by $3.81\%$ relative to random exploration and $3.49\%$ relative to ensemble disagreement at the same interaction budget.
 \end{abstract}
 
-\section{How does experience become knowledge?}
+\section{How Does Experience Become Knowledge?}
 An infant who sees an object appear to pass through a wall may bang it on a surface. After seeing an object appear to defy gravity, the infant may drop it \citep{stahl}. Providing a plausible explanation can change how long exploration lasts \citep{perez}. The choice of action reveals which expectation the child is testing.
 
 \paragraph{From prediction to active falsification.}
@@ -34,7 +34,7 @@ Targeted &\color{teal!85!black}\rule{102.56pt}{5pt}&\textbf{.01508}\\
 \captionof{figure}{\textbf{What did the learner gain from its own experiment?} Each bar shows the drop in recipient mean absolute error (MAE) from the common fixed-rule baseline of $.22496$ across 432 dynamic trials. All methods use 30 source paths and three recipient paths.}\label{fig:editgain}
 \end{minipage}\end{center}
 \clearpage
-\section{Constructing a testable alternative}
+\section{Constructing a Testable Alternative}
 \label{sec:models}
 Each path begins at reset. Actions $u_t\in[-1,1]^2$ produce five readings $y_t$. The learner must predict a path from commands alone. An acquisition comprises one calibration, one fitted set of rivals and all subsequent decisions on one simulated setting and mode. We model three families of responses.
 \begin{align}
@@ -45,7 +45,7 @@ M_2 &: \quad a(u_t)+g_2(u_t)+h(z_t,u_t),\nonumber\\
 \end{align}
 The affine map $a$ is fitted to twelve eight-step paths in $[-.23,.23]^2$. All three modes of each device have the same observation law there. We keep $a$ fixed throughout the main study. A separate check allows recalibration.
 
-\subsection{Agreement on every familiar history}
+\subsection{Agreement on Every Familiar History}
 For a direction $v$, let $b_v$ be the largest projection of a calibration command onto $v$. A scalar candidate takes the form
 \[
  z_{t+1}=f(\rho z_t+[v^\top u_t-\tau]_+),\qquad
@@ -55,7 +55,7 @@ Every command in the convex hull of calibration inputs has projection at most $b
 
 The geometry determines which rivals the learner can construct. Once calibration covers all four corners, every such coordinate is silent on the whole action square. An effect triggered by a particular ordering of familiar commands then calls for a different construction.
 
-\subsection{From an action proposal to a fitted rival}
+\subsection{From an Action Proposal to a Fitted Rival}
 Four pairs of paths share their last three commands. We select among 32 pairs per round by averaging squared differences on that suffix across 336 possible updates, discounting previously excited coordinates. This first exploration depends on actions alone. We fit a pilot with at most one coordinate on the eight paths and select a fifth pair by the pilot's predicted history effect. In the first study, the fifth selection varied across modes in 73 of 96 matched triplets.
 \newpage
 \begin{center}\begin{minipage}{\columnwidth}
@@ -89,7 +89,7 @@ The learner transmits the selected directions, thresholds, nonlinearities and re
 \paragraph{Testing the need for memory.}
 Both rivals can predict a large departure from $a$. To test whether the past matters, we repeat each command after different histories. This lets us challenge every stationary instantaneous predictor at once.
 \clearpage
-\section{One intervention, two tests}
+\section{One Intervention, Two Tests}
 \label{sec:cross}
 \begin{center}\begin{minipage}{\columnwidth}
 \centering\small
@@ -105,7 +105,7 @@ Reset 2&\blockB&\blockA\\
 
 Execute $AB$ and $BA$ from independent resets and rotate the second array of readings by four steps. Each of the eight rows now matches the same command in two contexts. Only the first command in each block compares rest directly with a nonempty prefix. Later commands also share the earlier part of that block.
 
-\subsection{Testing classes with imperfect rivals}
+\subsection{Testing Classes with Imperfect Rivals}
 Write $\mu_i,\mu'_i$ for the noise-free means at a matched command. The best common response obeys
 \[
 \min_b\big(\|\mu_i-b\|^2+\|\mu_i'-b\|^2\big)
@@ -124,7 +124,7 @@ Conditional on the selected inputs, fresh independent Gaussian noise of known SD
 \paragraph{Which histories can the test distinguish?}
 Consider a device with a parity bit reset on every path. It adds $[u_{t-1,1}-.23]_+$ to the first reading on even steps alone. Calibration never activates the addition. A four-step shift preserves parity and every even command retains its predecessor within the block. Thus $T_h$ has zero noncentrality for every allowed pair despite genuine memory.
 \newpage
-\subsection{Choosing the pair before seeing it}
+\subsection{Choosing the Pair before Seeing It}
 From each of four independent pools of 32 pairs, the learner selects the largest
 \[
  \log(1+S_g+s_g)+\log(1+S_h+s_h).
@@ -133,7 +133,7 @@ Here $s_g$ substitutes the $M_1$ prediction for the observations in $T_g$ on a s
 
 All four choices precede the first diagnostic reading. They depend on earlier formation measurements through the fitted rivals. In the first study, the first choice varied across modes in every matched triplet.
 
-\subsection{Separating evidence from deployment}
+\subsection{Separating Evidence from Deployment}
 At a fixed budget we test $T_h$ at upper tail $.025$. A rejection gives diagnosis 2. Otherwise rejection by $T_g$ at $.025$ gives diagnosis 1, and the remaining cases receive 0. A history effect can influence both statistics, which is why the difference takes precedence.
 
 In the fixed-rule study we rank eligible models on these same readings. The lowest loss wins among classes at or below the diagnosis, with ties favoring the simpler model. We weight all-step MAE by $.58$ and terminal MAE by $.42$. Fresh paths measure prediction error.

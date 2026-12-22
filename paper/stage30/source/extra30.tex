@@ -1,4 +1,4 @@
-\section{Revising the computation that travels}
+\section{Revising the Computation That Travels}
 \label{sec:detail30}
 \paragraph{A paired intervention on the learning process.}
 A device has two inputs, five outputs, reset between paths and Gaussian measurement noise of standard deviation $.035$. Each design has twelve fixed parameter settings. In each of six repetitions we draw a new acquisition with a coupled affine, instantaneous and dynamic version. Each method uses 240 source time steps and 24 recipient steps. Queries are chosen as a batch after 22 common paths. Random takes the first draw in each of two independent pools of 32 pairs. Full maximizes total squared pairwise distance over the three forecasts. The targeted method accumulates the two contrasts of Section~\ref{sec:cross} within that batch. All three take the first draws in two further independent pools for validation. Thus all methods use crossed orders and common initial exploration. The experiment measures the incremental value of ranking two questions. Compute varies.
@@ -23,7 +23,7 @@ At setting 1, repetition 0, the revision reduced source MAE from $.19423$ to $.1
 The anonymous supplement runs with \texttt{python -B reproduce.py 6}. Seeds 270410 and 270611 index draws by design, setting and repetition with offsets 1201 (development) and 3201 (confirmation). Predictions are sealed before scoring on 128 clean paths at each instrument. Each target uses a fresh orthogonal mixture over the same underlying device. A separate audit reconstructs choices and losses. A further check reconstructs all 4,752 local selection folds across both grids and compares their stored means. It sets each learned input dependence to zero while retaining the constant adjustment and tests for feature differences above $10^{-9}$ on the observed training paths. This check identifies where $\beta$ changes the computation on observed paths.
 
 \clearpage
-\section{Paired results on the six new designs}
+\section{Paired Results on the Six New Designs}
 \label{sec:detailres30}
 \begin{center}
 \captionof{table}{\textbf{Recipient endpoint MAE by design.} Each row has 72 dynamic acquisitions. Frozen agrees across selectors. The three editable methods share a candidate construction procedure. The last columns count targeted new-rule successes and all targeted-edit outcomes worse than the local affine fit by more than $10^{-10}$.}\label{tab:design30}

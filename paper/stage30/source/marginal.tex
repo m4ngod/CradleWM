@@ -1,5 +1,5 @@
 \clearpage
-\section*{Which part of a transferred rule is useful?}
+\section*{Which Part of a Transferred Rule Is Useful?}
 \paragraph{Fixed offers in the dynamic cohort.}
 For each of the 96 dynamic acquisitions we took the archived predictions for the two fitted alternatives, irrespective of the actual diagnosis. Both use the original six instantaneous features and the same ten formation paths. The second also includes six history features, and refits the coefficients on the first six. We compare all acquisitions without selecting on success. These retrospective comparisons change the number of coefficients. They measure the two fitted packages, leaving a separate role for the earlier equal-width experiment.
 
@@ -34,5 +34,6 @@ We paired the original rows using the acquisition key. With four pairs, changing
 \paragraph{One pair versus four.}
 Against random selection, the mean reduction in recipient error over all 288 cases was $.001846$ $[.000703,.003142]$ at one pair and $.000091$ $[-.000087,.000399]$ at four. Against Full, it was $.000079$ $[-.000107,.000289]$ and $.000018$ $[-.000025,.000069]$. These retrospective intervals use 20,000 paired setting resamples within design, seed 290621. The script \texttt{audit/transfer.py} reconstructs the comparisons and the case counts. The local decision uses all-step validation loss, while the endpoint uses the last step. Fixed offers leave the saved diagnostic paths unallocated.
 
+\clearpage
 \paragraph{How the experiments fit together.}
 The simulations trace three steps in learning a transferable rule. The crossed experiments test which observations reveal memory using two fitted corrections to an affine predictor and an optional fourth rival (Section~\ref{sec:results28}). The earlier comparator uses pairs with a common suffix. The equal-width experiments measure what recurrence adds at a fixed feature count (Appendix~\ref{sec:mechanism28}). The revision study uses the measured history effects to change the recurrence and evaluates it through new sensors (Sections~\ref{sec:edit} and~\ref{sec:travel}). The prediction benchmark in Section~\ref{sec:matched28} uses the graph-search learner with a bounded-state alternative on six families.

@@ -1,9 +1,9 @@
 \clearpage
-\section{Earlier studies of the learning loop}
+\section{Earlier Studies of the Learning Loop}
 \label{sec:design}
 In the original study, we fixed the learner, benchmarks and comparison plan before three independent internal designers implemented the simulators. Each received the same measurement interface and a brief specifying one physical domain with a hidden scalar process. The learner saw only actions and sensor readings. We used a single search space and a single set of thresholds across the three families.
 
-\subsection{Three ways the past matters}
+\subsection{Three Ways the Past Matters}
 \paragraph{Grain dispenser.}
 A lever admits grain and a wheel meters it out. Two histories can leave different amounts in the hopper even though the wheel is still. The consequence appears when a later command asks for more than remains.
 
@@ -15,7 +15,7 @@ Two coil currents set a field. Magnetization approaches a saturating response at
 
 Each family has eight settings from three binary parameter choices. We repeat the entire learning process three times per setting with new training data, noise and test paths. This gives 72 acquisitions on 24 settings. Each acquisition begins with empty memory. The simulator starts from its own physical reset. All predictors know that the instrument reads zero before the first action. Appendix~\ref{app:worlds} specifies the dynamics.
 
-\subsection{One source, three independent destinations}
+\subsection{One Source, Three Independent Destinations}
 After a source visit $S$, we copy the same saved rule into three separate learning problems. No destination receives data or decisions from another.
 
 \emph{New instrument $R$.} A fixed orthogonal transformation mixes the five channels. Dynamics, information and noise scale are preserved. This is the primary test of whether the learner isolated a rule from its instrument.
@@ -24,7 +24,7 @@ After a source visit $S$, we copy the same saved rule into three separate learni
 
 \emph{Different family $X$.} The source of the next designer in cyclic order supplies the target, with new paths. This tests reuse outside the design brief.
 
-\subsection{How to isolate a contribution}
+\subsection{How to Isolate a Contribution}
 \label{sec:intervene}
 We intervene at three points in the same run. Each intervention leaves the preceding observations fixed.
 
@@ -37,7 +37,7 @@ Keep the pre-test rule, remove the record altogether or supply the accepted upda
 \paragraph{Choice of experiment.}
 Hold the two fitted predictors and action pool fixed. Compare Eq.~\eqref{eq:choice} with a random pair and a pair chosen for action coverage. Every policy pays for two trajectories. We couple their noise by measurement slot. A fourth arm stores the rival unconditionally and still lets the destination decline it.
 
-\subsection{Predictions and uncertainty}
+\subsection{Predictions and Uncertainty}
 Training commands are independent uniform draws on $[-1,1]^2$ except for the two chosen paths. We add independent Gaussian noise to all five readings. Before scoring, we commit predictions and decisions. Each visit has 512 independent evaluation paths per horizon. We average absolute error across five noiseless terminal readings and paths. Eight steps is the primary horizon. The 32-step test uses the same models without further training.
 
 For source discovery the evaluator sets $L=0.2\max(0.1,s_y)$, where $s_y$ is the RMS of all 2,560 clean terminal readings on 512 paths after subtracting each channel's mean. A predictor meets the target if its terminal MAE is at most $L$. Only the evaluator sees $L$.

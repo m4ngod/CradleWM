@@ -1,9 +1,9 @@
 \panelpage{magnet}{\textbf{What does the new variable represent?} A. The same affine map aligns the learned state with the magnetic moment on both paths in Figure~\ref{fig:case}. Color identifies the path. B. The same map on 512 unseen paths of eight steps. The diagonal marks equality. Only the evaluator sees magnetic moment.}{fig:state}
-\section{Discovering a physical state}
+\section{Discovering a Physical State}
 \label{sec:physical}
 The actuator in Figure~\ref{fig:case} follows a field-dependent relaxation law. What does the learner's recurrence remember about this process after each action?
 
-\subsection{An executable hypothesis}
+\subsection{An Executable Hypothesis}
 Write $x,y$ for the current commands and $z$ for the previous state. In the second acquisition of setting c7, the learned update, rounded to three decimals, was
 \begin{align}
  a&=[-.045+1.026x+.814y+1.030z]_+,\nonumber\\
@@ -17,7 +17,7 @@ Here $[\,\cdot\,]_+$ denotes the positive part. The reference moments at the end
 
 To evaluate the state we fit one scalar affine map per acquisition on 128 separate calibration paths. In this case it was $0.693z-0.036$. It explained 96.2\% of moment variance on unseen paths (Figure~\ref{fig:state}B). At the source, the graph reduced terminal MAE from 0.24584 to 0.06734. With new sensors the unchanged update scored 0.12727, compared with 0.25780 for forced local construction.
 
-\subsection{Across all eight magnetic settings}
+\subsection{Across All Eight Magnetic Settings}
 All 24 magnetic acquisitions recovered the moment. Held-out $R^2$ ranged from 0.914 to 0.974, averaging 0.947. Subtracting the across-path mean at each time from both traces gave a mean of 0.948. Thus the association persists among paths at the same step. Fourteen updates used two nodes and ten used three.
 
 \begin{center}
@@ -41,7 +41,7 @@ Construct a fresh rule & --- & .22801\\
 
 \paragraph{Does the predictor use the recovered quantity?}
 A register might correlate with a physical variable even if the readout ignores it. Exchanging states increased source error in every magnetic acquisition. On average, error rose by a factor of 3.91 (Table~\ref{tab:erase}). Even a readout trained specifically to compensate for a cleared state incurred three times the original error. The predictor depended on which history had produced the value.
-\subsection{What identifies the state?}
+\subsection{What Identifies the State?}
 Consider the two force channels. For currents $x,y$ and field $B=x+\kappa y$, let $m'$ denote the moment after this command. The forces are $(x,y)(0.7B+3m')$. For a shared command $B$ cancels, giving
 \begin{equation}
   (\Delta F_1,\Delta F_2)=3(x,y)\,\Delta m'.

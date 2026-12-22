@@ -1,4 +1,4 @@
-\section{Fitting a candidate rule}\label{app:fit}
+\section{Fitting a Candidate Rule}\label{app:fit}
 The following details allow reproduction from actions and readings alone. All thresholds are in the simulated instrument units. Neither the candidate search nor the validation functions take a simulator argument.
 
 \paragraph{Features and splits.}
@@ -39,7 +39,7 @@ The simulator replay reconstructs the second fit of actuator setting c7 from its
 The second branch opens on the original trigger or two path errors above .085. It takes positive parts, negative parts, magnitudes or squares of either command or normalized diagonal. It refines 960 initial parameter sets over thirteen rounds, prunes a 23-term readout and compares conditional three-fold readout losses. The simulations and benchmarks below describe the original study.
 
 \clearpage\onecolumn
-\section{Simulation and comparison details}\label{app:worlds}
+\section{Simulation and Comparison Details}\label{app:worlds}
 Each setting index $g=0,\ldots,7$ selects the low or high value of three parameters by its least to most significant bits, in the order listed below. All dynamics use dimensionless units. Each update precedes the corresponding measurement. At $R$, a reflection $I-2vv^\top/(v^\top v)$ acts on the five noiseless readings before adding independent measurement noise. The simulator files contain the sensor formulas for every destination.
 
 \paragraph{Dispenser.}
@@ -55,7 +55,7 @@ Coupling $\kappa$ is .42 or .72, mobility $\mu$ is .21 or .31 and susceptibility
 \]
 The channels are $(x,y,xf,yf,f^2/(1+.35f^2))$ with $f=0.7B+3m'$. The reflection uses $v=(1,-2,2,1,-1)$. At $D$ the specimen relaxes by nonlinear creep. At $X$ the dispenser leads to the harvester, the harvester to the actuator and the actuator to the dispenser at the same index, with independently drawn actions.
 
-\subsection{Competing predictors}\label{app:bench}
+\subsection{Competing Predictors}\label{app:bench}
 All alternatives receive zero reset readings and use three whole-path folds. Their validation loss averages .65 times all-step MAE and .35 times terminal MAE within each fold, then weights folds equally. The original source predictor, its linear and quadratic recalibrations, and a fresh fit compete at each destination. Recalibration uses ridge penalties .03, .16 or 1.5 and a free intercept. Vector JEPA can also recalibrate its predicted latent representation directly. Each selected calibration is fitted on all three destination paths.
 
 \paragraph{Vector JEPA.}
@@ -71,7 +71,7 @@ The search includes six finite impulse response models with two lifts and three 
 In this three-family experiment only, vector JEPA selected a source-based option on all 72 remapped instruments, as did the COMET adaptation. Identification did so on 68. Fitting and selection used CPU implementations with one linear algebra thread per worker. Median elapsed source time was 0.21 seconds for the CradleWM search, query and record fits, and 14.24 seconds for training the three comparison methods together. These timings exclude the subsequent audit and forecast scoring. The implementation records elapsed times for the group of comparison models as a whole.
 
 \clearpage
-\section{Paired contrasts and prediction horizons}\label{app:contrasts}
+\section{Paired Contrasts and Prediction Horizons}\label{app:contrasts}
 \begin{table}[!ht]
 \centering
 \caption{Eight planned comparisons. Differences are CradleWM minus control, so negative differences favor CradleWM. The two old-record controls at $R$ coincide by construction. All rows use the same 24 settings. For the three benchmark rows, the planned decision also requires a favorable mean in every family. The estimates and bounds are rounded separately.}
@@ -129,7 +129,7 @@ On the new instrument the learner reused 30 accepted graphs. At $D$ it reused 17
 For each contrast the bootstrap preserves the three acquisitions and all relevant tasks within each sampled setting. Its intervals describe variation among settings in these three fixed families. The comparison plan and learner were fixed internally before scoring. The separate experiment in Appendix~\ref{sec:replay} varies the query pool conditional on these fits.
 
 \clearpage
-\section{State recovery and repeatability}\label{app:audit}
+\section{State Recovery and Repeatability}\label{app:audit}
 \begin{table}[!ht]
 \centering
 \caption{Source and destination criteria. Counts cover 24 acquisitions per family. The columns need not be nested. Miss counts sources where all six initial predictors miss $L$. Discover adds the accuracy and intervention requirements. Trace counts stored graphs recovering the physical state. Audit extends discovery to the additional candidate library. Joint requires discovery, trace recovery and strict reuse at $R$. Full also requires the extended audit.}
@@ -155,7 +155,7 @@ We align the proposed register on 128 separate paths. On 512 fresh paths, pooled
 \paragraph{Extended audit.}
 Additional recurrent and cascade models and a hand-designed inventory program must all miss $L$ and lose by both margins. Two magnetic fits passed. The closest additional model missed $L$ by .00046 for c5 and .00251 for c7. At 4,096 new evaluation paths with decisions fixed, both passed again and c3 joined them. No resource setting passed the extended source test, trace recovery and strict $D$ reuse on all three acquisitions.
 
-\subsection{Conditional experiment replay}
+\subsection{Conditional Experiment Replay}
 \begin{table}[!ht]
 \centering
 \caption{Four post hoc contrasts across the same 24 settings. Each of the 72 original fits receives 128 fresh pools. Differences are active minus alternative. A larger signal and a smaller error favor the active policy.}
@@ -174,7 +174,7 @@ $R$ error & Coverage & .15420 & .16329 & $-.00908$ & $-.01146$ & $-.00698$\\
 
 We pair noise by slot and resample settings 30,000 times with tails $.025/4$.
 
-\subsection{Three tests with the learner frozen}
+\subsection{Three Tests with the Learner Frozen}
 
 We fixed the expanded search and original history contrast. The blind study used all three designs, each with two actions, five readings and an indirectly measured scalar. At $D$ we inverted all three setting bits within a family. At $X$ we cycled from shaft to film to sliding stage to shaft. The film produced 14 joint successes against the initial models. Two source discoveries also beat the extended library. Neither passed strict reuse. At $D$, 11 passed the initial joint test. At $X$ none did.
 

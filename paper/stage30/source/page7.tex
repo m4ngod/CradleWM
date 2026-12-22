@@ -1,9 +1,9 @@
 \clearpage
-\section{Expanding the explanation after rejection}
+\section{Expanding the Explanation after Rejection}
 \label{sec:expand}
 The first blind experiment exposed a bottleneck. The learner could find a counterexample but often had no satisfactory update to save. We revised the algorithm using those findings, froze it again, then commissioned three new simulations from separate AI sessions. We retained all three. The new procedure spends 18 additional paths per policy. Its controls share this budget.
 
-\subsection{Holding the original prediction fixed}
+\subsection{Holding the Original Prediction Fixed}
 Write $a(u)$ for the affine response fitted on the original twelve paths. We keep its coefficients fixed and predict
 \[
  \widehat y_t=a(u_t)+\sum_{j=1}^{k} c_j z_{jt}.
@@ -15,7 +15,7 @@ Four experimental pairs train a one-coordinate extension. The fifth tests both p
 
 Four fresh random pairs then test the fitted explanation using the pooled direction and mean loss gain. The learner either stores the new update or retains the original model. This final verdict asks whether the rule improves the measured predictions. The earlier absolute test determines when to search more broadly.
 
-\subsection{Three new physical systems}
+\subsection{Three New Physical Systems}
 \begin{center}
 \begin{minipage}{\columnwidth}
 \captionof{table}{\textbf{History $L_2$ acquisition.} Each row contains 32 fits. Error columns compare candidate updates on identical observations before the verdict. Joint adds hidden-state recovery to a successful learning loop.}

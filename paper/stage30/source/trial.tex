@@ -1,9 +1,9 @@
 \clearpage
-\section{The earlier matched-suffix test}
+\section{The Earlier Matched-Suffix Test}
 \label{sec:test}
 Active identification selects inputs to estimate dynamics \citep{activeid}. To test whether a prediction failed because the learner forgot a past event, CradleWM changes the beginning of a trajectory while holding its ending fixed.
 
-\subsection{Choosing two histories}
+\subsection{Choosing Two Histories}
 We draw 64 pairs of paths. Each pair has independent five-step prefixes followed by the same three commands. For a forecast $p$ of both paths, define the history effect
 \begin{equation}
  H(p)=\operatorname{vec}(p^{(1)}_{6:8}-p^{(2)}_{6:8})\in\mathbb R^{15}.
@@ -19,7 +19,7 @@ Let $p$ and $q$ be the incumbent and rival predictions for a candidate pair, $d=
 \end{equation}
 The first term rewards disagreement about the influence of history. The second retains disagreements outside the shared suffix. Normalization discounts pairs on which both predictors produce large readings. The learner now executes just the selected pair and observes $o$.
 
-\subsection{A decision with a direction}
+\subsection{A Decision with a Direction}
 We compare the measured history effect with the midpoint $b=(H(q)+H(p))/2$. With independent reading noise of standard deviation $\sigma=0.06$, define
 \begin{equation}
  Z=\frac{d^\top(H(o)-b)}{\sqrt{2}\,\sigma\|d\|_2}.
@@ -45,7 +45,7 @@ This follows by expanding the squares and projecting the fresh noise onto $d$. I
 \paragraph{The actuator's verdict.}
 The two readings in Figure~\ref{fig:case} end 1.702 units apart. The test uses all fifteen signed differences. Their root mean square prediction error falls from 1.140 to 0.109. The loss in Eq.~\eqref{eq:loss} falls from 0.312 to 0.058, with $Z=24.84$. The rival enters memory.
 
-\subsection{What survives a change of instrument?}
+\subsection{What Survives a Change of Instrument?}
 CradleWM stores the graph, transition coefficients and feature choice. It discards the numerical state and source readout at transfer. Every new trajectory starts again at zero. The distinction matters. A value describes one particular history. A rule can compute a value for an unfamiliar history.
 
 At the source, we refit only the selected readout on all fourteen paths. On a new device the learner receives three paths. It evaluates the stored rule by refitting a readout under whole-path cross-validation. The alternative is a local search, including the same failure trigger and graph construction. Local graph construction is repeated inside each training fold.

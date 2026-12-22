@@ -1,5 +1,5 @@
 \panelpage{selection25}{\textbf{Same adoption rate, different choices.} Each setting mixes six sensor changes with six changes of mechanism. Every policy adopts six rules. A. Fraction of adopted rules that increase held-out error. B. Where the six slots go, averaged over 24 settings and sixteen draws. The learner sees measurements but no destination labels.}{fig:policies}
-\section{Which rules should the learner keep?}
+\section{Which Rules Should the Learner Keep?}
 \label{sec:replay}
 A probe can help by admitting more proposals or by admitting better ones. For one fit, let $w$ be its probability of adoption. If only the decision travels, expected error is
 \begin{equation}
@@ -8,14 +8,14 @@ A probe can help by admitting more proposals or by admitting better ones. For on
 \end{equation}
 The original replay illustrates the ambiguity. Active and random probes wrote 52.21\% and 37.50\% of proposals. Subsequent errors were .15420 and .16360. Offering all proposals with local veto gave .15022 (Appendix~\ref{app:audit}). We therefore fix the number adopted.
 
-\subsection{Testing a rule where it will be used}
+\subsection{Testing a Rule Where It Will Be Used}
 Move the two probes to the receiving device. The budget stays at seventeen paths. Twelve source paths produce two rules. Three local paths fit their readouts. Two probes decide between the previous record with local veto and the proposed update with mandatory use. Neither predictor is refitted on the probes.
 
 For pair $j$ let $g_j$ be the observed reduction in Eq.~\eqref{eq:loss} and $d_j$ the same loss between predictions. We rank proposals by $g_j\bar d/\max(d_j,10^{-8})$, with $\bar d$ the mean disagreement across 64 pairs. This rescales a gain on a diagnostic pair to the typical disagreement on the device.
 
 The \emph{representative} probe seeks a large disagreement whose normalized gain resembles that of the pool under both predictors and their leave-one-path-out refits. We also try the original history contrast, random actions and coverage with identical scoring.
 
-\subsection{A hidden change of mechanism}
+\subsection{A Hidden Change of Mechanism}
 At each original setting we mix six $R$ fits with six changes of family. Dispensers lead to sorbent beds, harvesters to pumped tanks and actuators to sliders. We select six of twelve proposals in each of sixteen draws. Settings remain the units of inference.
 
 \begin{center}
@@ -40,7 +40,7 @@ Representative & .17381 & 4.34\% & .13764\\
 \paragraph{Where did the gain come from?}
 The representative probe achieved $.17381$ MAE across all cases versus $.17530$ for calibration alone and $.23603$ for blind selection. Shuffling choices within destination type attributed 88.23\% of the 26.36\% improvement over blind selection to slot allocation across types. The gain over random pairs was $.00093$ (adjusted interval $[-.00093,.00255]$).
 
-\subsection{When calibration cannot identify a rule}
+\subsection{When Calibration Cannot Identify a Rule}
 A secondary spring engages when a projection onto a unit vector exceeds .52 or .71. Reversing the mounting reverses its force. Calibration actions in $[-.30,.30]^2$ project to at most $.30\sqrt{2}<.52$, so both mountings yield identical observation laws from reset at any calibration budget.
 
 We fit one predictor per mounting and chose one at random. Both modes shared three calibration paths, candidate pairs and noise per draw. With equal priors, any response-blind switch rate $s$ yields accuracy $(1-s)/2+s/2=1/2$. Each policy then used one full-range pair and the same decision rule.

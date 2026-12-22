@@ -2,7 +2,7 @@
 \centering\resizebox{\linewidth}{!}{\input{film26.tex}\unskip}\par
 \captionof{figure}{\textbf{A hidden variable in an undisclosed simulator.} A. The 42 stored film updates estimate the fraction of molecules in the cis form. We fit an affine map per acquisition on separate paths. Points give means by decile of the true fraction on held-out paths, bars span the 10th to 90th percentiles and the diagonal marks equality. B. Mean errors across all 48 film acquisitions, including six without a write.}\label{fig:film26}
 \end{minipage}\par\medskip}]
-\section{Earlier blind test of the scalar graph}
+\section{Earlier Blind Test of the Scalar Graph}
 \label{sec:blind}
 We froze the six-family learner before three separate AI sessions chose their own domains and equations. They received an interface and a request for history dependence, with no algorithm or domain suggestions. We first read the simulator code after committing predictions. Each design contributed eight settings and six acquisitions per setting.
 
@@ -14,7 +14,7 @@ CradleWM stored 42 rules in 48 acquisitions. Every one came from the general rec
 \paragraph{What constrained discovery?}
 The braked shaft and sliding stage each couple motion to another evolving state. All six prior predictors missed $L$ in 16 and 2 of 48 acquisitions respectively, versus 45 on the film. The learner proposed 28 and 9 alternatives on the two mechanical systems. None passed both write tests. All the improvement came from the film. Across the 144 acquisitions, new-sensor error fell from .26425 to .23625 (adjusted reduction $[.02131,.03505]$). No record improved prediction in a different family. Two film fits also passed the extended source audit, with no strict reuse in those two (Appendix~\ref{app:audit}).
 
-\section{Prediction under matched observations}
+\section{Prediction under Matched Observations}
 \label{sec:bench}
 On the six families of Table~\ref{tab:loop}, all methods saw 14 source paths (two selected by CradleWM) and three new-sensor paths. Computation varied. Vector JEPA predicts masked embeddings \citep{ijepa,vjepa2,vic}. COMET uses competing experts \citep{comet2024}. ID selects among 44 models.
 

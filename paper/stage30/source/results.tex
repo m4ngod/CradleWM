@@ -1,5 +1,5 @@
 \clearpage
-\section{What a diagnosis can teach a learner}
+\section{What a Diagnosis Can Teach a Learner}
 \label{sec:results28}
 Our first study used a simulated acoustic duct, bridge rectifier and granular shear cell. Three separate AI sessions designed the devices from interface and domain briefs after the learner and twelve comparisons were locked. Each implemented an affine, instantaneous nonlinear and dynamic mode that agree on the calibration square. We measure both recovery of the generating class and predictive accuracy.
 
@@ -41,13 +41,13 @@ Correct &283&272&190\\
 \end{tabular*}
 \end{minipage}\end{center}
 
-\subsection{The value of keeping an affine model}
+\subsection{The Value of Keeping an Affine Model}
 We hold fixed the measurements, fitted predictors and audit pairs. Unrestricted loss picks the lowest measured loss among all three. Using the diagnosis to restrict this choice raises class agreement from 190 to 272 of 288, a gain of 28.47 points $[24.31,32.64]$. The test preserved 83 more correct affine models and selected one fewer correct revision.
 
 On the 192 cases needing change, the restricted decision matched 177 classes against 178 under loss alone, a difference of $-.52$ points $[-4.17,2.60]$. On affine cases, source endpoint error was $.01695$ under testing and $.01109$ under unrestricted loss. A nonlinear term can compensate for coefficient error outside the calibration region.
 
 \paragraph{What if calibration can change?}
-In a post hoc comparison we allowed either policy to retain the original affine coefficients or re-estimate them using the same 22 pre-audit paths. Nonlinear candidates, diagnostic queries and eligibility were fixed. The two methods then retained 96 and 95 affine models. They each matched 171 of 192 changed cases. The overall difference fell to one choice, 267 versus 266. Recalibration changes the candidates while preserving the class test.
+In a post hoc comparison we allowed either policy to retain the original affine coefficients or re-estimate them using the same 22 pre-audit paths. Nonlinear candidates, diagnostic queries and eligibility were fixed. The restricted and loss-only policies correctly classified 96 and 95 of the 96 affine cases. Both matched 171 of 192 changed cases. With recalibration, the two policies achieved class agreement in 267 and 266 of 288 acquisitions, respectively. Recalibration changes the candidates while preserving the class test.
 
 \paragraph{From class to prediction.}
 Compared with unrestricted loss, the test changed 88 of 288 source choices. In 86 of those cases both routes ended at the same local affine fit. Two instantaneous cases retained the benefit, giving a mean reduction of $.000056$ $[0,.000192]$. All 96 dynamic recipient errors matched under the two decisions.

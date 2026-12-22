@@ -1,8 +1,8 @@
-\section{Learning a state equation from a test}
+\section{Learning a State Equation from a Test}
 \label{sec:edit}
 A child can drop an object to test an expectation about gravity and learn from the way it bounces. CradleWM gives an experiment the same two roles. Before acting, the learner predicts which commands will reveal the influence of history. After acting, it uses the measured influence to revise the state equation.
 
-\subsection{One contrast guides action and learning}
+\subsection{One Contrast Guides Action and Learning}
 After the common 22 paths, the learner executes two challenge pairs. It trains on the ten exploration paths and four challenge paths. Let $\mathcal D$ subtract aligned responses for the 16 matched commands in the challenge pairs. If $E$ contains prediction residuals on all fourteen paths, we minimize
 \[
  \|E\|_F^2 + \tfrac12\|\mathcal D E\|_F^2
@@ -15,7 +15,7 @@ Here $B$ maps features to readings and $\theta$ changes the recurrence. To see w
 \]
 The extra term doubles the weight of the history difference while preserving the weight of the mean. Any contribution from the current command alone cancels in $e-e'$.
 
-\subsection{Learning how much of the past to retain}
+\subsection{Learning How Much of the Past to Retain}
 The learner reselects six instantaneous features and then six memory features by conditional ridge reduction. For each memory coordinate let $v_t=[w^\top u_t-b]_+$. The initial rule retains a constant fraction $\rho$. The successor learns a retention rate that varies with the present command,
 \begin{align*}
  r_t&=\operatorname{clip}(\rho+\delta+\beta\tanh v_t,-.98,.98),\\
@@ -23,7 +23,7 @@ The learner reselects six instantaneous features and then six memory features by
 \end{align*}
 The learner starts at $(\delta,\beta)=(0,0)$, fits the twelve parameters jointly and refits the readout at each proposal. The discrete library supplies $\phi$, $p$ and the output timing. The learned $\beta$ lets a command change the persistence of earlier inputs.
 \newpage
-\subsection{Testing the revised rule on fresh paths}
+\subsection{Testing the Revised Rule on Fresh Paths}
 The two new pairs used for final selection are common to all six conditions. Each learner uses the four raw pairs for the class tests of Section~\ref{sec:cross}. It compares eligible predictions on the last two pairs alone. The two original corrections can compete with both new ones. The winner transfers its directions, thresholds, exponents and any learned retention parameters. A second instrument fits its own readout on three paths and can reject the computation.
 
 \begin{center}\begin{minipage}{\columnwidth}\small

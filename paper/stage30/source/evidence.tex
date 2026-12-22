@@ -1,5 +1,5 @@
 \clearpage
-\section{Prediction on common observations}
+\section{Prediction on Common Observations}
 \label{sec:matched28}
 We evaluate prediction on common observations using the graph-search version of CradleWM. Its failure alarm compares six short-memory and filtered predictors. It constructs a scalar recurrent graph or a bounded accumulation rule, selects one pair among 64 by predicted disagreement and tests the rival against the incumbent. The source refits the selected readout. The recipient can also build a graph locally. This benchmark isolates prediction with a fixed set of observations.
 
@@ -26,12 +26,12 @@ Horizon & Graph search & JEPA & COMET & ID\\
 
 Vector JEPA predicts masked embeddings with a recurrent action-conditioned predictor and a moving target encoder \citep{ijepa,vjepa2,vic}. A separately fitted probe predicts readings. The encoder maps five readings to twelve features. The 32-unit predictor trains with four prefix masks, a variance floor and up to 160 AdamW updates, selected by validation. The COMET adaptation uses five competing experts \citep{comet2024}. ID includes linear, autoregressive and kernel models. Alternatives can retain a source predictor, recalibrate it or fit locally. Vector JEPA can also recalibrate the latent probe. We train each predictor on the observations available within its task.
 \newpage
-\subsection{Prediction across two horizons}
+\subsection{Prediction across Two Horizons}
 CradleWM achieved lower mean eight-step terminal MAE than vector JEPA in five of six system families and 44 of 48 settings (Table~\ref{tab:models}). On the pumped tank, sensor remapping reversed CradleWM's lead at the source.
 
 At eight steps, CradleWM reduced MAE relative to vector JEPA by 60.07\% overall, 70.94\% at the source and 49.20\% after remapping. At 32 steps, it reduced mean MAE by 54.57\% and won 43 of 48 settings. The absolute eight-step gains over JEPA, COMET and ID were $.15304$, $.24025$ and $.06611$. Intervals adjusted for the three comparisons were $[.13758,.16756]$, $[.22610,.25356]$ and $[.05460,.07724]$.
 
-\subsection{How strong is the local alternative?}
+\subsection{How Strong Is the Local Alternative?}
 In a separate six-family replication, 478 of 576 acquisitions completed the learning loop (Table~\ref{tab:loop}). Each required a source improvement and actual reuse with gains of at least $.05$ and $10\%$ over both the previous record and no record. The strict recipient test adds forced graph reconstruction and two state erasures as controls. CradleWM achieved 419 strict transfer successes, including 338 that also surpassed the expanded local reconstruction baseline with bounded search. All 419 met the source margin.
 
 In this replication, offering every proposal with local veto reduced MAE from $.11204$ with the source gate to $.10891$, a gain of $.00313$ $[.00088,.00587]$. Mandatory adoption yielded $.10502$.
@@ -45,7 +45,7 @@ On a separately designed simulated film, CradleWM wrote 42 graphs in 48 acquisit
 \paragraph{Adapting the state dimension.}
 The initial graph search produced no writes in 96 acquisitions on a braked shaft and a sliding stage. In 48 fresh acquisitions on these devices, a dense recurrent model with adaptive state dimension wrote 25 rules, of which recipients reused 13 (see the mechanical outcomes below Table~\ref{tab:rnn27}).
 \clearpage
-\section{Relation to established methods}
+\section{Relation to Established Methods}
 \label{sec:related}
 \paragraph{Choosing an experiment.}
 Query by committee uses predictive disagreement \citep{committee}. Coevolutionary identification and robotic self-modeling alternate candidate formation and informative actions \citep{eea,resilient,bongard07}. Active system identification optimizes information about dynamics \citep{activeid}. Distinguishing model classes by designed inputs also has direct precedents in fault diagnosis \citep{scott2014,cheong2015}. Physical measurements have separated dynamic from instantaneous nonlinear effects \citep{alizadeh2016}.
@@ -66,9 +66,9 @@ WorldCoder revises programs using experience and planning \citep{worldcoder}. AC
 Graph schemas separate transition structure from observation bindings \citep{schemas}. RoleWorld reuses executable structure and validates local assignments \citep{roleworld26}. CradleWM separates the calculation that carries history from the sensor coefficients that expose it. We trace that calculation from a prediction at the first instrument to a measurement at the second.
 
 \paragraph{Learning from a discarded hypothesis.}
-In an earlier construction study, 29 of 63 successful revisions replaced the coordinate that had guided exploration (Appendix~\ref{sec:mechanism28}). A discarded explanation can still point to the experiment that teaches the learner a better one.
+In an earlier construction study, 29 of 63 successful revisions replaced the coordinate that had guided exploration (Appendix~\ref{sec:mechanism28}). These results demonstrate that a hypothesis can guide the acquisition of new knowledge even when the learner ultimately discards it.
 
-\section{Learning what to remember}
+\section{Learning What to Remember}
 \paragraph{How a command changes the influence of the past.}
 Consider the hydraulic accumulator. In one trial the learner constructed a coordinate that retained $.785$ of its previous state at zero drive. At a drive of $.7$ that fraction fell to $.302$. The recipient ran this equation through a new readout and reduced its error from $.1656$ to $.1171$. Appendix~\ref{sec:detail30} traces the learned equation from source validation through the recipient's decision to adopt it.
 

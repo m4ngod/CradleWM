@@ -1,9 +1,9 @@
 \panelpage{experiment}{\textbf{An experiment devised by the learner.} A. Each row shows an input coordinate on two paths. The last three commands match. B. Euclidean distance between the two five-channel responses at each shared step. The old rule forgets the prefix by step eight. The rival predicts a persistent gap before either measurement. C. After testing, the learner reuses the rule with a new readout. All panels follow the same magnetic acquisition (c7, second fit).}{fig:case}
-\section{The earlier scalar graph search}
+\section{The Earlier Scalar Graph Search}
 \label{sec:grow}
 CradleWM learns from commands $u_t=(x_t,y_t)$ and five noisy readings $o_t$. Each trajectory starts from a reset. A prediction must run from the commands alone. The learner has no mechanism labels or observations of the physical state. Its memory holds a program for updating a state and a specification of the readout features. We first describe the original failure-driven learner. Appendix~\ref{sec:mechanism28} describes exploration before an alarm.
 
-\subsection{When does a prediction warrant revision?}
+\subsection{When Does a Prediction Warrant Revision?}
 The learner first collects twelve trajectories of eight steps each. Six explanations compete. One uses only the current command, four include the previous 1, 2, 4 or 7 commands, and one uses three linear filters with decay factors 0.25, 0.65 and 0.92. All have access to a quadratic expansion of the current command and absolute values of its coordinates.
 
 We withhold entire trajectories in three folds. For predictions $p$ and observations $o$, let
@@ -13,7 +13,7 @@ We withhold entire trajectories in three folds. For predictions $p$ and observat
 \end{equation}
 where the terms average absolute errors over all steps or just the last, respectively. The explanation with lowest validation loss becomes the incumbent. A trajectory counts as a failure if its all-step MAE exceeds $\max(0.075,0.2\,s_o)$, with $s_o$ the root mean square of the channel-centered observations. Two failures trigger construction of a rival.
 
-\subsection{Constructing the missing state}
+\subsection{Constructing the Missing State}
 The search has a scalar register initialized to $z_0=0$. It chooses how each command and the previous register determine the next value. At step $t$, node $j$ sees the input
 \begin{align}
  a_{tj}&=(1,x_t,y_t,z_{t-1},v_{t1},\ldots,v_{t,j-1}),\nonumber\\

@@ -1,9 +1,9 @@
 \clearpage
-\section{Doubt before prediction failure}
+\section{Doubt before Prediction Failure}
 \label{sec:doubt}
 In the mounting experiment two trained explanations were available. We now start from an accurate calibration and no trained rival. A good fit can leave an action unresolved if some change in the state update would be invisible on every observation made so far.
 
-\subsection{Constructing a counterexample}
+\subsection{Constructing a Counterexample}
 Fit an affine response to twelve paths. For a unit vector $v$ let $b_v=\max_{u\in{\cal U}}v^\top u$ over observed commands. Choose $\tau$ between $b_v$ and the maximum projection of a legal action. From reset, add a candidate coordinate
 \[
  z_t=f\!\left(\rho z_{t-1}+[v^\top u_t-\tau]_+\right).
@@ -15,7 +15,7 @@ We generate 336 such alternatives by varying the direction, threshold, decay and
 \paragraph{From a possibility to a testable rule.}
 For four pairs we average the per-coordinate history scores, discounting coordinates already excited by earlier actions. These four choices can be computed before observing their outcomes. The measurements determine which two coordinates at most enter a sparse fit and how their outputs predict readings. The resulting forecast determines a fifth pair. We write only if the rival passes the directional and gain tests and fits the measured history to an absolute tolerance. If neither explanation fits, we flag the prediction as unresolved and use the direct fit as a fallback.
 
-\subsection{Three previously undisclosed devices}
+\subsection{Three Previously Undisclosed Devices}
 We fixed the learner, budgets and analyses before three isolated AI sessions chose physical laws. They received an interface and a requirement for a shared linear calibration regime. We first inspected their implementations after committing decisions and predictions. The systems were a pinned magnetic wall, a rotary plate with slack cables and an annular calorimeter. Each had eight settings and five independent acquisitions per setting.
 
 For every acquisition, the ordinary hidden device and a memoryless control gave identical readings throughout the initial action square $[-.23,.23]^2$. We coupled their measurement noise. A third variant had more complex hidden dynamics. A fourth placed the corners of the full action square in the initial data for the memoryless control.
