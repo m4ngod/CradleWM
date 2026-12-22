@@ -1,0 +1,48 @@
+\panelpage{latent24}{\textbf{What the first search recovered.} Each point represents one of 72 proposed states in the original three-family experiment. The axes measure agreement with the hidden variable before and after centering at each time. The plot includes rejected proposals. The two resource families motivate a different way to search for a state.}{fig:all}
+\section{What carries over to a new instrument?}
+\label{sec:memory}
+In the original experiment, writing the correction reduced terminal error at $R$ from .20471 to .15183, a \textbf{25.83\%} gain (adjusted absolute reduction $[.03995,.06905]$). The initial feature maps were available locally, so keeping the old record and withholding it gave identical forecasts.
+
+\paragraph{A complete learning loop.}
+We require a source correction after refitting both readouts on fourteen paths. The next instrument must reuse the written rule and beat both the previous record and no record. Each gain must reach .05 and 10\%. Strict reuse also requires beating forced fresh graph construction and both state erasures at the destination. Of 72 acquisitions, 25 completed the loop. All 24 magnetic fits did so, with 22 strict reuses (Appendix~\ref{app:audit}).
+
+\paragraph{Why the other two families differ.}
+The actuator supplied 92.06\% of the memory gain. Force often reveals magnetic history. A closed outlet conceals the remaining stock. Just three of 48 resource proposals tracked the hidden level under both criteria in Figure~\ref{fig:all}. Giving a diagnostic readout the true levels brought 47 of 48 forecasts within tolerance.
+
+\subsection{Learning what remains}
+We let a second class of hypotheses compete with the graph. It supplies a prior about accumulation and release. The learner chooses the two action transforms, gains, initial state, retention and exponents. With $s=\rho z_{t-1}$,
+\begin{align*}
+ m&=\min\{1,s+\alpha f_i(u_t)(1-s)^p\},\\
+ z_t&=\max\{0,m-\beta f_j(u_t)m^q\}.
+\end{align*}
+The search prunes redundant readout terms before comparing structures by validation. This matters when the next instrument has only three calibration paths.
+
+\paragraph{Six families, two cohorts.}
+We added a sorbent bed, a pumped storage tank and a friction slider. Each cohort has twelve new acquisitions at eight settings per family. In the first, 94 of 96 dispenser proposals and all 95 scalar harvester proposals in 96 attempts reached $R^2\geq.80$ both pooled and within time. Mean pooled $R^2$ was .975 and .978. Over all 96 attempts per family, including one unchanged harvester fit, erasing state and refitting raised MAE from .02106 to .15320 and from .01786 to .08668.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{\textbf{Fresh acquisitions.} Both searches use the history test in Eq.~\eqref{eq:choice}. Errors are eight-step MAE on new sensors. Each family has 96 fits.}
+\label{tab:loop}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Family & Original & Expanded & Loop & Strict\\
+\midrule
+Dispenser & .21430 & .05730 & 88 & 86\\
+Harvester & .15439 & .03809 & 93 & 89\\
+Actuator & .14070 & .13955 & 78 & 65\\
+Sorbent bed & .13355 & .13355 & 85 & 73\\
+Pumped tank & .12672 & .12705 & 63 & 55\\
+Friction slider & .17668 & .17668 & 71 & 51\\
+\midrule
+Mean or total & .15772 & \textbf{.11204} & 478 & 419\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\paragraph{Replication.}
+After comparing probe designs in cohort one, we retained the history contrast for source writes and repeated learning from scratch. Across six families, error fell by 28.97\% (adjusted reduction $[.04080,.05014]$). The dispenser and harvester accounted for 99.70\% of the net reduction. Together they gained \textbf{74.13\%}, from .18434 to .04769. Nine of their sixteen settings completed the loop in all twelve acquisitions. Giving the recipient its own bounded search and adding that forced reconstruction to the controls left 101 strict wins in these 192 transfers and 338 overall.
+
+\paragraph{When the dynamics change.}
+In cohort one, transferring a harvester rule to a gravity-fed tank yielded 48 strict reuses in 96 attempts, three against the expanded controls. Forcing the same class of proposals on a different pumped tank increased error in all 96 cases. How can a learner tell when to trust its memory?

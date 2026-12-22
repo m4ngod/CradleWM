@@ -1,10 +1,26 @@
-# Studies 14–25
+# Studies 14–30
+
+[Stage 30 paper](../paper/stage30/CradleWM-Stage30.pdf) · [Code and reproduction](stage30/README.md) · [All controls](stage30/Table-S1.pdf) · [Main contrasts](stage30/expected/main/primary.csv)
+
+## From diagnosis to learning a new rule
+
+The learner can test whether an instrument needs memory by comparing identical commands under different histories. In the first three-device study, fixed candidates yielded 93 correct memory diagnoses and 12 matching two-site successes in 96 dynamic trials. Stage 30 trains successors on the challenge responses themselves. Its six new simulated designs supply a separate confirmation grid.
+
+| Stage | Experiment and evidence |
+| --- | --- |
+| 26–27 | Graph-search benchmark, mechanism construction and intervention studies. The second [historical archive](stage30/previous-study.zip) is nested as `previous-study.zip` inside the first. Each has its own README. |
+| 28–29 | [Crossed-pair study and independent replay](stage30/previous-study.zip), including initial diagnoses, recipient decisions and the fitted-candidate analysis. |
+| 30 | [Protocol](stage30/PROTOCOL.md), [revision](stage30/revision.py), [six simulators](stage30/worlds/), [prespecified analysis](stage30/stats30.py), [audit](stage30/audit30.py) and [functional check](stage30/functions30.py). |
+
+Run `python -B research/verify_stage30.py` for a quick integrity and aggregate check. Run `python -B research/stage30/reproduce.py 6` in a fresh checkout for the full Stage 30 replay. The three historical devices are development data. Only the six new devices enter the five primary tests.
+
+## Earlier studies through Stage 25
 
 [Short paper · 13 pages](../paper/short/CradleWM-Short.pdf) · [Long paper · 71 pages](../paper/long/CradleWM-Long.pdf) · [Stage 25](stage25/README.md) · [Stage 24](stage24/README.md) · [Earlier studies](README.md)
 
 The short paper examines how one learner can challenge its predictions and carry a corrected rule to another instrument. The long paper traces how the architecture developed. The studies use different devices, measurement budgets and definitions of success.
 
-## Run the public checks
+### Run the combined public checks
 
 From the repository root, choose either command with Python and NumPy. The reference environment used Python 3.13.7 and NumPy 2.4.6 on CPU.
 
@@ -15,7 +31,7 @@ python -B research/verify_studies.py --replay
 
 Both commands verify [file hashes](studies.sha256), code locks, simulators, aggregate calculations and selected examples. The second also regenerates the 9,216 conditional experiments in the original three-family comparison. For the six-family study the default checks verify 87 aggregate comparisons and replay one fit. The [Stage 25 guide](stage25/README.md) gives the full acquisition and analysis commands.
 
-## Research index
+### Index through Stage 25
 
 | Stage | Question | Code or design | Summary |
 | --- | --- | --- | --- |

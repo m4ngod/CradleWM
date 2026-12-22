@@ -1,0 +1,53 @@
+\clearpage
+\section{What should the experiment distinguish?}
+\label{sec:assay}
+\subsection{A decision with two explanations}
+Consider a secondary spring with two mountings. The projected input $v^\top u_t$ must cross a stop $b$ before the spring engages. Its effect on the instrument changes sign with the mounting. For a unit vector $v$ and $b\in\{.52,.71\}$,
+\[
+ z_t=.79z_{t-1}+[v^\top u_t-b]_+,\qquad z_0=0 .
+\]
+For any calibration history in $[-.30,.30]^2$, the projection is at most $.30\sqrt{2}<.52$. Even an adaptive sequence confined to this square gives identical observation laws. With equal priors every response-blind switching probability $s$ gives accuracy $(1-s)/2+s/2=1/2$.
+
+Here we give the learner two predictors trained separately, one per mounting. We randomize which is incumbent. Each draw tests both possible worlds with shared inputs and noise. In the initial study, choosing a single pair by Eq.~\eqref{eq:choice} preserved all 4,608 correct incumbents and corrected 4,606 of 4,608 mistakes. Could generic disagreement do as well?
+
+\subsection{An experiment on the selector}
+For two predictive means and common isotropic noise, the model disagreement criterion of \citet{mda26} is proportional to $\|p-q\|_2^2$ at fixed nondegenerate weights. With the history summary $H$, it instead ranks by $\|H(p-q)\|_2^2$. A mean-based version of the integral probability metric in \citet{acif} also admits these rankings. We compare the selection criteria on exactly the same fitted predictors. The complete discovery systems differ in proposal generation and model evaluation.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{\textbf{Which mounting?} Accuracy (\%) on 24 settings with four fresh fits and 16 paired draws per fit. Joint uses Eq.~\eqref{eq:gate}. Lower chooses the smaller measured loss.}
+\label{tab:twosides}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Choice of pair&Joint&$Z$ only&Lower\\
+\midrule
+Random&85.42&85.77&93.49\\
+Coverage&92.94&92.68&98.47\\
+Full $L_1$&95.70&94.95&100.00\\
+Full $L_2$&96.22&95.57&100.00\\
+Eq.~\eqref{eq:choice} without history&95.12&94.47&100.00\\
+Eq.~\eqref{eq:choice}&99.93&99.84&100.00\\
+History $L_2$&99.97&99.87&100.00\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+Holding the verdict fixed, Eq.~\eqref{eq:choice} gained 3.71 percentage points over full $L_2$ (adjusted interval $[2.57,5.01]$). Removing the history term cost 4.81 points. Removing the normalization or the level term left accuracy above 99.9\%. A symmetric loss comparison resolved every original case for both full and history $L_2$. The interaction with the verdict matters. A path can distinguish the mountings at first contact yet leave almost no difference between their two histories at the shared ending.
+
+\subsection{When history is the right target}
+Let $d=q-p$, $D=\|Hd\|_2$ and let $P$ project onto $\ker H$. Suppose that under hypothesis $j$ the true mean may differ from its forecast by $\delta_j$ with
+\[
+ \|H\delta_j\|_2\le r_j,\qquad \|P\delta_j\|_2\le b_j .
+\]
+With equal priors and isotropic Gaussian noise, the minimax probability of choosing the wrong label on a fixed pair is $\Phi(-s/(2\sigma))$, where
+\[
+ s^2=\tfrac12[D-r_0-r_1]_+^2
+      +[\|Pd\|_2-b_0-b_1]_+^2.
+\]
+Indeed, $HH^\top=2I$. The two uncertainty sets are products of balls in orthogonal subspaces. Their closest points give a lower bound and a separating midpoint test attains it. The appendix proves the result, including overlap.
+
+When both means are trusted, full $L_2$ is optimal. When the second component is unrestricted, only history separation remains. This includes arbitrary additive instantaneous response errors, as well as unknown prefix errors. History $L_2$ then optimizes worst-case discrimination at common radii. The optimum concerns forced two-label discrimination. The write rule adds a loss margin, and we measure transfer separately.
+
+\paragraph{A check on the theory.}
+Adding opposite instantaneous readout errors to the models barely changed the observed joint advantage. On a separate two-query construction the optimal action reverses as uncertainty increases. History $L_2$ also preserves rankings under orthogonal sensor rotations. The normalized $L_1$ score can reverse them. These results motivate using history $L_2$ when the learner must generate its own competitors.

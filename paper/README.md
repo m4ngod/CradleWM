@@ -1,6 +1,26 @@
 # Beyond JEPA · CradleWM and a New Generation of World Models
 
-Yuhang Yang · Independent Researcher · 21 December 2026
+Yuhang Yang · Independent Researcher · 22 December 2026
+
+## Stage 30 · Learning a state equation from a test
+
+[**Preprint · 43 pages**](stage30/CradleWM-Stage30.pdf) · [Browse LaTeX](stage30/source/article.tex) · [Download LaTeX](stage30/CradleWM-Stage30-LaTeX.zip) · [Supplementary Table S1](../research/stage30/Table-S1.pdf) · [Simulations and aggregate results](../research/stage30/README.md)
+
+The first eight pages present CradleWM. Pages 3–4 show what a crossed experiment can diagnose. Pages 5–6 test how its outcome can teach the learner a new recurrence. Page 7 compares the graph-search implementation with vector JEPA, COMET and system identification on shared observations. Appendices C and D give the revision algorithm, worked cases, design-level results and paired sensitivity analyses.
+
+| Review files | Contents |
+| --- | --- |
+| [Review PDF](stage30/review/CradleWM-Stage30-Anonymous.pdf) | Same scientific text in the anonymous review layout |
+| [Review LaTeX](stage30/review/CradleWM-Stage30-Anonymous-Source.zip) | Editable manuscript, figures, style and bibliography |
+| [Supplement](stage30/review/CradleWM-Stage30-Anonymous-Supplement.zip) | Table S1, all 18 conditions, code, protocols, earlier experiments and aggregate outputs |
+
+The [root preprint](../CradleWM-1.0-Preprint.pdf) and the Stage 30 preprint are byte-identical. The review files omit the byline. The public repository identifies the author.
+
+### Build the current paper
+
+From [stage30/source](stage30/source/) or the source folder of the preprint ZIP, run the commands in the [build guide](stage30/source/README.md). The review ZIP opens directly in its source directory. Both builds use pdfLaTeX and BibTeX. Run `python -B research/verify_stage30.py` from the repository root to check that both editions use the same scientific sources and that the supplement matches the public experiments.
+
+## Stage 25 editions · 21 December 2026
 
 | Edition | PDF | Browse | LaTeX bundle |
 | --- | --- | --- | --- |
@@ -11,7 +31,7 @@ The short edition retains eight pages of main text. Page 6 reports the six-famil
 
 The [Stage 25 guide](../research/stage25/README.md) describes how to reproduce the aggregate tables. Run `python -B paper/short/figures/selection25.py` with ReportLab from the repository root to rebuild Figure 4 of the short edition from aggregate results.
 
-## Build either current edition
+## Build either Stage 25 edition
 
 In a fresh checkout, open `short/source` or `long/source`. In a standalone bundle, open `source` after extraction. Both contain the figures, bibliography and local style files. Use a TeX Live installation with pdfLaTeX and BibTeX.
 
@@ -22,7 +42,7 @@ pdflatex -interaction=nonstopmode -halt-on-error article.tex
 pdflatex -interaction=nonstopmode -halt-on-error article.tex
 ~~~
 
-Each ZIP contains the named manuscript, bibliography, local style files and figures for typesetting. The [research directory](../research/studies.md) contains the algorithms and aggregate tables. For the earlier benchmark, [replay the experiment from the simulators](../research/stage24/README.md). Additional plotting and analysis scripts in the figures directories use locally generated study outputs. The two public PDFs carry the author's name. Their hashes and the source bundle hashes are listed in the [release manifest](../research/studies.sha256).
+Each ZIP contains the named manuscript, bibliography, local style files and figures for typesetting. The [research directory](../research/studies.md) contains the algorithms and aggregate tables. For the earlier benchmark, [replay the experiment from the simulators](../research/stage24/README.md). Additional plotting and analysis scripts in the figures directories use locally generated study outputs. Both Stage 25 PDFs carry the author's name. Their hashes and the source bundle hashes are listed in the [release manifest](../research/studies.sha256).
 
 ## Historical manuscript and analyses
 

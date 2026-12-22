@@ -1,5 +1,15 @@
 # Reading the aggregate results
 
+## Stage 30 · Learning from the challenge
+
+[Primary paired contrasts](../research/stage30/expected/main/primary.csv) · [All conditions](../research/stage30/expected/main/summary.csv) · [Per design](../research/stage30/expected/main/per_design.csv) · [Rule histories](../research/stage30/expected/main/lineage.csv) · [Supplementary Table S1](../research/stage30/Table-S1.pdf)
+
+The primary metric is recipient endpoint MAE after local choice. Lower is better. The 432 dynamic trials span 72 settings with six repetitions each. For the three direct comparisons, gain is comparison MAE minus targeted editable MAE. The two additional interactions equal the corresponding direct comparisons because the frozen predictions agree. Each of the five intervals uses percentile tails of .005 within the fixed designs. The secondary contrasts use unadjusted 95% intervals.
+
+For targeted editing, 430 proposals showed input-dependent memory, 273 won selection, 214 were adopted and 174 cleared the two margins at both instruments. The broader count of 245 includes gains achieved by original or instantaneous rules. The [guide](../research/stage30/README.md) defines each column and separates development from confirmation.
+
+## Prior studies
+
 For Stage 25, see [state and transfer summaries](../research/stage25/summary.json), [adjusted comparisons](../research/stage25/contrasts.csv), [the direction experiment](../research/stage25/direction.json) and [fresh replication](../research/stage25/replication.json). The [destination decomposition](../research/stage25/diagnosis.json) is post hoc. The six-family study and the earlier three-family benchmark use different fits.
 
 For the earlier 21 December update, see the [study index](../research/studies.md), [Stage 24 planned contrasts](../research/stage24/results/primary.csv), [family summaries](../research/stage24/results/summary.csv) and [conditional experiment replay](../research/stage24/results/conditional.csv).

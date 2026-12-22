@@ -1,0 +1,73 @@
+\section*{Tracing a revision from an intervention to its use}
+\paragraph{Reading the evidence.}
+Sections 2--4 and Appendix~\ref{sec:trace} concern the first three-class study. Its new designs are the duct, rectifier and shear cell, which become development devices for the revision study. Its own development cohort used surge vessels, phase plates and flexures. Appendix~\ref{sec:mechanism28} examines construction. Section~\ref{sec:matched28} uses an earlier graph search. The notes below give retrospective accounting and details of the historical studies.
+
+\begin{table}[!ht]
+\centering\small
+\caption{All 288 acquisitions in the new cohort. Entries count correct diagnoses, matching deployments, nonbaseline offers, local acceptances and two-endpoint gains. A dash indicates that there is no separate diagnosis. $S$ and $R$ denote eight-step endpoint errors, $L$ the 32-step source error. For the earlier policy, an offer counts a selected candidate index.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+Policy & Pairs & Diagnosis & Match & Offer & Use & Gains & $S$ & $R$ & $L$\\
+\midrule
+Two contrasts &1&265&251&180&87&57&.02859&.03558&.03426\\
+Random &1&218&210&146&73&50&.03463&.03742&.03895\\
+Full &1&258&250&179&88&57&.02900&.03566&.03577\\
+History &1&255&238&173&85&56&.02986&.03630&.03476\\
+Level &1&250&244&174&86&57&.02987&.03551&.03543\\
+\midrule
+Two contrasts &4&283&272&192&85&57&.02739&.03565&.03467\\
+Random &4&268&262&188&88&57&.02801&.03574&.03490\\
+Full &4&281&266&193&90&57&.02766&.03567&.03371\\
+History &4&286&262&193&86&57&.02772&.03566&.03376\\
+Level &4&279&269&185&86&57&.02820&.03562&.03524\\
+Loss only &4&--&190&276&84&57&.02545&.03571&.03281\\
+Deploy diagnosis &4&283&283&194&85&57&.02737&.03565&.03577\\
+Add earlier rival &4&283&273&192&101&66&.02683&.03392&.03353\\
+Earlier loss &4&--&174&271&118&74&.03152&.03361&.03508\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Reproducing the intersection.}
+Index a case by cohort and four digits $(f,j,r,m)$ for design, setting, repetition and simulator mode. Modes $0,1,2$ have labels $0,2,1$. For each offered candidate we reconstruct the selected basis and new readout. We compare the candidate's source forecast and recalculated recipient forecast to their recorded arrays. The feature identifier hashes the numeric specification including thresholds and recurrence parameters. A recipient uses the same feature map and new coefficients when its pathwise validation gain exceeds $.004$. The one-pair row of the primary policy has 57 two-endpoint successes but only 56 with both class decisions correct. At four pairs all 57 also have the right decisions. There are no missing keys. The joint criterion is inapplicable to the 96 unchanged cases.
+
+\paragraph{Three duct decisions.}
+For case 0601 the first through fourth selected pool indices were $(16,2,14,16)$, counting from zero. The opening command belongs to block $B$ in pair one. The preceding block was $(-.112,-.010),(-.542,.752),(.973,.259),(.962,.633)$. At the first look $T_h=567.17$ against $59.34$. The selected rule has digest prefix \texttt{2d562d5bd3}. In case 0731 the second pair included $(-.120,-.731)$, at which the fifth channel read $.929$ and $1.151$. The dynamic forecast was $.863$ and $1.115$. Despite $T_h=273.99$, the instant fit won on all audit paths combined ($.04322$ versus $.05074$). Its local validation error was $.05197$ versus $.04509$ without transfer, so recipient MAE stayed at $.03172$. In case 0001 the dynamic rule was offered but declined. For the command $(.018,-.025)$ in the fourth pair its predicted third-channel readings were $.019$ and $.381$, versus $.007$ and $.214$ observed. Source MAE fell from $.05907$ to $.03949$ and recipient error stayed at $.06794$. These examples illustrate outcomes selected retrospectively.
+
+\clearpage
+\section*{What the comparisons identify}
+\paragraph{Separating diagnostic and predictive criteria.}
+Define $b_i^S,b_i^R$ as the affine endpoint errors. A gain at site $q$ requires $e_i^q\le .9 b_i^q$ and $b_i^q-e_i^q\ge .02$. A veto sets $e_i^R=b_i^R$. Thus satisfaction of the original two margins implies actual use. The attainable counts below enumerate the potential outcomes of the three frozen candidates, assuming that offering one candidate leaves its recipient predictions unchanged.
+\begin{table}[!ht]\centering\small
+\caption{Retrospective upper bounds and observed gains. Correct class uses the single matching proposal with the ordinary recipient decision. Any class allows an incorrect substitute. Forced changes the receiver to mandatory use of the matching proposal. Last adds the earlier proposal to the unrestricted oracle.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Cases & $N$ & Observed joint & Correct class & Any class & Forced & Any plus earlier\\
+\midrule
+Dynamic duct &32&2&2&2&2&6\\
+Dynamic bridge &32&10&10&15&17&22\\
+Dynamic shear &32&0&0&0&1&1\\
+All dynamic &96&12&12&17&20&29\\
+All instantaneous &96&45&45&45&49&49\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The 57 joint successes among the 192 changed devices comprise 45 instantaneous and 12 dynamic cases. The instantaneous rate is $46.9\%$ with descriptive interval $[37.5,57.3]\%$. The dynamic rate falls to $2/64$ on removing the bridge. Among all 192 offers including one to an unchanged device, 107 were vetoed. Of those, forced use would have improved 55 and harmed 52. A gain in this last comparison means any reduction, irrespective of the two margins. The small average disadvantage of veto was $.00098$ (unadjusted interval spanning zero). This replay keeps the offers fixed.
+
+\paragraph{Disagreement and class distance.}
+Write $A,B,C$ for the aligned mean predictions of the affine, instantaneous and memory rivals in one pair. If $F$ is the sum of the three squared pairwise forecast distances on both paths, orthogonality of means and differences gives
+\[
+ \frac F{\sigma^2}=s_g+2s_h+
+ \frac{2\|A-P_X B\|_F^2}{\sigma^2}
+ +\frac{2(\|A-C\|_F^2+\|B-C\|_F^2)}{\sigma^2}.
+\]
+Indeed $A=P_X A$ and the differences of the first two models vanish. On the 288 selected first pairs the four terms averaged $8.81,6.50,30.69,54.00$ percent of $F$, taking shares within acquisition first. The extra terms can contain useful evidence. Separately projected level signals sum to a median $.815$ of the pooled prediction-based level statistic. The decomposition shows how each objective weights the same forecast differences.
+
+\paragraph{Noise sensitivity and repeated looks.}
+Let $c_d$ be the $.975$ quantile of $\chi^2_d$. If the true SD is $r$ times the assumed SD, the conditional type I error is $\Pr(\chi^2_d>c_d/r^2)$. Under an affine law the probability of either rejection follows by multiplying the two nonrejection probabilities and taking the complement. For $r=1.1$ the history false positive probability at one and four pairs is $.1546$ and $.4248$. The corresponding affine probabilities are $.2535$ and $.6514$. A within-path offset $t\beta$ adds differences $\pm4\beta$, giving history noncentrality $64k\|\beta\|^2/\sigma^2$ even with an instantaneous physical response.
+
+With correct scale, testing at either of the two looks would also raise the error. The first residual subspace, padded by zeros, is contained in the four-pair residual subspace. Independent Gaussian increments therefore give probability $.025+\int_0^{c_d} f_d(x)\Pr(\chi^2_{D-d}>c_D-x)\,dx$ per channel, with first and final degrees $d,D$ and density $f_d$. The history probability would be $.04488$ and the affine probability $.08880$. These are conditional calculations, not additional simulation results. The protocol uses separate fixed budgets.
+
+\paragraph{Reproduction.}
+Run \texttt{python -B reproduce.py 4} from the extracted \texttt{previous-study.zip}. The resulting tables contain all decisions, matched intersections, counterfactual bounds and selected cases. The earlier experiments use the separate archive described in its README. Local hashes verify the files used in this internal study.

@@ -1,0 +1,64 @@
+\section{How experimental choices shape transfer}
+\label{sec:travel}
+The receiving instrument observes the same dynamics through a new orthogonal mixture of the five signals. It has 24 noisy time steps to learn its own readout. We evaluate the last step on 128 independent paths. A refusal to use the offered rule scores the local affine model.
+
+\begin{center}\begin{minipage}{\columnwidth}\small
+\captionof{table}{\textbf{Recipient MAE over 432 dynamic trials.} The last column above the divider counts two-site gains with editing. Below it, gain equals the comparison MAE minus targeted editing MAE. Intervals adjust for five comparisons.}\label{tab:travel}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Challenge & Frozen & Editable & Both sites\\
+\midrule
+Random &.22496&.21818&229\\
+Full &.22496&.21746&235\\
+Targeted &.22496&\textbf{.20988}&245\\
+\midrule
+\multicolumn{2}{l}{Comparison}& Gain & Interval\\
+\multicolumn{2}{l}{Random, editable}&.00830&[.00223,.01431]\\
+\multicolumn{2}{l}{Full, editable}&.00758&[.00160,.01367]\\
+\multicolumn{2}{l}{Targeted, frozen}&.01508&[.00890,.02121]\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+
+\paragraph{The effect of choosing a question.}
+All three selectors detected memory on every dynamic trial. With frozen candidates they chose identical rules, producing identical predictions on every recipient test path. Once the learner could revise its rules, targeted challenges reduced recipient MAE by $3.81\%$ relative to Random and $3.49\%$ relative to Full. Both gains exceeded the prespecified $.001$ threshold even at the lower confidence limits.
+
+\paragraph{The effect of learning from the answer.}
+Under targeted selection, revision lowered recipient error in all six designs, by $6.70\%$ on average. Since the frozen predictions agree, each interaction equals its corresponding comparison between editable methods (Appendix~\ref{sec:detailres30}).
+
+Targeted editing beat each exploration rival on 44 of 72 settings. Full led on the hydraulic accumulator and mechanical carriage. All three average gains stayed positive under every single-design omission.
+
+\paragraph{Gains at both instruments.}
+We require a drop of at least $.02$ and $10\%$ in each instrument's MAE relative to its own affine fit. Targeted editing achieved this in 245 trials. Of these, 231 used a recurrent rule and 14 an instantaneous rule.
+\newpage
+\subsection{Tracing each learned recurrence}
+In 430 trials, removing the learned input dependence changed at least one memory output on the observed paths. We tracked each of these rules through validation, adoption and prediction at both instruments.
+
+\begin{center}\begin{minipage}{\columnwidth}\small
+\captionof{table}{\textbf{Rules with learned input dependence.} Each column follows a subset of the preceding one. The last column requires both error margins at both sites.}\label{tab:newrules}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Selector & Built & Won & Used & Both\\
+\midrule
+Random &428&257&190&150\\
+Full &427&258&181&151\\
+Targeted &430&273&214&174\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+
+\paragraph{What changed between proposal and use?}
+Targeted and Full generated 430 and 427 new rules. By the time the recipient chose a rule, the difference had grown from three proposals to 33 adoptions. The two methods shared 108 new-rule successes. Targeted added 66 of its own and Full added 43.
+
+\paragraph{Does history help at fixed width?}
+Given the same targeted observations, offering twelve immediate features gave $.25760$ recipient MAE. Offering six immediate features and six revised memory features gave $.20877$. Both allowed local refusal. In a retrospective comparison the immediate rule met both margins in 70 trials, including 34 of the 174 new-rule successes.
+
+\paragraph{Which part of the equation matters?}
+Under targeted questioning, refitting the sensor coefficients gave $.22431$. Reselecting features within the initial library gave $.21385$. Learning command-dependent retention reduced the error to $.20988$. The gain over reselection was $.00397$ with a descriptive 95\% interval of $[.00177,.00614]$.
+
+\paragraph{Recipient choice.}
+When recipients used every offer, MAE was $.20674$ for targeted editing, $.21140$ for Random and $.21366$ for Full. The gain over Random had a 95\% interval of $[-.00028,.00964]$. Appendix~\ref{sec:detailres30} gives the paired results and Supplementary Table~S1 lists all 18 conditions.
+
+\paragraph{Other response classes.}
+In the instantaneous mode Full, targeted and random editing gave $.05494$, $.05520$ and $.05613$. On affine systems every recipient retained its local predictor under all three policies ($.01010$).
+

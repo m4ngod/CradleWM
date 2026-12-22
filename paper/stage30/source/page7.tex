@@ -1,0 +1,52 @@
+\clearpage
+\section{Expanding the explanation after rejection}
+\label{sec:expand}
+The first blind experiment exposed a bottleneck. The learner could find a counterexample but often had no satisfactory update to save. We revised the algorithm using those findings, froze it again, then commissioned three new simulations from separate AI sessions. We retained all three. The new procedure spends 18 additional paths per policy. Its controls share this budget.
+
+\subsection{Holding the original prediction fixed}
+Write $a(u)$ for the affine response fitted on the original twelve paths. We keep its coefficients fixed and predict
+\[
+ \widehat y_t=a(u_t)+\sum_{j=1}^{k} c_j z_{jt}.
+\]
+Each coordinate starts at zero and its drive vanishes inside the empirical action hull. Every predictor therefore agrees exactly with $a$ for any history confined to that hull. We also checked this numerically on 128 fresh mixture paths per fit. Outside the hull, the competing explanations are free to disagree.
+
+\paragraph{A second chance to build a state.}
+Four experimental pairs train a one-coordinate extension. The fifth tests both predictions on all 80 readings. If both residual norms exceed tolerance, the search can add up to five further coordinates. It selects from 768 generated scalar recurrences, including delayed and saturating responses. A one-coordinate refit gets exactly the same ten paths. This comparison isolates the value of extra state capacity.
+
+Four fresh random pairs then test the fitted explanation using the pooled direction and mean loss gain. The learner either stores the new update or retains the original model. This final verdict asks whether the rule improves the measured predictions. The earlier absolute test determines when to search more broadly.
+
+\subsection{Three new physical systems}
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{\textbf{History $L_2$ acquisition.} Each row contains 32 fits. Error columns compare candidate updates on identical observations before the verdict. Joint adds hidden-state recovery to a successful learning loop.}
+\label{tab:expand27}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+System & One & Expanded & Write & Loop & Joint\\
+\midrule
+Guided slide &.4820&.1992&30&27&24\\
+Ferrite fixture &.4431&.2476&21&12&0\\
+Ferrofluid &.6329&.2974&25&24&22\\
+\midrule
+Overall &.5193&.2481&76&63&46\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+Each design supplied eight settings and four fits per setting. On all 96 ordinary hidden cases, both provisional explanations failed the fifth test. The expanded proposals reduced terminal error by .27128 relative to one-coordinate refits (adjusted interval $[.23361,.31409]$). All selected six coordinates. Always permitting six would give the same predictions here.
+
+\paragraph{What transferred?}
+The source policy cut error from .57734 to .30769. The recipient saw an orthogonal sensor change and three paths. Its error fell from .45844 with a direct local fit to .31905 with optional reuse (gain $[.10021,.18470]$). Giving it a local reconstruction option changed these values to .39408 and .31684. In a post hoc check, 47 of 63 loops still met both margins.
+
+A loop requires at least .02 and 10\% improvements at both source and recipient. A joint event additionally requires pooled and time-centered $R^2\ge .80$ after affine alignment on separate data. The 46 joint events came from the slide and ferrofluid. The ferrite reference was the rod moment. The added clip also affected the sensors. Useful prediction there did not require a faithful estimate of the designated reference.
+
+\paragraph{Controls.}
+The earlier six-model alarm stayed silent. The affine predictor did not trigger either alarm in 81 cases, including 56 loops and all 46 joint events. One designer's reference fixture had intrinsic rod memory, violating the memoryless control specification. We retained it and report it separately. Of the 64 genuine memoryless controls, none expanded or wrote. Of the 32 reference rods, 23 wrote.
+
+\paragraph{Changing the formation data.}
+With the same expanded search and common final test, independent acquisition gave .3056 (55 joint events), random pairs .3247, full $L_2$ .3222, Eq.~\eqref{eq:choice} .3189 and history $L_2$ .3191. Every adjusted interval comparing history $L_2$ to these alternatives included zero. Passing every history proposal to the recipient gave .2907, improving on source screening by .02836.
+
+\paragraph{Does the update need memory?}
+In a post hoc test we kept the measurements fixed and sent every candidate. Resetting the six selected coordinates at every step and refitting raised recipient MAE from .29069 to .39821. Six instantaneous features chosen from 768 gave .41946.
+
+We then froze the comparison and repeated it on three new designs. Six columns from the recurrent dictionary beat six instantaneous columns by .03586 at the recipient, adjusted interval $[.02678,.04451]$. An optical device supplied 93.8\% of the gain. All 96 nonlinear memoryless controls triggered expansion, yet only one passed the write test. These results motivate the two tests in Section~\ref{sec:cross}. Does the response depart from an affine law? Does it depend on history?

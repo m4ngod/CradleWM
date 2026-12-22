@@ -1,0 +1,42 @@
+\section*{Which part of a disagreement can an experiment trust?}
+\ifdefined\phantomsection\phantomsection\fi\label{app:geometry27}
+
+This is a specialization of Gaussian convex-set testing \citep{goldenshluger2015}. Consider one pair of histories selected before seeing fresh noise. Stack the two predictions as vectors $p_0,p_1$ of length $n$. The matrix $H$ subtracts the two suffixes at matching commands. Thus $HH^\top=2I_m$, $P=I-H^\top H/2$ projects onto $\ker H$, and the observation noise is $N(0,\sigma^2 I_n)$. A memoryless response error belongs to $\ker H$. This space also contains all prefix errors. Treating the whole space as uncertain is a substantive assumption.
+
+\paragraph{Proposition.}
+Write $D=\|H(p_1-p_0)\|_2$ and $L_K=\|P(p_1-p_0)\|_2$. Under label $j$ allow any true mean $\mu$ in
+\[
+ C_j=\{\mu:\ \|H(\mu-p_j)\|_2\le r_j,\quad \|P(\mu-p_j)\|_2\le b_j\}.
+\]
+The two means may vary independently. For equal priors and unit error cost, the minimum worst-case probability of a wrong label, allowing randomized decisions, is
+\[
+ R^*=\Phi\!\left(-\frac{d_*}{2\sigma}\right),\qquad
+ d_*^2=\tfrac12[D-r_0-r_1]_+^2+[L_K-b_0-b_1]_+^2 .
+\]
+Here $[x]_+=\max(x,0)$. This identity concerns binary identification with one fixed design.
+
+\paragraph{Proof.}
+In orthogonal coordinates $H/\sqrt{2}$ and an orthonormal basis of $\ker H$, each uncertainty set is a product of two balls. The squared distance between the sets is the sum of the two squared gaps shown above. An intersecting pair allows identical observations and a fair coin attains risk $1/2$. Otherwise take closest points $v_j\in C_j$ and $u=(v_1-v_0)/d_*$. Along $u$, convexity implies $u^\top(\mu-v_0)\le0$ on $C_0$ and $u^\top(\mu-v_1)\ge0$ on $C_1$, by differentiating squared distance along each feasible segment. Thresholding $u^\top y$ at $u^\top(v_0+v_1)/2$ bounds both errors by $R^*$. At $v_0,v_1$ this is the likelihood-ratio test for two simple Gaussian means. Their optimal average error supplies the matching lower bound.
+
+\paragraph{A shared systematic error.}
+Even if the kernel error is identical under the two labels, the unbounded-kernel result holds. Fix closest feasible history coordinates. Average the common offset over $N(0,\tau^2P)$. The squared Mahalanobis separation is
+\[
+ [D-r_0-r_1]_+^2/(2\sigma^2)+L_K^2/(\sigma^2+\tau^2).
+\]
+The optimal error under this prior lower-bounds the worst-case error. Sending $\tau$ to infinity matches the history-only upper bound.
+
+\paragraph{Choice and cost.}
+With perfectly specified means, maximize full Euclidean disagreement. With unrestricted kernel error and constant history radii, maximizing $D$ minimizes worst-case error among deterministic choices of one pair. With measurement cost $c(a)$ in error units, compare $\min_a\{R^*(a)+c(a)\}$ to $1/2$ for guessing. The separate write gate also requires an improvement in absolute loss.
+
+\paragraph{A reversal.}
+For $(D,L_K)=(.04,.70)$ or $(.24,0)$ and $\sigma=.06$, exact forecasts give optimal errors $2.64\times10^{-9}$ and $.07865$. With unbounded kernel error and $r_0=r_1=0$, the errors become $.40683$ and $.07865$. Both regimes can occur even though both experiments share their final commands.
+
+\paragraph{Changing instruments.}
+A common orthogonal channel map preserves $D$. The normalized mean-absolute score can change order. Take $p_0=0$ and let $p_1$ vanish except at one path's final step, where the two designs predict $(1.2,0)$ and $(1,1)/\sqrt2$ padded to five channels. With eight steps and a three-step suffix, the scores are $.23767$ and $.27806$. A common rotation by $-45^\circ$ gives $.33049$ and $.19943$. For a fixed feature matrix $F$, the ridge coefficient map obeys $B(YQ)=B(Y)Q$ before clipping. This equivariance holds for any update that produces the same features.
+
+\paragraph{What rate matching identifies.}
+Fix both potential downstream losses $e_i^0,e_i^1$ including the recipient's decision. Let $w_i$ indicate transmission, $g_i=e_i^0-e_i^1$, and shuffle $w$ within fixed blocks $B$. Expected shuffled loss minus observed loss equals
+\[
+ \sum_B \frac{|B|}{N}\operatorname{Cov}_B(w_i,g_i),
+\]
+using divisor $|B|$. Indeed, the shuffled transmission probability is the block mean. This isolates selection at a fixed rate conditional on the fitted candidates. Re-estimating a candidate under a different experiment changes the potential losses and requires a separate comparison.

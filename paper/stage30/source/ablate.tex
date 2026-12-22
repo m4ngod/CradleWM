@@ -1,0 +1,31 @@
+\clearpage
+\section*{Does the update need to remember the past?}
+\label{app:memory27}
+
+A wider dictionary might fit an instantaneous nonlinearity with no need for memory. We first examined this possibility after seeing the expansion results. We then fixed the comparison and repeated it on three new designs. We report the two samples separately.
+
+\paragraph{Post hoc representation intervention.}
+We reconstructed all ten paths and readings selected by history $L_2$ for each of the 96 hidden acquisitions. Keep the initial affine prediction and ridge coefficient .01 fixed. The narrow comparator uses the first selected coordinate. To remove memory, reset all six selected coordinates before each command and refit the readouts. A delayed column can become identically zero, so this intervention can lower effective rank.
+
+For a separate control, keep all 48 direction--offset combinations and replace the sixteen recurrence variants at each knot with sixteen instantaneous functions of the positive part $x$. Use $x,x^2,x^3,\sqrt{x}$, six $\tanh(kx)$ functions for $k\in\{.5,1,1.7,2.5,4,8\}$ and six $x/(1+kx)$ functions for $k\in\{.25,.5,1,2,4,8\}$. The same conditional ridge improvement chooses six columns from 768. Each choice exceeded the original stopping threshold. The instantaneous and recurrent dictionaries both yielded full column rank in every case. Of the six coordinates from the recurrent dictionary, two to six actually depended on history. In 58 fits all six did.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Exploratory memory intervention on the slide, ferrite and ferrofluid. All candidates travel, including those that would fail the source test. The receiver either fits their readouts (Forced) or can decline (Veto). $H$ measures absolute error in the clean shared-suffix contrast on the four independent audit pairs.}
+\label{tab:postmem}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Representation & Source & Forced & Veto & $H$\\
+\midrule
+One coordinate & .51935 & .43460 & .44360 & .33308\\
+Reset selected six & .38951 & .40447 & .39821 & .34798\\
+Six instantaneous & .40675 & .41984 & .41946 & .34798\\
+Six from recurrent dictionary & .24807 & .28514 & .29069 & .21763\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The receiver refits both direct and imported coefficients from its own three paths. None of the four audit pairs enters either fit. We bypass the source gate to compare representations at the same transmission rate. A memoryless predictor necessarily predicts $H=0$ and would always fail the direction test. For the veto column the advantages over one, reset and instantaneous were .15291, .10751 and .12876. Paired intervals with percentile tails $.025/12$ were $[.11656,.19246]$, $[.07762,.13401]$ and $[.10076,.15495]$. These intervals quantify variability over settings within three fixed designs. The analysis was chosen after observing the original results.
+
+\paragraph{Does matching preserve the comparisons?}
+In the separate first blind study we examined the 40 D--C validation matches. Both policies wrote twice and neither recipient used an update. Offering every candidate would give .31448 for D and .29112 for C. Forced reuse gave .32513 and .28520. On the remaining 80 acquisitions, policy MAE was .30737 and .32978. Thus the policy tie among matches hides different candidate quality and the subset changes the comparison. The unconditional policy advantage of D over C was .00559, .03583 and .00341 by design. Leaving out one design at a time gave .01962, .00450 and .02071. Of 24 settings, 22 had variation in the write decision for D and only three for F. Fixed-rate comparisons are informative primarily where such variation exists.

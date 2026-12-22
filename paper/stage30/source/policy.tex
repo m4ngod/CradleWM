@@ -1,0 +1,48 @@
+\panelpage{selection25}{\textbf{Same adoption rate, different choices.} Each setting mixes six sensor changes with six changes of mechanism. Every policy adopts six rules. A. Fraction of adopted rules that increase held-out error. B. Where the six slots go, averaged over 24 settings and sixteen draws. The learner sees measurements but no destination labels.}{fig:policies}
+\section{Which rules should the learner keep?}
+\label{sec:replay}
+A probe can help by admitting more proposals or by admitting better ones. For one fit, let $w$ be its probability of adoption. If only the decision travels, expected error is
+\begin{equation}
+ \mathbb E[e]=(1-w)e_{\rm old}+w e_{\rm new}.
+ \label{eq:decomp}
+\end{equation}
+The original replay illustrates the ambiguity. Active and random probes wrote 52.21\% and 37.50\% of proposals. Subsequent errors were .15420 and .16360. Offering all proposals with local veto gave .15022 (Appendix~\ref{app:audit}). We therefore fix the number adopted.
+
+\subsection{Testing a rule where it will be used}
+Move the two probes to the receiving device. The budget stays at seventeen paths. Twelve source paths produce two rules. Three local paths fit their readouts. Two probes decide between the previous record with local veto and the proposed update with mandatory use. Neither predictor is refitted on the probes.
+
+For pair $j$ let $g_j$ be the observed reduction in Eq.~\eqref{eq:loss} and $d_j$ the same loss between predictions. We rank proposals by $g_j\bar d/\max(d_j,10^{-8})$, with $\bar d$ the mean disagreement across 64 pairs. This rescales a gain on a diagnostic pair to the typical disagreement on the device.
+
+The \emph{representative} probe seeks a large disagreement whose normalized gain resembles that of the pool under both predictors and their leave-one-path-out refits. We also try the original history contrast, random actions and coverage with identical scoring.
+
+\subsection{A hidden change of mechanism}
+At each original setting we mix six $R$ fits with six changes of family. Dispensers lead to sorbent beds, harvesters to pumped tanks and actuators to sliders. We select six of twelve proposals in each of sixteen draws. Settings remain the units of inference.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{\textbf{Mixed destinations.} MAE covers all cases. Harm is the fraction of adopted rules that increase MAE. Gain is the mean reduction per adopted rule.}
+\label{tab:replay}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Selection & MAE & Harm & Gain\\
+\midrule
+Blind subset & .23603 & 40.97\% & .01320\\
+Calibration only & .17530 & 5.56\% & .13466\\
+Random pair & .17474 & 5.21\% & .13578\\
+Coverage & .17498 & 5.34\% & .13530\\
+History contrast & \textbf{.17349} & \textbf{3.69\%} & .13828\\
+Representative & .17381 & 4.34\% & .13764\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\paragraph{Where did the gain come from?}
+The representative probe reduced MAE by 26.36\% relative to blind selection. Shuffling choices within destination type attributed 88.23\% of this gain to allocating slots across types. Calibration alone came close. The gain over random pairs was .00093 (adjusted interval $[-.00093,.00255]$).
+
+\subsection{When calibration cannot identify a rule}
+A secondary spring engages only when an action projected onto a unit vector exceeds a stop at .52 or .71. Reversing the mounting flips the sign of its contribution. For calibration in $[-.30,.30]^2$, every projection is at most $.30\sqrt{2}<.52$. From reset, both modes therefore give identical noisy observation laws for any number of calibration paths.
+
+We trained one predictor per mounting and randomized which to trust initially. For each draw both modes faced the same three calibration paths, candidate pairs and noise. With equal priors any response-blind switch rate $s$ gives accuracy $(1-s)/2+s/2=1/2$. We then allowed one full-range pair and fixed the decision rule across policies.
+
+Across 24 settings, six fitted pairs per setting and 32 draws per pair, the history contrast corrected 4,606 of 4,608 wrong choices and kept all 4,608 correct ones. Accuracy reached \textbf{99.98\%}, versus 85.87\% for random pairs, 91.92\% for coverage and 90.80\% for maximum energy. The gain over coverage was 8.06 percentage points (adjusted interval $[6.27,9.91]$).

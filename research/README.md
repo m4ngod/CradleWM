@@ -1,6 +1,12 @@
 # CradleWM research
 
-[Studies 14–25 and verification commands](studies.md) · [Short edition](../paper/short/CradleWM-Short.pdf) · [Long edition](../paper/long/CradleWM-Long.pdf) · [Latest experiment](stage25/README.md)
+[Studies 14–30 and verification commands](studies.md) · [Short edition](../paper/short/CradleWM-Short.pdf) · [Long edition](../paper/long/CradleWM-Long.pdf) · [Latest experiment](stage30/README.md)
+
+## Stage 30 · Active falsification and revision
+
+[Read the paper](../paper/stage30/CradleWM-Stage30.pdf) · [Reproduce](stage30/README.md) · [Primary contrasts](stage30/expected/main/primary.csv) · [All 18 conditions](stage30/Table-S1.pdf)
+
+The learner uses the same history contrast to choose a question and learn a state equation. Run `python -B research/verify_stage30.py` from the repository root to check the release. The [study index](studies.md) links the earlier studies and their own protocols.
 
 ## Studies 11–13
 

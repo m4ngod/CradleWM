@@ -1,0 +1,45 @@
+\section{Which updates actually travel?}
+\label{sec:trace}
+For a changed device define a \emph{joint success} as a correct diagnosis, deployment of the matching class, use of that same feature map by the recipient, and terminal MAE reductions of at least $.02$ and $10\%$ at both instruments relative to their local affine models. We linked the prespecified improvement margins to class identity in a retrospective analysis. We record correct retention separately for unchanged devices (95/96).
+
+\begin{center}\begin{minipage}{\columnwidth}
+\small
+\captionof{table}{\textbf{Following one acquisition through four decisions.} Each column adds a condition to the preceding column. Each dynamic row has 32 cases. $D$ denotes correct diagnosis, $M$ matching deployment, $U$ use of that rule, $G$ both gains.}\label{tab:chain}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Cases & $D$ & $DM$ & $DMU$ & $DMUG$\\
+\midrule
+Duct &29&28&6&2\\
+Bridge &32&32&16&10\\
+Shear &32&21&1&0\\
+\midrule
+Dynamic (96)&93&81&23&\textbf{12}\\
+Instant (96)&96&96&61&\textbf{45}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+
+The instantaneous fit won on measured loss in 12 of 93 correct dynamic diagnoses. Of 81 recurrent offers, the recipient declined 58 and used 23. All 23 passed the source margins. At the recipient, 12 passed both margins, nine improved by less and two increased error. The joint rate was $12/96$ (descriptive setting interval $[3.1,22.9]\%$). A further acceptance used an instantaneous fit. The shear cell produced 32 correct diagnoses and zero joint successes.
+
+\paragraph{The duct revisited.}
+In the opening acquisition, $T_h=1435.1$ after four pairs, above the cutoff $196.9$. Losses for $M_0,M_1,M_2$ were $.1192,.0877,.0581$. The recipient's validation MAE fell from $.1242$ to $.0797$. Source and recipient test errors fell from $.0923$ to $.0480$ and from $.1081$ to $.0645$. Another duct had $T_h=500.5$ and the same winning class, yet validation error rose from $.0676$ to $.0785$. Its recipient declined. The two tests addressed different decisions.
+
+\paragraph{Two rules can both pass.}
+Offering $M_1$ alone clears both margins in 15 dynamic cases, including ten of the twelve $M_2$ successes. All ten came from the rectifier. An instantaneous model can capture the conduction threshold. The capacitor also carries charge across steps. In one case the recipient error fell from $.1433$ to $.1055$ with $M_1$ and to $.0603$ with $M_2$. Across all 96 cases mean recipient MAE favors $M_2$ by $.00254$ $[-.00217,.00788]$ after local veto.
+\newpage
+\subsection{How much can a better choice recover?}
+For acquisition $i$ and candidate $c$, let $G_{ic}$ indicate that both gains would pass after applying the fixed recipient decision for $c$. We observe all these outcomes by scoring the already fitted rivals on identical test paths. Let $t_i$ be the known reference class. With one fitted candidate per class, every class-matched success must lie in
+\[
+ \mathcal{A}=\{i:t_i\ne 0,\ G_{i,t_i}=1\}.
+\]
+Indeed a matching decision must pick $t_i$. Conversely an oracle that diagnoses and selects $t_i$ realizes every member of this set. Dropping class agreement replaces $G_{i,t_i}$ by $\max_c G_{ic}$. This finite bound applies only while the proposals, measurements used for fitting, recipient rule and endpoints stay fixed.
+
+\paragraph{The bound is attained.}
+Offering $M_2$ in all 96 dynamic cases clears the source margins in 77. Of those, 24 would be reused and 12 would clear the recipient margins. These are \emph{exactly} the 12 joint successes in Table~\ref{tab:chain}. Allowing an instantaneous substitute brings the oracle count to 17. Forcing use of $M_2$ changes the problem and gives 20 successes. Six dynamic acquisitions have baseline errors too small to permit the absolute margin at both ends.
+
+Across all modes the two-contrast, random, Full, history-only and level-only selectors, unrestricted loss and forced diagnosis reached the same 57 acquisitions under the original two-gain criterion at four pairs. At one pair the two-contrast design reached 57 against 50 for random and 57 for Full. Its clearest gain over random came early.
+
+\subsection{Changing the available candidates}
+An earlier learner could offer up to six features and used pairs with a common suffix. With a lower-loss decision its dynamic recipient MAE was $.05886$ against $.06711$ for the three-way method, a disadvantage of $.00825$ $[.00289,.01485]$. It reached both margins 29 times. Its feature set, actions and decision rule all differed.
+
+Admitting the earlier rival alongside the three candidates on the same crossed observations reduced dynamic recipient MAE by $.00395$ $[.00066,.00891]$ to $.06316$. The number meeting both margins rose to 18. For instantaneous devices, the three-way method improved over the earlier history gate ($.03007$ versus $.07140$), while its advantage over the earlier loss decision ($.03221$) was uncertain. Section~\ref{sec:edit} lets the learner construct a successor from the challenge readings themselves.

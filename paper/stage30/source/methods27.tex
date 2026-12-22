@@ -1,0 +1,57 @@
+\clearpage
+\section*{Implementation and estimation for the exploration study}
+\label{app:exploration27}
+
+\paragraph{What the learner could know.}
+After development on a simplified spring, we fixed the learner, acquisition code, outcomes and analyses. Three isolated AI sessions each supplied one simulator with eight parameter settings. Each setting contributed five paired acquisitions in each of four conditions. The primary comparison uses all 120 acquisitions with an ordinary hidden process. The other conditions are a memoryless control, a harder hidden process and the memoryless control with broader initial coverage. We committed decisions and forecasts before examining the laws, checking simulator invariants and scoring against clean outcomes.
+
+Each reset path has eight two-dimensional commands and five readings with independent Gaussian noise of standard deviation $\sigma=.035$. On the initial twelve paths, commands are uniform in $[-.23,.23]^2$. The first three conditions share the same clean response throughout that square and receive the same noise. The broader control replaces the first command on four paths with the four corners of $[-1,1]^2$. We also run the earlier alarm on held-out path errors. Two errors above its original tolerance or two above .085 trigger search. The stricter subset has every error within both bounds.
+
+\paragraph{Generating alternatives.}
+For each of twelve equally spaced unit directions $v$, let $b_v$ be its largest projection on the initial commands. For $\alpha\in\{0,.25,.5,.7\}$ set $b=b_v+\alpha(\|v\|_1-b_v)$. Generate
+\[
+ z_0=0,\qquad z_t=f\big(\rho z_{t-1}+[v^\top u_t-b]_+\big).
+\]
+Use the identity with $\rho\in\{0,.45,.78,.95,-.6\}$ and $\tanh(1.8\,\cdot)$ with $\rho\in\{.65,.96\}$. Each of the 336 coordinates vanishes on calibration. A provisional rival adds one coordinate to the first channel of the initial affine forecast at unit gain. Let $H$ subtract readings across the last three steps of two paths sharing those commands. Policy F explores if the largest $\|H(q-p)\|_2/\sqrt{15}$ across provisional rivals and 64 candidate pairs exceeds $2\sigma$. The four corners eliminate every such extension within the action square. For example, a memory activated only when $u_{t-1,1}>.8$ and $u_{t,1}<-.8$ would remain silent on the covered calibration paths. Every generated coordinate is zero even on that untried sequence.
+
+\paragraph{From a testable alternative to a fitted rule.}
+Four successive pools each supply one pair. For every extension divide its pair score by $.2$ plus its summed squared activity on earlier queries. Maximize the mean across extensions. This discount depends on commands alone. After each pair, refit from all observations. Starting with $(1,u_t)$, greedily add at most two coordinate blocks $(z_t,z_tu_t,z_t^2)$ by the largest decrease in the ridge objective, with penalty .008 and minimum decrease .035. Thus a single provisional rival can motivate a test while a different combination explains the measurements.
+
+\paragraph{Final decision.}
+After twenty paths freeze the fitted direct and rival predictors. Only these two compete on a fresh pair from a fifth pool. The joint rule requires $Z>1.645$ and loss reduction above .02. Define
+\[
+ c(\delta)=\sigma\sqrt{2\big(15+2\sqrt{15\log(1/\delta)}+2\log(1/\delta)\big)}.
+\]
+F additionally requires $\|H(y-q)\|_2\leq .06\sqrt{15}+c(.05)$. If both candidates violate this bound, it records rejection and falls back to the direct fit. The additive tolerance allows history mismatch. The noise term follows from a Gaussian squared-norm tail bound conditional on the selected pair. Refit the source readout on all measured paths. Only a nonempty update can travel.
+
+\clearpage
+\subsection*{Policy comparisons and transfer endpoints}
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Policy & Acquisition and final test & Source decision\\
+\midrule
+A & Independent uniform paths & Lower loss\\
+B & Random matched pair & Joint rule\\
+C & Full squared forecast distance & Joint rule\\
+D & Normalized history plus level disagreement & Joint rule\\
+E & Same observations as D & Offer every fitted update\\
+F & Triggered squared history distance & Joint rule plus compatibility\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Each policy can buy ten paths beyond calibration. E uses the last pair for readout fitting and ignores its verdict. Open always runs F's search. Stop runs Open only on the earlier alarm and otherwise keeps the initial direct fit. Dr and Dl replace only D's final query with random and full squared disagreement, respectively. Cs and Fs use lower loss with C and F acquisitions. Fo keeps F's joint test alone and Fa offers all its updates. We pair noise by measurement slot. A uses independent endings, so its measured suffix gap cannot diagnose a history effect.
+
+\paragraph{Revealing and correcting an error.}
+For matched queries we check whether $\|H(y)\|_2$ exceeds $c(.05)$ on the first pair or $c(.05/4)$ on any of the four formation pairs. This measures departure from a memoryless response. A correction requires a write and reductions of at least .02 and 10\% in terminal MAE against the initial direct fit. A separate evaluator threshold is $L=\max(.035,.2s)$, where $s$ is the RMS of channel-centered clean source endpoints. We check attainment every two added paths from zero through ten, including provisional fits, coding nonattainment as twelve for the capped mean. Both pre-verdict predictors exceeding $L$ on independent validation paths defines global failure. A single local rejection need not coincide with it.
+
+\paragraph{Transfer.}
+Each destination compares a direct fit, local reconstruction within the common source-derived dictionary and a new readout of the offered update. Rebuild inside each fold of whole-path validation, with up to three folds, and add .010 for reconstruction or .004 for reuse to the loss weighting all steps by .58 and the endpoint by .42. Ties favor local learning. Calibration uses three paths, with nested two- and six-path alternatives for the orthogonal sensor change. Success requires both correction margins against the better locally selected alternative. Any increase counts as harm.
+
+Each evaluation uses 128 fresh paths. The composite equally averages errors after orthogonal remapping, nonlinear remapping, complementary parameter settings, input filtering with lag weight .35, extreme action plateaus and 32-step rollouts. We separately disable the hidden process or switch to the next family. In a four-visit chain (rotation, parameter change, family change, fresh rotation), each veto replaces the record with the local winner. A separate affine alignment maps states to the reference trace. We score the smaller pooled and time-centered test $R^2$, flooring at zero and assigning zero to nonwrites.
+
+\paragraph{Estimation.}
+Resample eight settings per fixed design 30,000 times, retaining all repeats and pairing policies. Use percentile tails $.025/k$ separately for six autonomy contrasts, sixteen budget contrasts (D and F against A, B, C and E on rotation and composite), sixteen matched contrasts and fourteen within-setting permutation gains. Match the same acquisition when full-range validation MAEs differ by at most .01, checking .005 and .02 separately. Retain the mask on resampling and omit intervals below eight matched settings or with empty resamples. Matching conditions on a learned outcome. For randomized offers replace each write indicator by its overall, design or setting mean while retaining both recipient errors and the local veto.

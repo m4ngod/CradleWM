@@ -1,0 +1,42 @@
+\clearpage
+\section*{A new blind study after expanding the candidate space}
+\label{app:repair27}
+
+\paragraph{Sequence and independence.}
+The poor admission rate and direct-refit result in the first study motivated two changes. Preserve the original affine response even after acquisition. Treat simultaneous rejection as a request to construct new coordinates. We tested the code on the now-known first systems and fixed a new protocol before requesting three new simulators from isolated AI sessions. We kept all designs and opened the source after prediction commitments. These are simulated mechanisms with a prescribed shared calibration region. Their domains and equations were withheld from the learner and its operator. The three designs share the interface used for this blinded comparison.
+
+\paragraph{Two dictionaries.}
+Twelve initial trajectories and their sensor noise are shared across methods and modes. The acquisition dictionary is the same set of 336 compatible coordinates as before. Each of the first four pairs comes from 32 choices. The wider fitting dictionary generates $12\times4\times16=768$ scalar coordinates. For the same directions and offsets, use drive $[v^\top u-\tau]_+^\alpha$, $\alpha=1,2$, with retention in $\{-.55,0,.45,.8,.96\}$. Six more options per direction and offset use linear drive and retention $.4,.8,.98$ with either a delayed output or $\tanh(1.7\,\cdot)$ applied to the update. Repeatedly add the best conditional ridge residual feature, stopping below .05 objective gain. The ridge penalty is .01. The initial direct fit uses .008.
+
+\paragraph{What an observation can change.}
+The first four pairs determine the provisional fitted competitor. The fifth pair compares this one-coordinate fit to the frozen predictor. Reject a forecast when its Euclidean residual exceeds
+\[
+ .05\sqrt{80}+.035\sqrt{80+2\sqrt{80\log20}+2\log20}.
+\]
+The test tolerates an RMS discrepancy .05 and uses the Gaussian norm tail for 80 readings. Rejecting both permits up to six coordinates. Refit the permitted model and a narrow control on the same ten paths. Four common fresh pairs, independent of all fitting observations, determine the joint verdict. Stack the contrasts for $Z$ and average the four measured loss gains. Transfer uses a frozen set of coordinate updates and a new readout. The receiver uses three-fold all-step MAE with penalties .004 for reuse and .010 for local rebuilding.
+
+\begin{table}[!ht]
+\centering\small
+\caption{The 96 hidden acquisitions with a fixed initial response. Columns give 128-path terminal MAEs. Offer sends every candidate with a local veto. Rich local gives the receiver an additional nested reconstruction option, using the main write gate.}
+\label{tab:repair27}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Acquisition & Calibration & Source & 32 steps & Recipient & Offer & Rich local & Joint count\\
+\midrule
+Independent & .01932 & .30787 & .37971 & .30558 & .28778 & .29875 & 55\\
+Random pairs & .01932 & .31126 & .38175 & .32472 & .30173 & .31644 & 46\\
+Full $L_2$ & .01932 & .29460 & .33546 & .32220 & .30421 & .32023 & 49\\
+Normalized combination & .01932 & .30907 & .35844 & .31894 & .29131 & .31393 & 48\\
+History $L_2$ & .01932 & .30769 & .35141 & .31905 & .29069 & .31684 & 46\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Calibration and controls.}
+The slide and ferrofluid supplied 64 acquisitions where every held-out path passed both thresholds for the initial affine predictor. They yielded 55 corrections, 51 loops and 46 joint events. On the ferrite fixture, the rod evolved even in the reference condition. The additional mechanisms remained silent at calibration. Seventeen of its 32 hidden fits avoided both affine alarms. Overall 81 initial affine fits avoided both, producing 56 loops and all 46 joint events. This independent check distinguishes the actual direct predictor from the earlier six-model alarm. In the harder variants the 96 history acquisitions yielded 36 loops and 13 joint events.
+
+\paragraph{Estimation.}
+The family of 16 contrasts includes history against each acquisition alternative on source, recipient and offer MAE, plus four within-history comparisons. With 30,000 setting resamples and tails $.025/16$, the source-policy reduction was $[.21870,.33808]$ and the advantage of offering all over screening was $[.00977,.04795]$. Using a separate full-range .01 caliper retained 20, 21, 15 and 30 fits against independent, random, full and normalized acquisition respectively. The corresponding recipient differences ranged from $-.00446$ to $.01222$. These subsets condition on the learned predictions.
+
+\paragraph{Stronger local comparisons.}
+In a post hoc recount, 47 of the 63 loops still cleared both margins when we allowed local reconstruction and measured recipient improvement over the stronger local choice. Counts were 21 of 27 on the slide, 10 of 12 on ferrite and 16 of 24 on ferrofluid. Of these 47, 35 also met both trace thresholds.

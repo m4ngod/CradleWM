@@ -1,0 +1,50 @@
+\section{Learning a state equation from a test}
+\label{sec:edit}
+A child can drop an object to test an expectation about gravity and learn from the way it bounces. CradleWM gives an experiment the same two roles. Before acting, the learner predicts which commands will reveal the influence of history. After acting, it uses the measured influence to revise the state equation.
+
+\subsection{One contrast guides action and learning}
+After the common 22 paths, the learner executes two challenge pairs. It trains on the ten exploration paths and four challenge paths. Let $\mathcal D$ subtract aligned responses for the 16 matched commands in the challenge pairs. If $E$ contains prediction residuals on all fourteen paths, we minimize
+\[
+ \|E\|_F^2 + \tfrac12\|\mathcal D E\|_F^2
+ +.01\|B\|_F^2+.025\|\theta\|_F^2.
+\]
+Here $B$ maps features to readings and $\theta$ changes the recurrence. To see what the second term teaches, let $e,e'$ be the residuals at one matched command. Their contribution is
+\[
+ \|e\|^2+\|e'\|^2+\tfrac12\|e-e'\|^2
+ =2\left\|\tfrac{e+e'}2\right\|^2+\|e-e'\|^2.
+\]
+The extra term doubles the weight of the history difference while preserving the weight of the mean. Any contribution from the current command alone cancels in $e-e'$.
+
+\subsection{Learning how much of the past to retain}
+The learner reselects six instantaneous features and then six memory features by conditional ridge reduction. For each memory coordinate let $v_t=[w^\top u_t-b]_+$. The initial rule retains a constant fraction $\rho$. The successor learns a retention rate that varies with the present command,
+\begin{align*}
+ r_t&=\operatorname{clip}(\rho+\delta+\beta\tanh v_t,-.98,.98),\\
+ z_{t+1}&=\phi(r_t z_t+v_t^p),\qquad z_1=0.
+\end{align*}
+The learner starts at $(\delta,\beta)=(0,0)$, fits the twelve parameters jointly and refits the readout at each proposal. The discrete library supplies $\phi$, $p$ and the output timing. The learned $\beta$ lets a command change the persistence of earlier inputs.
+\newpage
+\subsection{Testing the revised rule on fresh paths}
+The two new pairs used for final selection are common to all six conditions. Each learner uses the four raw pairs for the class tests of Section~\ref{sec:cross}. It compares eligible predictions on the last two pairs alone. The two original corrections can compete with both new ones. The winner transfers its directions, thresholds, exponents and any learned retention parameters. A second instrument fits its own readout on three paths and can reject the computation.
+
+\begin{center}\begin{minipage}{\columnwidth}\small
+\captionof{table}{\textbf{Thirty source paths per condition.} Four challenge paths vary by selector. Each recipient gets three new paths.}\label{tab:budget30}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Use & Paths & Frozen & Editable\\
+\midrule
+Calibration &12& Fit & Fit\\
+Initial exploration &10& Fit & Fit\\
+Challenge &4& Test & Test and revise\\
+Validation &4& Test and rank & Test and rank\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+
+\paragraph{What varies.}
+We cross permission to edit with three ways to choose the first two pairs. The two-contrast selector targets falsification of the affine and instantaneous classes. Full maximizes summed squared pairwise forecast disagreement. Random takes a uniformly drawn pair. Every selector has the same 32 options per pool, common noise by observation slot and the same fitting procedure at each level of edit permission. Editing costs additional computation.
+
+\paragraph{Prospective test.}
+After fixing the learner and analysis, we gave three separate AI sessions interface and domain descriptions for six new simulated devices. Each design has twelve settings, six paired repetitions per setting and three modes. We score every one of the 432 dynamic acquisitions after local veto, including all fallbacks. The remaining 864 measure costs on affine and instantaneous devices.
+
+We compare recipient MAE for targeted editing with each other editable method and its own frozen version. Two interactions ask whether editing helps more under targeted selection. We resample settings within the six fixed designs 50,000 times with paired repeats, using $.025/5$ in each tail. We set $.001$ MAE as the threshold for a practically meaningful gain.
+\clearpage

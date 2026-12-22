@@ -1,0 +1,61 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{booktabs,amsmath,microtype,xcolor,hyperref}
+\hypersetup{pdfauthor={Anonymous Authors},pdftitle={CradleWM. Supplementary Table S1}}
+\definecolor{deep}{HTML}{006C65}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+\begin{document}
+{\sffamily\bfseries\small\color{deep} BEYOND JEPA \quad / \quad CRADLEWM \hfill ANONYMOUS SUPPLEMENT}\\[-4pt]
+{\color{deep}\rule{\linewidth}{.7pt}}
+
+{\large\bfseries Supplementary Table S1. Recipient performance in all 18 conditions}
+
+Each condition uses the same 432 dynamic acquisitions. The first six rows cross three ways of choosing the challenge with permission to revise. The other rows vary the candidates, selection procedure or information available to the recipient.
+
+{\small\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Condition & MAE & $\Delta$ & 95\% interval & Use & Both & Harm\\
+\midrule
+\addlinespace[3pt]\multicolumn{7}{@{}l}{\textit{Matched exploration and revision}}\\[1pt]
+Targeted, editable & .20988 & ref. & --- & 308 & 245 & 38\\
+Random, editable & .21818 & $.00830$ & $[.00368,.01291]$ & 299 & 229 & 39\\
+Full, editable & .21746 & $.00758$ & $[.00304,.01214]$ & 300 & 235 & 38\\
+Targeted, frozen & .22496 & $.01508$ & $[.01033,.01977]$ & 272 & 200 & 43\\
+Random, frozen & .22496 & $.01508$ & $[.01033,.01977]$ & 272 & 200 & 43\\
+Full, frozen & .22496 & $.01508$ & $[.01033,.01977]$ & 272 & 200 & 43\\
+\addlinespace[3pt]\multicolumn{7}{@{}l}{\textit{Candidate construction and selection}}\\[1pt]
+Targeted, readout refit & .22431 & $.01443$ & $[.00973,.01902]$ & 279 & 205 & 44\\
+Random, readout refit & .22482 & $.01494$ & $[.01026,.01955]$ & 274 & 199 & 45\\
+Full, readout refit & .22440 & $.01452$ & $[.00971,.01925]$ & 277 & 204 & 43\\
+Targeted, discrete reselection & .21385 & $.00397$ & $[.00177,.00614]$ & 302 & 235 & 40\\
+Targeted, sparse alternative & .20157 & $-.00831$ & $[-.01335,-.00334]$ & 330 & 276 & 31\\
+Original four-pair procedure & .22414 & $.01426$ & $[.00941,.01899]$ & 269 & 200 & 38\\
+\addlinespace[3pt]\multicolumn{7}{@{}l}{\textit{Fixed offers with local choice}}\\[1pt]
+Original recurrence & .22442 & $.01453$ & $[.00950,.01945]$ & 287 & 206 & 49\\
+Revised recurrence & .20877 & $-.00111$ & $[-.00386,.00160]$ & 320 & 254 & 44\\
+Twelve instantaneous features & .25760 & $.04772$ & $[.04264,.05279]$ & 131 & 70 & 41\\
+History reset and refit & .24915 & $.03927$ & $[.03394,.04460]$ & 189 & 109 & 52\\
+\addlinespace[3pt]\multicolumn{7}{@{}l}{\textit{Recipient baselines}}\\[1pt]
+Local affine fit & .26197 & $.05208$ & $[.04727,.05696]$ & 0 & --- & 0\\
+Local reconstruction & .26085 & $.05097$ & $[.04502,.05709]$ & 206 & --- & 93\\
+\bottomrule
+\end{tabular*}}
+
+\textbf{Reading the table.} MAE measures the last step after local choice. $\Delta$ is row MAE minus targeted editable MAE. A negative value favors the row. Intervals here are descriptive, unadjusted paired bootstrap intervals. The main paper gives multiplicity-adjusted limits for the five primary contrasts. The bootstrap resamples settings within each design and retains all paired repetitions.
+
+\textbf{Counts.} Use counts adoption of the proposed map, including a locally reconstructed one in the final row. Both counts trials in which each site improves over its affine fit by at least $.02$ and $10\%$. The recipient baselines have no transferable proposal. Harm counts recipient errors exceeding the local affine error by more than $10^{-10}$.
+
+\textbf{Changing the candidate set.} Under targeted selection the sparse alternative adds an earlier proposal to the three original predictors. A pilot discrepancy sets the maximum width to one or six features. The proposal uses the ten common exploration paths. This candidate set yielded $.20157$ MAE against $.20988$ with targeted editing and won on 46 settings, lost on 25 and tied on one. This comparison changes which models can compete. The factorial experiment above keeps the construction procedure fixed across selectors at each revision setting.
+
+\textbf{Reproduction.} The supplement contains the full data summaries in \texttt{expected/main/summary.csv} and \texttt{expected/main/secondary.csv}. The primary contrasts and design-specific means are in \texttt{primary.csv} and \texttt{per\_design.csv} in the same folder.
+
+\vfill
+{\color{deep}\rule{\linewidth}{.5pt}}\par
+{\sffamily\footnotesize SIX SIMULATED DESIGNS \quad / \quad 72 SETTINGS \quad / \quad 432 DYNAMIC TRIALS \hfill S1}
+\end{document}

@@ -1,0 +1,47 @@
+\clearpage
+\section{Doubt before prediction failure}
+\label{sec:doubt}
+In the mounting experiment two trained explanations were available. We now start from an accurate calibration and no trained rival. A good fit can leave an action unresolved if some change in the state update would be invisible on every observation made so far.
+
+\subsection{Constructing a counterexample}
+Fit an affine response to twelve paths. For a unit vector $v$ let $b_v=\max_{u\in{\cal U}}v^\top u$ over observed commands. Choose $\tau$ between $b_v$ and the maximum projection of a legal action. From reset, add a candidate coordinate
+\[
+ z_t=f\!\left(\rho z_{t-1}+[v^\top u_t-\tau]_+\right).
+\]
+The alternatives use the identity or a saturating nonlinearity with $f(0)=0$. By induction, the coordinate is zero on every path inside the convex hull of past commands. Adding it to one reading yields another executable predictor with exactly the same fitted values. Untried commands outside that hull can separate predictions. This guarantee is specific to the chosen family. Four observed corners silence the entire dictionary even if memory depends on two large, opposite commands in sequence.
+
+We generate 336 such alternatives by varying the direction, threshold, decay and activation. The learner starts an experiment if the largest RMS history difference over these alternatives and 64 pairs exceeds twice the sensor noise standard deviation. This criterion tests what the current data leave open.
+
+\paragraph{From a possibility to a testable rule.}
+For four pairs we average the per-coordinate history scores, discounting coordinates already excited by earlier actions. These four choices can be computed before observing their outcomes. The measurements determine which two coordinates at most enter a sparse fit and how their outputs predict readings. The resulting forecast determines a fifth pair. We write only if the rival passes the directional and gain tests and fits the measured history to an absolute tolerance. If neither explanation fits, we flag the prediction as unresolved and use the direct fit as a fallback.
+
+\subsection{Three previously undisclosed devices}
+We fixed the learner, budgets and analyses before three isolated AI sessions chose physical laws. They received an interface and a requirement for a shared linear calibration regime. We first inspected their implementations after committing decisions and predictions. The systems were a pinned magnetic wall, a rotary plate with slack cables and an annular calorimeter. Each had eight settings and five independent acquisitions per setting.
+
+For every acquisition, the ordinary hidden device and a memoryless control gave identical readings throughout the initial action square $[-.23,.23]^2$. We coupled their measurement noise. A third variant had more complex hidden dynamics. A fourth placed the corners of the full action square in the initial data for the memoryless control.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{\textbf{Exploration without an alarm.} Each row contains 120 acquisitions. Signal counts detection of a history effect in the first four pairs, correcting for four looks. Reject means that neither final candidate matched the local history.}
+\label{tab:explore}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Device & Explore & Signal & Reject & Write\\
+\midrule
+Direct control &120&0&0&0\\
+Hidden &120&120&89&3\\
+Harder variant &120&120&114&1\\
+Covered control &0&0&0&0\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\paragraph{Detection.}
+On the ordinary hidden devices all initial trajectories passed both thresholds for the affine predictor and the earlier model bank. The first pair revealed a history effect in 104 of 120 acquisitions. Four pairs revealed it in all 120. No control produced a false write. The indistinguishable direct controls cost ten extra paths each. No trigger based on identical observations could separate them in advance. The covered controls cost zero extra paths.
+
+\paragraph{Correction.}
+On the harder devices, both candidates missed the full-range validation target in all 120 cases. The learner rejected both in 114. On the ordinary devices it rejected both in 75 of 102 such cases, but also in 14 of 18 cases where at least one met the global target. The global miss rate was 84.3\% among rejections and 87.1\% among the rest. Local rejection did not enrich for global failure.
+
+\paragraph{What improved the source forecast?}
+Terminal MAE fell from .51555 to .33765. Refitting the direct model on the same observations already gave .34105, accounting for 98.09\% of this gain. Of the 120 proposed updates, 106 improved over the refitted direct model. Only three entered memory. We next separate the quality of a proposed rule from the decision to send it.

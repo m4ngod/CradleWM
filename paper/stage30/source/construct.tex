@@ -1,0 +1,52 @@
+\panelpage{experiment}{\textbf{An experiment devised by the learner.} A. Each row shows an input coordinate on two paths. The last three commands match. B. Euclidean distance between the two five-channel responses at each shared step. The old rule forgets the prefix by step eight. The rival predicts a persistent gap before either measurement. C. After testing, the learner reuses the rule with a new readout. All panels follow the same magnetic acquisition (c7, second fit).}{fig:case}
+\section{The earlier scalar graph search}
+\label{sec:grow}
+CradleWM learns from commands $u_t=(x_t,y_t)$ and five noisy readings $o_t$. Each trajectory starts from a reset. A prediction must run from the commands alone. The learner has no mechanism labels or observations of the physical state. Its memory holds a program for updating a state and a specification of the readout features. We first describe the original failure-driven learner. Appendix~\ref{sec:mechanism28} describes exploration before an alarm.
+
+\subsection{When does a prediction warrant revision?}
+The learner first collects twelve trajectories of eight steps each. Six explanations compete. One uses only the current command, four include the previous 1, 2, 4 or 7 commands, and one uses three linear filters with decay factors 0.25, 0.65 and 0.92. All have access to a quadratic expansion of the current command and absolute values of its coordinates.
+
+We withhold entire trajectories in three folds. For predictions $p$ and observations $o$, let
+\begin{equation}
+ \ell(p,o)=0.58\,\mae_{\rm all}(p,o)+0.42\,\mae_{8}(p,o),
+ \label{eq:loss}
+\end{equation}
+where the terms average absolute errors over all steps or just the last, respectively. The explanation with lowest validation loss becomes the incumbent. A trajectory counts as a failure if its all-step MAE exceeds $\max(0.075,0.2\,s_o)$, with $s_o$ the root mean square of the channel-centered observations. Two failures trigger construction of a rival.
+
+\subsection{Constructing the missing state}
+The search has a scalar register initialized to $z_0=0$. It chooses how each command and the previous register determine the next value. At step $t$, node $j$ sees the input
+\begin{align}
+ a_{tj}&=(1,x_t,y_t,z_{t-1},v_{t1},\ldots,v_{t,j-1}),\nonumber\\
+ v_{tj}&=\sigma_j(w_j^\top a_{tj}),\qquad z_t=v_{tm}.
+ \label{eq:rule}
+\end{align}
+The graph can have $m=1,2,3$ nodes. Each activation is an identity, positive part, absolute value or hyperbolic tangent. We supply the ability to delay one value. The search determines the update, including its depth, nonlinearities, signs and coefficients.
+
+The readout fits the five readings by ridge regression on the command features, previous state and current nodes. A second readout adds products involving state and input. The learner compares both using a complexity penalty.
+
+\paragraph{Searching over dynamics.}
+We start 28 graphs at each depth. At depths two and three, half inherit parameters from the six strongest smaller graphs. For each proposed update we fit the linear readout, then take a damped least-squares step on the transition parameters. This lets each rule compete with its own fitted sensor map. Appendix~\ref{app:fit} specifies the objective and budgets.
+
+In Figure~\ref{fig:case}, all twelve validation paths failed. The selected rival used three nodes. At this point both explanations were fixed. Neither had seen the measurements that decided between them.
+\begin{center}
+\begin{minipage}{\columnwidth}
+\hrule
+\smallskip
+\textbf{CradleWM in one learning cycle}\par
+\smallskip
+\hrule
+\smallskip
+\small
+\begin{tabular}{@{}r@{\quad}p{.90\linewidth}@{}}
+1 & Fit the incumbent on 12 paths. Count failures on held-out trajectories.\\
+2 & On two or more failures, construct a competing update $G$ by Eq.~\eqref{eq:rule}. Freeze both predictors.\\
+3 & Simulate 64 pairs of histories. Execute the pair maximizing Eq.~\eqref{eq:choice}.\\
+4 & If $G$ passes both tests in Eq.~\eqref{eq:gate}, keep $G$. Otherwise keep the incumbent.\\
+5 & Refit the source readout on all 14 paths. Save the rule separately from the readout.\\
+6 & On three new paths, compare a new readout of the stored rule with local learning. Return the prediction of the selected model.\\
+\end{tabular}
+\smallskip
+\hrule
+\end{minipage}
+\end{center}
+If no rival is proposed, the learner retains the incumbent and still pays for two paths. In the actuator example the selected pair was number 57 of 64.

@@ -8,6 +8,7 @@ import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = {
+    "research": ["verify_stage30.py"],
     "research/stage14": ["lock14.py", "demo14.py", "serial_gap.py"],
     "research/stage15": ["lock15.py", "demo15.py"],
     "research/stage16": ["freeze.py", "validate_worlds.py"],

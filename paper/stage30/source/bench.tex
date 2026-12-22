@@ -1,0 +1,46 @@
+\twocolumn[{\begin{minipage}{\textwidth}
+\centering\resizebox{\linewidth}{!}{\input{film26.tex}\unskip}\par
+\captionof{figure}{\textbf{A hidden variable in an undisclosed simulator.} A. The 42 stored film updates estimate the fraction of molecules in the cis form. We fit an affine map per acquisition on separate paths. Points give means by decile of the true fraction on held-out paths, bars span the 10th to 90th percentiles and the diagonal marks equality. B. Mean errors across all 48 film acquisitions, including six without a write.}\label{fig:film26}
+\end{minipage}\par\medskip}]
+\section{Earlier blind test of the scalar graph}
+\label{sec:blind}
+We froze the six-family learner before three separate AI sessions chose their own domains and equations. They received an interface and a request for history dependence, with no algorithm or domain suggestions. We first read the simulator code after committing predictions. Each design contributed eight settings and six acquisitions per setting.
+
+\paragraph{Two lights and a film.}
+The learner could vary two inputs and measure five outputs. In the simulator two lights drive molecules between forms. The readings include fluorescence and an optical fringe. Tracking the fraction in one form suffices to predict the next exposure.
+
+CradleWM stored 42 rules in 48 acquisitions. Every one came from the general recurrent graph search. All 42 recovered the hidden fraction (mean test $R^2=.925$, or .907 after centering at each time). In 39 acquisitions, all six initial predictors missed $L$ and the new rule met it while beating them and both state erasures by both margins. In 14 of these the rule also passed strict reuse on new sensors. The complete learning loop succeeded 31 times, including all six attempts at two settings.
+
+\paragraph{What constrained discovery?}
+The braked shaft and sliding stage each couple motion to another evolving state. All six prior predictors missed $L$ in 16 and 2 of 48 acquisitions respectively, versus 45 on the film. The learner proposed 28 and 9 alternatives on the two mechanical systems. None passed both write tests. All the improvement came from the film. Across the 144 acquisitions, new-sensor error fell from .26425 to .23625 (adjusted reduction $[.02131,.03505]$). No record improved prediction in a different family. Two film fits also passed the extended source audit, with no strict reuse in those two (Appendix~\ref{app:audit}).
+
+\section{Prediction under matched observations}
+\label{sec:bench}
+We returned to the six families of Table~\ref{tab:loop}. Each learner received the same 14 source paths, including the two CradleWM selected, and three new-sensor paths. We held observations fixed and let computation vary. Vector JEPA predicts masked embeddings \citep{ijepa,vjepa2,vic}. Our COMET adaptation uses competing experts \citep{comet2024}. Classical identification (ID) selects among 44 models.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{\textbf{Six-family terminal MAE.} Each row averages source and new sensors equally over 24 fresh acquisitions. The final two rows average all six families.}
+\label{tab:models}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Family & CradleWM & JEPA & COMET & ID\\
+\midrule
+Dispenser & \textbf{.0315} & .2576 & .3122 & .1741\\
+Harvester & \textbf{.0303} & .2337 & .3028 & .1333\\
+Actuator & \textbf{.1155} & .3309 & .3453 & .2155\\
+Sorbent bed & \textbf{.1274} & .2704 & .4169 & .2185\\
+Pumped tank & .1347 & .1238 & .2286 & \textbf{.0740}\\
+Slider & \textbf{.1711} & .3122 & .4462 & .1916\\
+\midrule
+8 steps & \textbf{.1017} & .2548 & .3420 & .1678\\
+32 steps & \textbf{.1227} & .2701 & .3526 & .1775\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+CradleWM reduced eight-step error by 60.07\%, 70.25\% and 39.39\% respectively. It led on 44, 48 and 37 of 48 settings. With changed dynamics included, our earlier three-family study found reductions of 45.03\%, 55.05\% and 18.08\% (Table~\ref{tab:horizons}).
+
+\paragraph{From surprise to reusable knowledge.}
+Surprise can expose a physical violation \citep{plato}. Prior systems distinguish hypotheses by action \citep{sde,resilient,bongard07,plan2explore} or combine model proposals with experimental design \citep{atlas26,mda26}. Predictive states encode history through tests \citep{psr}, and programs can change through interaction \citep{worldcoder}. In this earlier graph experiment an accepted rival predicts a history effect, faces that test and travels without its sensor weights. The expansion study can instead replace a pilot and test the new proposal separately.

@@ -1,0 +1,73 @@
+\clearpage
+\section{Prediction on common observations}
+\label{sec:matched28}
+We evaluate prediction on common observations using the graph-search version of CradleWM. Its failure alarm compares six short-memory and filtered predictors. It constructs a scalar recurrent graph or a bounded accumulation rule, selects one pair among 64 by predicted disagreement and tests the rival against the incumbent. The source refits the selected readout. The recipient can also build a graph locally. This benchmark isolates prediction with a fixed set of observations.
+
+\paragraph{Paired benchmark.}
+Six families each contribute eight settings and three acquisitions per setting. All learners see the same twelve source paths, two additional paths selected by CradleWM, and three local paths after an orthogonal sensor change. We draw 512 test paths per horizon and instrument. We average terminal MAE equally across the two instruments, then across acquisitions. This matches observation counts while allowing computation to vary.
+
+\begin{center}\begin{minipage}{\columnwidth}
+\small
+\captionof{table}{\textbf{Terminal MAE on six systems.} JEPA is a task-trained vector implementation. COMET denotes an adaptation. ID selects among 44 system identification models.}\label{tab:main28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Horizon & Graph search & JEPA & COMET & ID\\
+\midrule
+8, source &.07406&.25482&.34932&.15019\\
+8, remapped &.12939&.25470&.33464&.18549\\
+8, mean &\textbf{.10173}&.25476&.34198&.16784\\
+\midrule
+32, source &.08218&.27095&.35959&.15759\\
+32, remapped &.16325&.26923&.34556&.19744\\
+32, mean &\textbf{.12271}&.27009&.35258&.17751\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+
+Vector JEPA predicts masked embeddings with a recurrent action-conditioned predictor and a moving target encoder \citep{ijepa,vjepa2,vic}. A separately fitted probe predicts readings. The encoder maps five readings to twelve features. The 32-unit predictor trains with four prefix masks, a variance floor and up to 160 AdamW updates, selected by validation. The COMET adaptation uses five competing experts \citep{comet2024}. ID includes linear, autoregressive and kernel models. Alternatives can retain a source predictor, recalibrate it or fit locally. Vector JEPA can also recalibrate the latent probe. These are small-data implementations trained within each task.
+\newpage
+\subsection{Prediction across two horizons}
+Relative to vector JEPA, graph search reduced mean terminal MAE by 60.07\% at eight steps and 54.57\% at 32, winning 44 and 43 of the 48 paired settings. At eight steps the reductions were 70.94\% at the source and 49.20\% after remapping. The absolute eight-step gains over JEPA, COMET and ID were $.15304$, $.24025$ and $.06611$. Intervals adjusted for the three comparisons were $[.13758,.16756]$, $[.22610,.25356]$ and $[.05460,.07724]$.
+
+On the pumped tank the graph search led JEPA at the source but lost after remapping. At eight steps the remapped errors were $.17588$ and $.13770$. At 32 they were $.26809$ and $.14778$. ID won the eight-step two-instrument mean on that family (Table~\ref{tab:models}). The transfer step can reverse a source advantage even when the underlying process stays fixed.
+
+\subsection{How strong is the local alternative?}
+A separate six-family replication used twelve acquisitions per setting. The original definition required a source improvement and actual reuse with gains over the previous record and no record of at least $.05$ and $10\%$ each. Of 576 acquisitions, 478 passed. The recipient-only strict test compares against forced graph reconstruction and two erasures. It passed 419 times, falling to 338 with local bounded search. All these successes also passed the source margin empirically. These counts use a different reference and absolute margin from Table~\ref{tab:chain}.
+
+In that replication offering every fitted proposal with local veto gave $.10891$ versus $.11204$ with the source gate. The gain was $.00313$ $[.00088,.00587]$. Forced use of all proposals yielded $.10502$. When the process changed from a harvester to a pumped tank, forced transfer increased error in all 96 attempts. A local decision can protect against a changed process and discard useful features under a pure change of sensors.
+
+\paragraph{A physical reference.}
+On a separately designed simulated film, 42 of 48 acquisitions wrote a graph. Mean held-out $R^2$ for the hidden molecular fraction was $.925$ among these 42. Across all 48 trials, 31 cleared both predictive margins. Two other mechanical devices produced no writes in 96 acquisitions. The film provides a direct check on how closely a learned state follows a physical quantity.
+\clearpage
+\section{Relation to established methods}
+\label{sec:related}
+\paragraph{Choosing an experiment.}
+Query by committee uses predictive disagreement \citep{committee}. Coevolutionary identification and robotic self-modeling alternate candidate formation and informative actions \citep{eea,resilient,bongard07}. Active system identification optimizes information about dynamics \citep{activeid}. Distinguishing model classes by designed inputs also has direct precedents in fault diagnosis \citep{scott2014,cheong2015}. Physical measurements have separated dynamic from instantaneous nonlinear effects \citep{alizadeh2016}.
+
+\paragraph{What the selector measures.}
+In classical $T$-optimal discrimination, a design separates a nominated model from the closest fit in a competing family \citep{atkinson1975,dette2012}. For equally weighted matched commands and spherical noise, $s_h$ is precisely this residual divided by $\sigma^2$ against an arbitrary instantaneous function. The level signal is the corresponding distance of the instantaneous rival from the affine class. CradleWM combines these distances to decide which of the two questions needs more evidence.
+
+For three equally weighted predictions $p_i$ the identity
+\[
+ \sum_{i<j}\|p_i-p_j\|^2=3\sum_i\|p_i-\bar p\|^2
+\]
+makes Full equivalent in ranking to ensemble variance at fixed cost. For point forecasts, fixed cost and equal weights, the corresponding Gaussian disagreement scores in ATLAS and Model Discovery Agent give this ranking with common spherical covariance \citep{atlas26,mda26}. We implement this ranking within the same learner to measure the effect of the acquisition score.
+
+\paragraph{Revising executable models.}
+WorldCoder revises programs using experience and planning \citep{worldcoder}. ACIF proposes causal interventions to challenge explanations \citep{acif}. ALDER explores beyond observed support and can reject its candidate set \citep{alder}. Predictive state representations encode what future tests can reveal \citep{psr}. Physical state discovery can also learn coordinates and governing equations from observations \citep{champion,chenstate}. The recurrence that guides a test and the recurrence that survives it can differ. We track both.
+\newpage
+\paragraph{Transferring an explanation.}
+Graph schemas separate transition structure from observation bindings \citep{schemas}. RoleWorld reuses executable structure and validates local assignments \citep{roleworld26}. CradleWM separates the calculation that carries history from the sensor coefficients that expose it. We can follow the same calculation from a prediction at the first instrument to a measurement at the second.
+
+\paragraph{Learning from a discarded hypothesis.}
+In an earlier construction study, 29 of 63 successful revisions replaced the coordinate that had guided exploration (Appendix~\ref{sec:mechanism28}). A discarded explanation can still point to the experiment that teaches the learner a better one.
+
+\section{Learning what to remember}
+\paragraph{How a command changes the influence of the past.}
+Consider the hydraulic accumulator. In one trial the learner constructed a coordinate that retained $.785$ of its previous state at zero drive. At a drive of $.7$ that fraction fell to $.302$. The recipient ran this equation through a new readout and reduced its error from $.1656$ to $.1171$. Appendix~\ref{sec:detail30} follows this rule, a harmful transfer and a local refusal.
+
+\paragraph{An experimental principle for world models.}
+The same contrast serves two purposes. Before acting, the model predicts how strongly the past will change the response to a command. After acting, the gap between predicted and observed history effects trains the recurrence. A new sensor basis then tests whether the learner captured a relationship another instrument can use.
+
+\paragraph{Conclusion.}
+We propose active falsification as a biologically inspired paradigm for learning world models. A learner can turn its expectations into experiments and its experimental results into new state equations. In our six simulated systems, the choice of experiment changed what the next instrument could predict once CradleWM could revise its memory. A world model can seek the very experiences that could prove it wrong.

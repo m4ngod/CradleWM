@@ -1,0 +1,35 @@
+\section*{A dense recurrent transition under the same write policy}
+\label{app:rnn27}
+We revisited the six original systems and the three previously withheld mechanisms, fixing the code and analysis before collecting fresh data. Each family contributed eight settings and three acquisitions per setting. The shaft and sliding stage formed a planned subgroup because the previous blind study produced no writes on either. These are known domains.
+
+\paragraph{Changing the state representation.}
+A dense layer computes $z_t=\tanh(W[1,u_t^\top,z_{t-1}^\top]^\top)$ from zero. A ridge readout uses the eight instantaneous features and both $z_{t-1}$ and $z_t$. We fit each transition inside three whole-path folds and on all twelve initial paths, with four starts and 17 damped projected Gauss--Newton steps per fit. We choose the smallest dimension in $\{1,2,4,6\}$ within .003 of the best validation MAE weighted across all and terminal readings. This learner always constructs a rival. It buys two trajectories from 64 matched pairs, refits the chosen readout on fourteen paths and sends only the transition and feature specification. The new instrument can reject it after three paths. Each evaluation uses 512 new paths.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Terminal MAE on fresh acquisitions. The first two columns average source and remapped sensors equally at eight steps in the two mechanical families. Other columns cover all nine families. Writes count source proposals sent, reuse counts recipient selections and harm counts increases in recipient MAE over the prior.}
+\label{tab:rnn27}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Policy & Shaft & Stage & Writes & Reuse & Harm & Remap 8 & Remap 32\\
+\midrule
+Frozen graph and bounded search &.27059&.20737&159&147&2&.15928&.17182\\
+Keep prior &.26784&.20926&0&0&0&.24980&.29065\\
+One unit &.26917&.20802&101&45&12&.23856&.27774\\
+Six units &.24135&.19546&101&62&11&.22679&.26679\\
+\midrule
+Random &.25784&.20529&89&55&10&.22863&.26640\\
+Full trajectory $L_2$ &.24877&.20060&105&69&11&.22247&.26033\\
+History $L_2$ &.24626&.19352&148&90&10&.21318&.25075\\
+Original selector and gate &.24487&.19156&150&92&9&.21062&.24642\\
+Lower loss only &.24357&.18639&174&102&10&.20679&.24203\\
+Offer all with local veto &.23841&.17282&216&118&13&.20255&.23781\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Mechanical outcomes.}
+Among 48 fits, 8 chose two units, 39 four and 1 six. Mean error fell from .23898 with the frozen search to .21821 with adaptive dimension. With 30,000 paired setting resamples within family and tails $.025/10$, adjusted intervals for control minus adaptive were $[.01010,.03529]$ for frozen, $[.01038,.03373]$ for one unit, $[-.01940,.01644]$ for six and $[.00992,.03509]$ for the prior. Of 25 writes, 13 were reused. Three completed the loop and beat a same-rank local refit and both recipient erasures by both margins. One fit per family also recovered the reference state and passed discovery against the six initial predictors. Across all nine families the frozen search retained lower mean source and recipient error (.12387 versus .16548), particularly on dispensers and harvesters.
+
+\paragraph{Selection versus admission.}
+For remapped sensors the adjusted intervals versus prior, random, full $L_2$, history $L_2$, lower loss and offer-all were respectively $[.02949,.05084]$, $[.00724,.03067]$, $[.00551,.02000]$, $[-.00183,.00943]$, $[-.00913,-.00012]$ and $[-.01543,-.00199]$. A post hoc decomposition assigns .00984 of the .01185 gain over full $L_2$ to the global difference in write rates. Permuting the same number of writes within each setting gave expected error .21054 for the original selector, close to its observed .21062.

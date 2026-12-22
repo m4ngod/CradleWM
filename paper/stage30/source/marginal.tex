@@ -1,0 +1,38 @@
+\clearpage
+\section*{Which part of a transferred rule is useful?}
+\paragraph{Fixed offers in the dynamic cohort.}
+For each of the 96 dynamic acquisitions we took the archived predictions for the two fitted alternatives, irrespective of the actual diagnosis. Both use the original six instantaneous features and the same ten formation paths. The second also includes six history features, and refits the coefficients on the first six. We compare all acquisitions without selecting on success. These retrospective comparisons change the number of coefficients. They measure the two fitted packages, leaving a separate role for the earlier equal-width experiment.
+
+\begin{table}[!ht]\centering\small
+\caption{Fixed-offer comparison. Positive error differences favor $M_2$. Intervals are descriptive 95\% percentiles with 30,000 paired setting resamples, retaining all four repetitions, seed 280121. The last column counts wins, losses and ties over settings, treating differences below $10^{-12}$ as ties.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Endpoint & $M_1$ & $M_2$ & Difference & Interval & W / L / T\\
+\midrule
+Source &.06485&.04886&.01599&$[.01107,.02140]$&23 / 1 / 0\\
+Recipient, forced &.07307&.06773&.00533&$[.00019,.01081]$&13 / 11 / 0\\
+Recipient, local veto &.06964&.06711&.00254&$[-.00217,.00788]$&8 / 8 / 8\\
+\midrule
+Duct, veto &.05110&.04679&.00432&$[.00024,.00996]$&4 / 0 / 4\\
+Bridge, veto &.08035&.07692&.00343&$[-.00993,.01920]$&2 / 6 / 0\\
+Shear, veto &.07748&.07762&$-.00014$&$[-.00113,.00061]$&2 / 2 / 4\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Across individual acquisitions the recipient with veto favored $M_2$ in 23, favored $M_1$ in 19 and tied in 54. Looking at both endpoints, treatment of the threshold matters. Ten cases cleared both margins relative to affine under either offer, five under $M_1$ alone and two under $M_2$ alone. The other 79 cleared neither conjunction. All fifteen $M_1$ successes came from the bridge. Of ten bridge successes with $M_2$, eight arose at the last two settings. A small difference in continuous loss can thus coexist with a reversal in the number crossing a fixed threshold.
+
+\paragraph{Different reference, different estimand.}
+If the reference itself is the fitted $M_1$ with local veto, $M_2$ meets both margins in 13 of 96 cases. In the subset of twelve $M_2$ successes against affine, it beats $M_1$ at both endpoints in all twelve and clears both margins against $M_1$ in eleven. These twelve cases were selected on $M_2$ performance. Section~\ref{sec:travel} compares instantaneous and recurrent offers at a fixed width of twelve features on six new designs.
+
+\paragraph{Where the local decision matters.}
+Of the 58 declined recurrent offers after a correct diagnosis, forced use would have raised terminal error in 34, improved it without both gains in 16, and met both gains in eight. All five cases that passed only with $M_1$ belong to these eight. Case 1601 illustrates the overlap. For the bridge at setting 6, repetition 0, dynamic mode 1, the respective affine, instantaneous and recurrent errors were $.20909,.07610,.04331$ at the source and $.14334,.10551,.06032$ at the recipient. Both tests use the affine reference. Case 1201 illustrates the absolute margin. The recurrent update reduced recipient error by $31.5\%$, from $.063116$ to $.043229$, an absolute reduction of $.019887$.
+
+\paragraph{Separating experiment choice from model choice.}
+We paired the original rows using the acquisition key. With four pairs, changing random to two-contrast ranking changed 26 source choices among the 96 dynamic acquisitions. Only four recipient errors changed (one lower, three higher). Holding the actions fixed and changing unrestricted loss to the class test changed three dynamic offers. All three reached the same local fit. Over all 288 cases, 88 source decisions differed (83 on affine systems, two on instantaneous systems and three on dynamic systems). With mandatory use, the class test lowered error in each of those 88, reducing the overall average from $.03780$ to $.03467$. With local veto the means were $.03571$ and $.03565$. The two checks can prevent the same error.
+
+\paragraph{One pair versus four.}
+Against random selection, the mean reduction in recipient error over all 288 cases was $.001846$ $[.000703,.003142]$ at one pair and $.000091$ $[-.000087,.000399]$ at four. Against Full, it was $.000079$ $[-.000107,.000289]$ and $.000018$ $[-.000025,.000069]$. These retrospective intervals use 20,000 paired setting resamples within design, seed 290621. The script \texttt{audit/transfer.py} reconstructs the comparisons and the case counts. The local decision uses all-step validation loss, while the endpoint uses the last step. Fixed offers leave the saved diagnostic paths unallocated.
+
+\paragraph{Version map.}
+The crossed study uses the three-class learner with two fitted corrections and an optional fourth rival. Its earlier-system comparator retains the history policy with a matched suffix. The calibration-compatible discovery and expansion studies change the proposal procedure, the evidence required for a write and the local alternatives. The graph study uses a scalar program with a separate bounded branch in the six-family experiments. The emergence of diagnostic behavior, the matched prediction benchmark and the evidence for an equal-width memory benefit are separate results. All reported releases are evaluated in simulation.

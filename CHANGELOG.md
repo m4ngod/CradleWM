@@ -1,3 +1,9 @@
+# Stage 30 · 22 December 2026
+
+* Publish the revised [43-page preprint](paper/stage30/CradleWM-Stage30.pdf) under the original title and stable preprint URL. Preserve the Stage 25 short and long editions. Include the [review layout and bundles](paper/stage30/review/).
+* Connect active falsification to learning a state equation from matched commands. Add six simulated designs, the frozen and editable comparisons, [all 18 conditions](research/stage30/Table-S1.pdf), rule histories and the paired analysis.
+* Add [reproduction code](research/stage30/README.md), historical replay archives, [integrity checks](research/verify_stage30.py) and updated aggregate manifests. The public package contains simulations, source and summaries. Generated individual records stay local.
+
 # Stage 25 · 21 December 2026
 
 * Update the [short edition](paper/short/CradleWM-Short.pdf) and [long edition](paper/long/CradleWM-Long.pdf) together with both LaTeX bundles. Keep the 13- and 71-page formats, manuscript title and original preprint address.

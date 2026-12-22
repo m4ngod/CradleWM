@@ -1,0 +1,40 @@
+\clearpage
+\section*{Which experiment tests the competing predictions?}
+\label{app:probe27}
+We revisit the simulated spring with two known mountings. For each of twelve angles and two stops we acquired four new pairs of predictors using the earlier twelve-path search and two paid probe paths per mounting. Each of sixteen fresh draws per fit tests both possible mountings. We couple the randomized incumbent, pool of 64 pairs, observation noise, three calibration paths and held-out paths across selectors. The pair shares its final three inputs. The two modes receive the same noise. One decision costs two trajectories. We score future MAE on 256 independent paths per fit on the original instrument.
+
+\paragraph{Criterion reductions.}
+Denote the two predictive means by $p,q$ and set $\bar p=wp+(1-w)q$. With common isotropic noise the structural disagreement in Eq.~(59) of \citet{mda26} reduces to
+\[
+ \frac{w\|p-\bar p\|_2^2+(1-w)\|q-\bar p\|_2^2}{\sigma^2}
+ =\frac{w(1-w)}{\sigma^2}\|p-q\|_2^2 .
+\]
+The ranking is full $L_2$ for fixed $0<w<1$. On the paired summary the variance becomes $2\sigma^2$ and the ranking becomes history $L_2$. Two equally weighted Gaussian models with fixed noise also reduce the expected pairwise log-score difference of \citet{atlas26} to the same full ranking. These are two-model selection comparisons. They hold proposal generation and the statistical decision fixed.
+
+For ACIF \citep{acif}, two surviving models, equal costs and linear test functions with bounded coordinate weights yield a mean $L_1$ distance. Euclidean bounds yield $L_2$. The history-plus-level numerator is an $L_1$ distance after stacking $H/15$ and $.45I/80$. Its denominator depends on both forecasts. We can freeze this scale for a specified pair at each query. In general it does not give one fixed integral probability metric over arbitrary model pairs. ACIF also updates a surviving set with successive statistical tests.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Correct mode (\%) in 3,072 paired-world decisions per column and policy. First four columns vary only the verdict. Joint requires $Z>1.645$ and loss gain $>.02$. Gain omits $Z$. Lower chooses the smaller loss. Stress adds instantaneous errors to the two fitted probe predictors. Graph restricts generation to the original graph branch. Both use the joint verdict.}
+\label{tab:selector27}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Selector & Joint & Direction & Gain & Lower & Stress & Graph\\
+\midrule
+Random &85.42&85.77&91.83&93.49&85.45&85.35\\
+Action coverage &92.94&92.68&97.95&98.47&92.94&93.07\\
+Maximum energy &90.43&89.94&97.23&97.72&90.43&90.43\\
+Full $L_1$ &95.70&94.95&100.00&100.00&95.90&95.64\\
+Full $L_2$ &96.22&95.57&100.00&100.00&96.19&96.16\\
+History $L_1$ &99.93&99.84&100.00&100.00&99.93&99.84\\
+Normalized combination &99.93&99.84&100.00&100.00&99.93&99.80\\
+Remove history &95.12&94.47&100.00&100.00&95.80&95.15\\
+Remove level &99.97&99.87&100.00&100.00&99.97&99.80\\
+Remove normalization &99.97&99.87&100.00&100.00&99.93&99.77\\
+History $L_2$ &99.97&99.87&100.00&100.00&99.97&99.84\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Instantaneous misspecification.}
+We perturb the predicted first reading by opposite signs of $3[|v_\perp^\top u|-.43]_+^2$ on the probe instrument, perpendicular to the sensitive direction. This deliberately chosen stress vanishes on calibration and cancels in the suffix contrast. It barely changed the rankings in this study. Across 30,000 paired resamples of the 24 settings with tails $.025/8$, the adjusted accuracy advantages over full $L_2$ in percentage points for the normalized combination and history $L_2$, respectively, were $[2.57,5.01]$ and $[2.60,5.05]$ under the original joint test, and $[2.64,4.98]$ and $[2.67,4.99]$ under stress. Under the directional test alone they were $[2.99,5.76]$ and $[3.03,5.79]$ in both regimes. A large level difference can suffice for a symmetric decision even when the chosen paths give weak evidence about history.

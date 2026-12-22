@@ -1,0 +1,41 @@
+\clearpage
+\section{Where does a useful rival come from?}
+\label{sec:mechanism28}
+How can the learner find a better rule when its first two explanations fail? Earlier experiments trace the progression from choosing between supplied rivals to constructing a successor. Each study uses its own frozen design.
+
+\subsection{Choosing between supplied predictors}
+A secondary spring engages only past a stop. Two mountings give identical calibration readings but opposite effects once engaged. Given one fitted predictor per mounting, a learner that chose a pair with a common three-command suffix and checked the predicted history difference kept 4,608 correct assignments and corrected 4,606 of 4,608 wrong ones. The resulting 99.98\% concerns two supplied alternatives.
+
+On fresh fits, a normalized history score and full squared disagreement identified 3,070 and 2,956 of 3,072 assignments under a directional test with a loss margin. Under a symmetric lower-loss verdict both got every assignment right. A measured advantage can depend on what the decision requires the experiment to show.
+
+\subsection{Exploring before a prediction alarm}
+In another study we supplied only twelve calibration paths and the legal action range. The earlier predictor bank and the actual affine predictor passed the calibration checks on all 120 ordinary hidden cases. The learner sampled alternatives of the form in Section~\ref{sec:models}. A possible history difference above twice the sensor noise scale triggered exploration. The first pair exposed history dependence in 104 acquisitions. Four pairs exposed it in all 120. The same decision to explore cost ten extra paths on every matched memoryless control.
+
+Only four fitted proposals met the final absolute compatibility tolerance. Three also passed the directional and loss gates and were written. In the fourth, the loss \emph{increased} by $.03148$. A direct coefficient refit explained 98.09\% of the mean source gain. Detecting an omitted effect was easier than finding a transferable update.
+
+\paragraph{After both predictions fail.}
+In a new study the learner could expand beyond the one-coordinate pilot when both the pilot and the frozen direct model failed on a fifth pair. All 96 ordinary hidden cases triggered expansion. Six columns reduced candidate error from $.51935$ to $.24807$ on matched observations. Every final proposal faced four fresh common random pairs before a write.
+\newpage
+Of 63 cases that cleared both improvement margins, 29 discarded the pilot coordinate that guided the fifth pair. A successor can pass a new test even when its predecessor fails. The actual affine predictor had remained below the two-failure alarm in 81 of 96 acquisitions. Of these, 56 completed both gains and 46 also recovered the designated state with held-out pooled and time-centered $R^2\ge .80$ after alignment. One nominal control had intrinsic memory. Its 23 writes are separate from the zero writes on 64 genuinely instantaneous controls.
+
+\subsection{Intervening on memory}
+Resetting every selected coordinate at each step and refitting raised recipient MAE from $.29069$ to $.39821$ when every proposal was offered with local veto. Reset can also reduce rank. We therefore compared equal-width searches on the same paths in a separately frozen replication.
+
+\begin{center}\begin{minipage}{\columnwidth}
+\small
+\captionof{figure}{\textbf{Where recurrence helped.} Reduction in recipient MAE relative to an instantaneous library. Each row averages 32 paired acquisitions. Bars start at zero.}\label{fig:recurrence}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Device & MAE reduction & Mean\\
+\midrule
+Surge vessel &\color{teal}\rule{3.45pt}{5pt}&.00345\\
+Phase plate &\color{teal}\rule{100.91pt}{5pt}&.10091\\
+Flexures &\color{teal}\rule{3.22pt}{5pt}&.00322\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+
+Both searches selected six columns from 768 candidates. The recurrence-capable dictionary includes instantaneous choices. Only 40 of 96 fits used six history-dependent columns. Three used none. Offering each fit and allowing the same local veto reduced mean recipient MAE from $.20208$ to $.16622$, a gain of $.03586$ $[.02678,.04451]$. Removing the phase plate leaves $.00333$. This experiment measures the value of access to recurrence at fixed width. In the earlier expansion study all 96 fits selected six columns.
+
+\paragraph{A counterexample motivates the crossed test.}
+On 96 nonlinear instantaneous controls a retrospective final test requiring a history signal admitted no proposal. Loss alone admitted all 96, of which 92 were used and 90 improved both ends. The experiment demanded a history effect from a device that needed only an instantaneous correction. Those controls served as development data for the three-class learner.

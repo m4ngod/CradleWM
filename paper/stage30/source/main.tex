@@ -1,0 +1,145 @@
+\begin{abstract}
+Infants test surprising events by acting on the objects involved. We propose \textbf{active falsification} as a biologically inspired paradigm for world models. In CradleWM a prediction guides an experiment, and the outcome teaches the model how to update its internal state. The learner repeats a command after different histories and uses the difference in responses to learn how much of the past to retain. A second instrument tests the learned rule through new sensors. Across 432 dynamic trials on six simulated devices, all three exploration strategies produced identical recipient predictions with fixed rules. Once the learner could revise its rules, targeted experiments reduced recipient error by $3.81\%$ relative to random exploration and $3.49\%$ relative to ensemble disagreement at the same interaction budget.
+\end{abstract}
+
+\section{How does experience become knowledge?}
+An infant who sees an object appear to pass through a wall may bang it on a surface. After seeing an object appear to defy gravity, the infant may drop it \citep{stahl}. Providing a plausible explanation can change how long exploration lasts \citep{perez}. The choice of action reveals which expectation the child is testing.
+
+\paragraph{From prediction to active falsification.}
+Joint-embedding predictive architectures learn to predict a target representation from context \citep{ijepa,vjepa2}. We give predictions a second role. They tell the learner which experience to seek next.
+
+\textbf{CradleWM} constructs competing explanations that agree on familiar actions. It chooses an experiment that could rule out an entire class of explanations. The discrepancy it seeks becomes a training signal for a new state equation. The learner can then pass that equation to another instrument, which learns its own way to read the state.
+
+\paragraph{One command, two histories.}
+Consider a duct with five pressure taps. Gentle commands leave a side cavity quiet. Stronger commands may elicit an immediate response or start an oscillation. The learner tried the same command from rest and after four other commands. The third tap read $-.672$ and $-.068$. An instantaneous predictor gave $-.522$ both times. A recurrent predictor gave $-.560$ and $-.091$.
+
+The difference tells us that the past matters. How much of it should the model retain when the next command arrives? We let the learner estimate that dependence from the very experiments it chose to expose memory.
+
+\paragraph{What the learner can teach.}
+We separate two decisions experimentally. Which actions should the model try? What may it change after observing their consequences? Figure~\ref{fig:editgain} shows how the two decisions interact. The value of choosing a question emerges when its answer can change the state equation.
+
+\paragraph{Prediction on common observations.}
+A separate benchmark tests the graph-search version of CradleWM against a task-trained vector JEPA on the same observations. Across six systems, graph search reduced mean eight-step prediction error by $60.07\%$ (Section~\ref{sec:matched28}).
+
+\begin{center}\begin{minipage}{\columnwidth}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Challenge & Gain from revision & MAE saved\\
+\midrule
+Random &\color{black!45}\rule{46.11pt}{5pt}&.00678\\
+Disagreement &\color{black!60}\rule{51.02pt}{5pt}&.00750\\
+Targeted &\color{teal!85!black}\rule{102.56pt}{5pt}&\textbf{.01508}\\
+\bottomrule
+\end{tabular*}
+\captionof{figure}{\textbf{What did the learner gain from its own experiment?} Each bar shows the drop in recipient mean absolute error (MAE) from the common fixed-rule baseline of $.22496$ across 432 dynamic trials. All methods use 30 source paths and three recipient paths.}\label{fig:editgain}
+\end{minipage}\end{center}
+\clearpage
+\section{Constructing a testable alternative}
+\label{sec:models}
+Each path begins at reset. Actions $u_t\in[-1,1]^2$ produce five readings $y_t$. The learner must predict a path from commands alone. An acquisition comprises one calibration, one fitted set of rivals and all subsequent decisions on one simulated setting and mode. We model three families of responses.
+\begin{align}
+M_0 &: \quad a(u_t),\nonumber\\
+M_1 &: \quad a(u_t)+g_1(u_t), \label{eq:three28}\\
+M_2 &: \quad a(u_t)+g_2(u_t)+h(z_t,u_t),\nonumber\\
+&\quad z_{t+1}=F(z_t,u_t),\quad z_1=0.\nonumber
+\end{align}
+The affine map $a$ is fitted to twelve eight-step paths in $[-.23,.23]^2$. All three modes of each device have the same observation law there. We keep $a$ fixed throughout the main study. A separate check allows recalibration.
+
+\subsection{Agreement on every familiar history}
+For a direction $v$, let $b_v$ be the largest projection of a calibration command onto $v$. A scalar candidate takes the form
+\[
+ z_{t+1}=f(\rho z_t+[v^\top u_t-\tau]_+),\qquad
+ \tau\ge b_v,\quad f(0)=0.
+\]
+Every command in the convex hull of calibration inputs has projection at most $b_v$. By induction, every trajectory confined to that hull leaves the coordinate at zero, regardless of length. A nonzero coefficient on the coordinate can change predictions elsewhere without disturbing any of these predictions. The learner can thus generate rivals before observing a prediction error.
+
+The geometry determines which rivals the learner can construct. Once calibration covers all four corners, every such coordinate is silent on the whole action square. An effect triggered by a particular ordering of familiar commands then calls for a different construction.
+
+\subsection{From an action proposal to a fitted rival}
+Four pairs of paths share their last three commands. We select among 32 pairs per round by averaging squared differences on that suffix across 336 possible updates, discounting previously excited coordinates. This first exploration depends on actions alone. We fit a pilot with at most one coordinate on the eight paths and select a fifth pair by the pilot's predicted history effect. In the first study, the fifth selection varied across modes in 73 of 96 matched triplets.
+\newpage
+\begin{center}\begin{minipage}{\columnwidth}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Stage & Paths & Total & What is fixed next\\
+\midrule
+Calibrate &12&12&Affine response\\
+Explore &8&20&Pilot update\\
+Challenge pilot &2&22&Three rivals\\
+First crossed pair &2&24&First diagnosis\\
+Three more pairs &6&30&Final deployment\\
+\midrule
+New instrument &3&3&Readout and reuse\\
+\bottomrule
+\end{tabular}
+\captionof{table}{\textbf{Budget for the initial fixed-rule study.} Paths contain eight commands. The recipient starts its own count. The one-pair endpoint is a fixed prefix of the four-pair run.}\label{tab:cost}
+\end{minipage}\end{center}
+
+The learner explores on every acquisition. The pilot chooses the fifth pair. The five pairs together determine the initial candidates. Using all ten formation paths the learner selects six of 768 instantaneous features by greedy reduction of ridge residual loss. For the memory alternative, it adds six of 672 features conditional on those six. If $w(z,u)$ denotes a recurrent output, we use
+\[
+ h_j(z,u)=w_j(z,u)-w_j(0,u).
+\]
+Subtracting the reset output assigns the response from rest to the instantaneous part. We refit all twelve residual coefficients jointly in $M_2$, so $g_1$ and $g_2$ can differ. The first study holds these feature counts fixed.
+
+\paragraph{What travels between instruments?}
+The learner transmits the selected directions, thresholds, nonlinearities and recurrence parameters. Each recipient starts from zero, executes the state equation and fits its own sensor coefficients. We track the identity of the transferred computation from the first forecast to the recipient's prediction.
+
+\paragraph{Testing the need for memory.}
+Both rivals can predict a large departure from $a$. To test whether the past matters, we repeat each command after different histories. This lets us challenge every stationary instantaneous predictor at once.
+\clearpage
+\section{One intervention, two tests}
+\label{sec:cross}
+\begin{center}\begin{minipage}{\columnwidth}
+\centering\small
+\newcommand{\blockA}{\colorbox{teal!16}{\makebox[.29\linewidth]{\strut $a_1\ a_2\ a_3\ a_4$}}}
+\newcommand{\blockB}{\colorbox{orange!24}{\makebox[.29\linewidth]{\strut $b_1\ b_2\ b_3\ b_4$}}}
+\begin{tabular}{@{}rcc@{}}
+&Steps 1--4&Steps 5--8\\
+Reset 1&\blockA&\blockB\\
+Reset 2&\blockB&\blockA\\
+\end{tabular}
+\captionof{figure}{\textbf{The duct experiment.} Align the two occurrences of $b_1=(-.549,.956)$. On the first path it follows $A$. On the second it is the first command. Every command contributes one such comparison.}\label{fig:swap28}
+\end{minipage}\end{center}
+
+Execute $AB$ and $BA$ from independent resets and rotate the second array of readings by four steps. Each of the eight rows now matches the same command in two contexts. Only the first command in each block compares rest directly with a nonempty prefix. Later commands also share the earlier part of that block.
+
+\subsection{Testing classes with imperfect rivals}
+Write $\mu_i,\mu'_i$ for the noise-free means at a matched command. The best common response obeys
+\[
+\min_b\big(\|\mu_i-b\|^2+\|\mu_i'-b\|^2\big)
+=\tfrac12\|\mu_i-\mu_i'\|^2.
+\]
+This follows by completing the square at their midpoint. A nonzero discrepancy survives the best possible correction at that command. When distinct matched rows have distinct inputs, summing the minima profiles out an arbitrary instantaneous mapping on the observed points.
+
+For $k$ pairs stack the aligned averages $C=(y+y')/2$ and differences $D=y-y'$. Let $P_X$ project onto the columns of $X=[1,u_1,u_2]$, with one row per match. We use
+\begin{equation}
+ T_g=\frac{2\|(I-P_X)C\|_F^2}{\sigma^2},\qquad
+ T_h=\frac{\|D\|_F^2}{2\sigma^2}.
+ \label{eq:tests28}
+\end{equation}
+Conditional on the selected inputs, fresh independent Gaussian noise of known SD $\sigma=.035$ gives $T_h\sim\chi^2_{40k}$ under any stationary instantaneous law. Under an affine law and full column rank, $T_g\sim\chi^2_{5(8k-3)}$. The mean and difference noises are independent because each observation is used once in an orthogonal sum and difference.
+
+\paragraph{Which histories can the test distinguish?}
+Consider a device with a parity bit reset on every path. It adds $[u_{t-1,1}-.23]_+$ to the first reading on even steps alone. Calibration never activates the addition. A four-step shift preserves parity and every even command retains its predecessor within the block. Thus $T_h$ has zero noncentrality for every allowed pair despite genuine memory.
+\newpage
+\subsection{Choosing the pair before seeing it}
+From each of four independent pools of 32 pairs, the learner selects the largest
+\[
+ \log(1+S_g+s_g)+\log(1+S_h+s_h).
+\]
+Here $s_g$ substitutes the $M_1$ prediction for the observations in $T_g$ on a single pair. Similarly $s_h$ uses $M_2$ in $T_h$. The sums $S_g,S_h$ accumulate the respective signals of previously selected pairs. A pooled affine fit has at least the sum of separately minimized residuals. Thus the accumulated level score lower-bounds the predicted pooled level signal. The logarithms give diminishing weight to each additional unit of evidence.
+
+All four choices precede the first diagnostic reading. They depend on earlier formation measurements through the fitted rivals. In the first study, the first choice varied across modes in every matched triplet.
+
+\subsection{Separating evidence from deployment}
+At a fixed budget we test $T_h$ at upper tail $.025$. A rejection gives diagnosis 2. Otherwise rejection by $T_g$ at $.025$ gives diagnosis 1, and the remaining cases receive 0. A history effect can influence both statistics, which is why the difference takes precedence.
+
+In the fixed-rule study we rank eligible models on these same readings. The lowest loss wins among classes at or below the diagnosis, with ties favoring the simpler model. We weight all-step MAE by $.58$ and terminal MAE by $.42$. Fresh paths measure prediction error.
+
+\paragraph{Local veto.}
+The recipient has three new paths and an unknown orthogonal mixing of the five sensors. It compares a local affine model with the same model augmented by the offered features. Reuse requires a decrease greater than $.004$ in mean absolute error under leave-one-path-out validation across all steps. The recipient refits the winning readout on all three paths. We score its final-step prediction.
+
+\paragraph{Conditions for a valid test.}
+The two fixed budgets are reported separately. With correctly specified noise, the chance of either rejection under an affine law is $1-.975^2$. With noise SD 10\% higher than assumed, the four-pair probability rises to $65.1\%$. Under repeatable reset and stationary sensing, matched differences measure the influence of history. Sensor drift can also produce such differences.

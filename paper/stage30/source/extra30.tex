@@ -1,0 +1,72 @@
+\section{Revising the computation that travels}
+\label{sec:detail30}
+\paragraph{A paired intervention on the learning process.}
+A device has two inputs, five outputs, reset between paths and Gaussian measurement noise of standard deviation $.035$. Each design has twelve fixed parameter settings. In each of six repetitions we draw a new acquisition with a coupled affine, instantaneous and dynamic version. Each method uses 240 source time steps and 24 recipient steps. Queries are chosen as a batch after 22 common paths. Random takes the first draw in each of two independent pools of 32 pairs. Full maximizes total squared pairwise distance over the three forecasts. The targeted method accumulates the two contrasts of Section~\ref{sec:cross} within that batch. All three take the first draws in two further independent pools for validation. Thus all methods use crossed orders and common initial exploration. The experiment measures the incremental value of ranking two questions. Compute varies.
+
+\paragraph{From two challenge pairs to a successor.}
+For the two chosen pairs, align each command with its counterpart four steps away in the other path. Stack all $14\cdot 8=112$ training rows and append 16 aligned differences scaled by $1/\sqrt{2}$ to the design and residual matrices. The affine fit remains fixed. Select six columns from 768 instantaneous features. Conditional on these columns select six from 672 memory features. All selections use forward reduction of the ridge objective. For a history coordinate with drive $v$, the readout feature is the updated state less its response from rest, or the preceding state for a delayed output. The nonlinearity is identity or $\tanh(1.7\,\cdot)$. This construction preserves the immediate map at the first step.
+
+\paragraph{Fitting effective retention.}
+Let $F$ be the augmented twelve-column matrix and $Y$ the augmented affine residual. For fixed $\theta$, solve ridge regression for $B$ with penalty $.01$. Residualize each centered feature derivative (step $10^{-5}$) by $I-F(F^\top F+.01I)^{-1}F^\top$ and multiply by its readout row. Stack the vectorized products as columns of $J$. For $e=\mathrm{vec}(Y-FB)$ solve
+\[
+ (J^\top J+.035 I)\Delta=J^\top e-.025\theta.
+\]
+Clip each increment to $[-.30,.30]$ and try scales $1,1/2,1/4,1/8$ in order. Bound the constant retention at $\pm.98$ and $\beta$ at $\pm.8$. Refit the readout and retain the first decrease exceeding $10^{-12}$. Stop on failure or after three steps. The learner chooses the coordinates and continuous coefficients within this specified language. The final four validation paths never train them. All eight final paths contribute to the raw class tests. The last four rank eligible candidates with the loss of Section~\ref{sec:cross}. The original candidates win exact ties with their successors.
+
+\paragraph{An executable example.}
+For the first hydraulic setting and first repetition the two targeted pool indices were 24 and 25 (zero based). The first new delayed coordinate had $v=[u_1-.22375]_+$, unit power and retention $.78515-.8\tanh(v)$ inside the clip. The training objective fell from $5.30982$ to $4.24559$. On held-out pairs the new rule scored $.04563$ versus $.05333$ for the original dynamic forecast. Source MAE fell from $.27197$ to $.10084$. The recipient's local validation errors were $.24873$ and $.14697$ for affine and augmented fits. Its test MAE fell from $.16558$ to $.11707$. Retention here describes the learned state, which contributes to pressure predictions through the fitted readout.
+
+\paragraph{A harmful transfer and a refusal.}
+At setting 1, repetition 0, the revision reduced source MAE from $.19423$ to $.10716$. Local validation favored reuse ($.09174$ versus $.18633$), yet test MAE rose from $.15839$ to $.18207$. At setting 2, repetition 4, the revision lowered source MAE from $.23503$ to $.14014$. Local validation rejected it ($.21740$ versus $.15819$) and the recipient kept its $.18519$ baseline. These retrospective examples follow the first matching records. Each contributes to the primary mean.
+
+\paragraph{Reconstruction.}
+The anonymous supplement runs with \texttt{python -B reproduce.py 6}. Seeds 270410 and 270611 index draws by design, setting and repetition with offsets 1201 (development) and 3201 (confirmation). Predictions are sealed before scoring on 128 clean paths at each instrument. Each target uses a fresh orthogonal mixture over the same underlying device. A separate audit reconstructs choices and losses. A further check reconstructs all 4,752 local selection folds across both grids and compares their stored means. It sets each learned input dependence to zero while retaining the constant adjustment and tests for feature differences above $10^{-9}$ on the observed training paths. This check identifies where $\beta$ changes the computation on observed paths.
+
+\clearpage
+\section{Paired results on the six new designs}
+\label{sec:detailres30}
+\begin{center}
+\captionof{table}{\textbf{Recipient endpoint MAE by design.} Each row has 72 dynamic acquisitions. Frozen agrees across selectors. The three editable methods share a candidate construction procedure. The last columns count targeted new-rule successes and all targeted-edit outcomes worse than the local affine fit by more than $10^{-10}$.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Design & Local & Frozen & Random & Full & Targeted & New & Harm\\
+\midrule
+Hydraulic accumulator &.17020&.15553&.14577&.14691&.14751&29&9\\
+Photochromic film &.27819&.22684&.23145&.22917&.22487&23&8\\
+Mechanical carriage &.36399&.37103&.37214&.35510&.35692&12&8\\
+Electrothermal bridge &.25430&.18570&.16691&.17713&.15707&49&3\\
+Magnetic domains &.25438&.26040&.25656&.25970&.25211&7&10\\
+Porous sorbent &.25075&.15028&.13627&.13675&.12082&54&0\\
+\midrule
+All &.26197&.22496&.21818&.21746&.20988&174&38\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\paragraph{Primary contrasts.}
+Settings carry equal weight. We resample twelve settings with replacement inside each fixed design and retain the entire paired block of repetitions, methods and modes. We use 50,000 draws with seed 300129, percentile limits $.005$ and $.995$ for each of five contrasts. The three lower limits in Table~\ref{tab:travel} exceed $.001$. With $R_{s,e}$ for selector $s$ and edit permission $e$, the two additional contrasts are
+\[
+ (R_{T,0}-R_{T,1})-(R_{s,0}-R_{s,1}),\quad s\in\{\mathrm{Random},\mathrm{Full}\}.
+\]
+Since the three frozen predictors agree on every trial, the two interaction estimates and their intervals equal the corresponding direct comparisons. Resampling quantifies variation across the settings of these six designs.
+
+\begin{center}
+\captionof{table}{\textbf{Paired sensitivity.} A win means lower error for targeted editing. Ties use $10^{-12}$. The last two columns span the six means obtained by omitting one design.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Rival & Acquisitions W/L/T & Settings W/L/T & Mean gain & Minimum & Maximum\\
+\midrule
+Random edit &170/124/138&44/28/0&.008303&.006873&.010311\\
+Full edit &151/117/164&44/28/0&.007579&.005082&.009458\\
+Targeted frozen &168/63/201&54/17/1&.015082&.012207&.017704\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\paragraph{Interpreting the controls.}
+The three editable selectors share the same rule library and fitting procedure. Their challenge observations can change which rules they construct. The earlier four-pair protocol selects all four pairs and ranks on all four, giving $.22415$ recipient MAE. The refit, reselection and revision conditions keep the original predictors in competition. Supplementary Table~S1 gives the complete set of prespecified controls, including the alternative candidate set, with paired effects and intervals.
+
+\paragraph{Offers, decisions and costs.}
+Always offering the original dynamic rule gave $.22442$, the revised dynamic rule $.20877$, and the zero-history control with a refitted readout $.24915$. Each allows refusal. Rebuilding the map locally inside each training fold gave $.26085$. Targeted, random and Full editing led to 308, 299 and 300 local uses and 38, 39 and 38 harms. Forcing all offers through instead gave $.20674$, $.21140$ and $.21366$. The corresponding gains over Random and Full were $.00466$ $[-.00028,.00964]$ and $.00692$ $[.00204,.01187]$ (unadjusted 95\% intervals). For targeted editing 392 winners were dynamic, 291 were used and 231 cleared both margins. Of these 231, 174 used the newly fitted input-dependent recurrence. We trace individual outcomes by matching trial identifiers. Targeted and Full shared 108 of these successes, leaving 66 unique to targeted and 43 to Full in that pair. Targeted and Random shared 102 with 72 and 48 unique respectively. The primary endpoint scores every acquisition.
+
+\paragraph{Historical development data.}
+On the original 96 dynamic acquisitions targeted, random and Full editing gave $.06465$, $.06495$ and $.06568$, with 17, 19 and 18 two-site gains. Both selector intervals included zero. The earlier four-pair procedure again yielded 12. The six-device confirmation uses a separate grid.

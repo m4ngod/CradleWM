@@ -1,0 +1,47 @@
+\clearpage
+\section{Earlier studies of the learning loop}
+\label{sec:design}
+In the original study, we fixed the learner, benchmarks and comparison plan before three independent internal designers implemented the simulators. Each received the same measurement interface and a brief specifying one physical domain with a hidden scalar process. The learner saw only actions and sensor readings. We used a single search space and a single set of thresholds across the three families.
+
+\subsection{Three ways the past matters}
+\paragraph{Grain dispenser.}
+A lever admits grain and a wheel meters it out. Two histories can leave different amounts in the hopper even though the wheel is still. The consequence appears when a later command asks for more than remains.
+
+\paragraph{Energy harvester.}
+A drive charges a capacitor at a rate proportional to squared speed. Energy leaks between commands. A pulse draws energy up to the amount available. The five channels measure activity during the interval, including the delivered pulse.
+
+\paragraph{Magnetic actuator.}
+Two coil currents set a field. Magnetization approaches a saturating response at a rate that drops near zero field. The channels report currents, forces and pressure. Identical currents can produce different forces because the material retains part of its history.
+
+Each family has eight settings from three binary parameter choices. We repeat the entire learning process three times per setting with new training data, noise and test paths. This gives 72 acquisitions on 24 settings. Each acquisition begins with empty memory. The simulator starts from its own physical reset. All predictors know that the instrument reads zero before the first action. Appendix~\ref{app:worlds} specifies the dynamics.
+
+\subsection{One source, three independent destinations}
+After a source visit $S$, we copy the same saved rule into three separate learning problems. No destination receives data or decisions from another.
+
+\emph{New instrument $R$.} A fixed orthogonal transformation mixes the five channels. Dynamics, information and noise scale are preserved. This is the primary test of whether the learner isolated a rule from its instrument.
+
+\emph{Changed dynamics $D$.} The dispenser and harvester lead to different hydraulic systems. The actuator leads to a viscoelastic specimen. Both the update and the readout can change.
+
+\emph{Different family $X$.} The source of the next designer in cyclic order supplies the target, with new paths. This tests reuse outside the design brief.
+
+\subsection{How to isolate a contribution}
+\label{sec:intervene}
+We intervene at three points in the same run. Each intervention leaves the preceding observations fixed.
+
+\paragraph{State within a path.}
+Set $z_{t-1}=0$ before each step. First keep the readout fixed, then refit it with the state cleared. A third test exchanges the carried values between test histories at the last step. It preserves the distribution of values but breaks their association with the commands that produced them.
+
+\paragraph{Memory between instruments.}
+Keep the pre-test rule, remove the record altogether or supply the accepted update. Give all three versions the same local alternatives and observations. For a stronger control we force construction of a fresh graph even when local validation would skip it.
+
+\paragraph{Choice of experiment.}
+Hold the two fitted predictors and action pool fixed. Compare Eq.~\eqref{eq:choice} with a random pair and a pair chosen for action coverage. Every policy pays for two trajectories. We couple their noise by measurement slot. A fourth arm stores the rival unconditionally and still lets the destination decline it.
+
+\subsection{Predictions and uncertainty}
+Training commands are independent uniform draws on $[-1,1]^2$ except for the two chosen paths. We add independent Gaussian noise to all five readings. Before scoring, we commit predictions and decisions. Each visit has 512 independent evaluation paths per horizon. We average absolute error across five noiseless terminal readings and paths. Eight steps is the primary horizon. The 32-step test uses the same models without further training.
+
+For source discovery the evaluator sets $L=0.2\max(0.1,s_y)$, where $s_y$ is the RMS of all 2,560 clean terminal readings on 512 paths after subtracting each channel's mean. A predictor meets the target if its terminal MAE is at most $L$. Only the evaluator sees $L$.
+
+An individual gain must reduce terminal MAE by at least 0.05 and by at least 10\% relative to each specified control. These margins define event counts. Mean error comparisons use every setting regardless of whether a rule was stored.
+
+For inference we average the three acquisitions of each setting, then resample eight settings with replacement within each fixed family. We use the same indices for all methods in 30,000 paired bootstrap draws. The eight planned contrasts use percentile tails of $0.025/8$ each (Appendix~\ref{app:contrasts}). We report counts and subgroup means descriptively. Appendices~\ref{sec:memory} and~\ref{sec:replay} extend the search and test adoption on new data.

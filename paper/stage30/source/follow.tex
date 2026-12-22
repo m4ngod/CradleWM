@@ -1,0 +1,39 @@
+\clearpage
+\section*{A prospective replication with nonlinear memoryless controls}
+\label{app:rep27}
+
+\paragraph{Design.}
+Following the exploratory ablation, we locked the eight contrasts below. Three new isolated AI sessions received separate domain briefs for fluid transport, optics and solid mechanics. The equations were concealed until forecasts and decisions were committed. The resulting devices were coupled surge vessels, an interferometer with a thermal phase plate and an array of frictional flexures. Each supplied eight settings, four acquisitions per setting, and three modes with the same low-range response. One mode was linear throughout, another had memory, and a third had an instantaneous nonlinearity. Calibration and observation budgets matched the expansion study. We ran all assigned queries, including on the controls.
+
+\paragraph{Interventions.}
+Use history acquisition to fix the ten fitting paths. Compare six columns from each of the two dictionaries and a stepwise reset of the six chosen from the recurrent dictionary. Choose exactly six even if the last gain falls below .05. Keep the calibrated affine model fixed at the source. At the recipient, send every candidate with its original readout removed, fit on three paths and allow a veto. For the separate acquisition comparisons, apply the adaptive fit and its original source verdict. For the width comparison, always permit and select six, applying the same verdict. This separates the effect of the representation from that of transmission. The two dictionaries have identical sizes and selected widths. They impose different priors. Resetting can lower rank.
+
+\begin{table}[!ht]
+\centering\small
+\caption{All eight planned contrasts on the 96 dynamic acquisitions. MAE reductions are control minus focal. Intervals use 30,000 paired resamples of settings within each of three fixed designs, with tails $.025/8$. The first four rows compare candidates. The last four compare complete policies.}
+\label{tab:newrep27}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Endpoint & Control & Control MAE & Focal MAE & Reduction & Adjusted interval\\
+\midrule
+Source & Instantaneous & .19900 & .13408 & .06492 & $[.05483,.07450]$\\
+Recipient, all offered & Instantaneous & .20208 & .16622 & .03586 & $[.02678,.04451]$\\
+Source & Reset & .21662 & .13408 & .08254 & $[.06979,.09520]$\\
+Recipient, all offered & Reset & .19844 & .16622 & .03222 & $[.02214,.04131]$\\
+\midrule
+Recipient, screened & Independent & .17810 & .17799 & .00011 & $[-.01313,.01206]$\\
+Recipient, screened & Random pairs & .17955 & .17799 & .00156 & $[-.00770,.01092]$\\
+Recipient, screened & Full $L_2$ & .18728 & .17799 & .00929 & $[-.000034,.01960]$\\
+Recipient, screened & Fixed six & .17799 & .17799 & .00000 & $[.00000,.00000]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Where the gain arose.}
+The initial affine predictor passed both calibration checks on every path. All dynamic acquisitions triggered expansion. The history learner wrote in 73 and completed 27 loops (2, 21 and 4 by design). Recipient gains of six recurrent-bank columns over six instantaneous columns were .00345, .10091 and .00322. The optical design accounted for 93.8\% of the mean advantage. Excluding it leaves .00333. At 32 steps the candidate MAEs were .16436 and .20972. Clean suffix contrast MAE was .11502 versus .13053. On the flexures alone the history learner predicted that contrast less accurately than zero (.12781 versus .11615). An improvement in the final sensor reading need not improve every intervention.
+
+\paragraph{What causes expansion?}
+No linear control triggered expansion or a write. All 96 nonlinear controls triggered expansion. The directional audit admitted one, which also passed both improvement margins. On those controls the adaptive source candidate achieved .09895 but the screened policy achieved .43783, close to the original .43940. Testing specifically for memory discards useful instantaneous corrections. Both models failing a residual check identifies a mismatch without specifying which type of repair is needed.
+
+\paragraph{Execution record.}
+Before scoring or inspecting any new law, we fixed a list index in the scorer, made zero-column reshaping explicit, and allowed $10^{-7}$ rounding tolerance in a support assertion for the square root of a positive part. A projection error of $5.55\,10^{-17}$ can give a square root of $7.45\,10^{-9}$. Decisions and statistical thresholds were unchanged. We recomputed every acquisition.

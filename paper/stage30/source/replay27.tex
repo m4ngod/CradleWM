@@ -1,0 +1,33 @@
+\clearpage
+\section*{When the learned update chooses its own final test}
+\label{app:replayselect27}
+The planned expansion studies used common random audit pairs so that the final test could not favor the acquisition policy that produced a particular candidate. Here we ask whether the fitted successor itself can choose its test. We ran this post hoc diagnostic on both sets of known simulations without changing the original forecasts. The first sample contains the slide, ferrite and ferrofluid. The second contains the vessels, phase plate and flexures. Each has 96 dynamic acquisitions.
+
+\paragraph{Intervention.}
+Freeze the update and readout obtained by history acquisition after ten paid paths. Compare that fitted model to the frozen affine prediction. Generate four fresh pools of 32 pairs with the original common suffix and new independent noise. Select one pair per pool by each score, computing all choices before observing any outcomes. Random takes the first pair. Couple noise by slot. Use the four pairs to evaluate the pooled directional statistic and mean loss margin. Send the exact tested transition, without its readout, only on acceptance. We also compare choosing by lower loss alone and sending every proposal. No further learning occurs at the source. All strategies retain the same recipient fit and veto. Only the eight audit paths change.
+
+\begin{table}[!ht]
+\centering\small
+\caption{The same fitted candidate can guide its own experiment and travel. For each sample, the columns give writes, loops and recipient MAE. Lower loss drops both the directional test and the .02 margin.}
+\label{tab:self27}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr rrr@{}}
+\toprule
+&\multicolumn{3}{c}{First expansion sample}&\multicolumn{3}{c}{Replication sample}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Choice and decision & Writes & Loops & MAE & Writes & Loops & MAE\\
+\midrule
+Random, joint &86&69&.30241&70&27&.17525\\
+Full $L_2$, joint &75&61&.32151&66&29&.17148\\
+Normalized combination, joint &85&71&.29742&82&33&.17017\\
+History $L_2$, joint &85&72&.29353&81&33&.16933\\
+History $L_2$, lower loss &95&76&.29053&96&37&.16622\\
+All offered &96&76&.29069&96&37&.16622\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Which effect survives a fixed admission rate?}
+With the joint decision, the paired reductions from history $L_2$ over full $L_2$ were .02798 $[.01275,.04077]$ and .00215 $[-.00562,.00852]$. Against random, the reductions were .00888 $[-.00179,.02243]$ and .00592 $[.00177,.01038]$. Percentile tails $.025/4$ cover these four exploratory comparisons, resampling settings within each design. Permuting the writes within setting instead gave mean advantages of .00127 and .00008 over the fixed-rate shuffle. Marginal 95\% intervals were $[-.00119,.00396]$ and $[-.00160,.00200]$. Passing all candidates yielded lower mean recipient error than either joint history policy. The choice of experiment can change the gate without producing a better transition, since the transition is already fixed.
+
+\paragraph{Memory evidence versus useful instantaneous learning.}
+On the replication sample's nonlinear memoryless controls, none of the four joint policies wrote with the new audit pools. All four lower-loss policies wrote in 96 of 96, with 90 meeting both source and transfer margins. Their recipient error was .10519 compared with .23462 for the joint policies. These 90 gains motivated testing instantaneous corrections alongside memory. The original audit with its original noise yielded one write on those same controls.

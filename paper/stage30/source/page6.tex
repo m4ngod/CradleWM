@@ -1,0 +1,51 @@
+\clearpage
+\section{What does an experiment leave behind?}
+\label{sec:formation}
+The initial calibration, hypothesis space, five-pair budget, noise, final test paths and recipient learning algorithm were shared across policies. We separate three decisions. Which observations form a candidate? Does the source transmit it? Does the recipient use it? An action can change the first decision even if every rule is transmitted.
+
+\paragraph{Formation.}
+A learns from independent random paths and chooses by measured loss. B samples random matched pairs. C uses full $L_2$ disagreement. D uses Eq.~\eqref{eq:choice}. For C and D the first four pairs use the indicated score averaged over compatible extensions with the same discount as in Appendix~\ref{sec:doubt}. Each fifth pair tests the two fitted predictors. B, C and D use the joint verdict. E forms exactly D's update and offers it unconditionally. F is the autonomous history $L_2$ procedure in Appendix~\ref{sec:doubt}. These comparisons use the same new search space. All six spent ten additional trajectories on the ordinary hidden devices.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{\textbf{Same budget, different knowledge.} Terminal MAE on 120 acquisitions. $S$ is the source. $R$ uses three calibration paths after rotation. Offer bypasses source screening at $R$ and retains the local veto. Future averages six interventions.}
+\label{tab:formation}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Method & $S$ & $R$ & Offer & Future\\
+\midrule
+A\quad Passive &.2943&.3021&.3020&.4587\\
+B\quad Random &.3243&.3165&.3120&.4707\\
+C\quad Full $L_2$ &.3273&.3244&.3072&.4202\\
+D\quad Eq.~\eqref{eq:choice} &.2971&.3095&.3063&.4215\\
+E\quad Offer D &.2731&.3063&.3063&.4555\\
+F\quad Autonomous &.3376&.3221&.3021&.4220\\
+\midrule
+C, lower loss &.2860&.3100&.3072&.4078\\
+F, joint only &.3040&.3102&.3021&.4168\\
+F, lower loss &.2877&.3045&.3021&.4309\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\paragraph{Transmission.}
+At $R$, D improved over C by .01494 (adjusted interval $[.00701,.02353]$). It wrote 51 rules versus 24. On the same acquisitions with all candidates offered, the gap narrowed to .00094. An instrument can often decide for itself. Offering every F candidate reduced its error from .32210 to .30215.
+
+\paragraph{Selection at the same rate.}
+For acquisition $i$, let $e_i^0$ and $e_i^1$ be the recipient errors without and with an offer and $w_i$ the decision to offer. Its actual error is
+\[
+ e_i=e_i^0-w_i(e_i^0-e_i^1).
+\]
+Permuting writes within each setting preserves their count. Expected shuffled error minus actual error is the average within-setting covariance of $w_i$ with the benefit of the offer. D gained .00340 over this shuffle, with adjusted interval $[-.00275,.00926]$. For F the gain was $-.00044$. This comparison isolates selection among fixed proposals.
+
+\paragraph{Matching on full-range validation.}
+Before testing we specified a maximum absolute MAE gap of .01 on 128 independent validation paths with full-range actions. Forty D--C pairs across 22 settings matched. Their mean validation gap was .00002. Their mean source test gap was .00038. All forty chose local predictors at both recipients, giving identical $R$ errors. Across all acquisitions the stronger passive comparator A also achieved lower mean $R$ error than D, with the adjusted interval for A minus D spanning zero.
+
+\paragraph{Where the policy matters.}
+Future averages the rotated instrument, nonlinear sensors, complementary physical settings, lagged actuation, extreme action combinations and 32-step predictions. D reduced composite MAE by .04923 against B and .03401 against E. Both adjusted intervals excluded zero. C and D were close, with a difference of $-.00131$ for C minus D.
+
+The composite combines distinct consequences. Offering D's candidate unconditionally helped on new sensors. Applying it at the source raised error on extreme plateaus from .9167 to 1.0813. A veto can protect against extrapolation even when the same rule proves useful after fitting a new readout.
+
+\paragraph{A cleaner experiment.}
+The matching analysis conditions on a learned outcome. In the next study we instead constrain all predictors to agree exactly on the observed action region. We also freeze the initial readout, removing the main alternative explanation for the source gain.

@@ -1,20 +1,42 @@
 # CradleWM
 
 **Beyond JEPA. CradleWM and a New Generation of World Models**  
-Yuhang Yang · Independent Researcher · 21 December 2026
+Yuhang Yang · Independent Researcher · 22 December 2026
 
-**[Short version · 13 pages](paper/short/CradleWM-Short.pdf)** &nbsp; · &nbsp; **[Long version · 71 pages](paper/long/CradleWM-Long.pdf)**
+**[Read the Stage 30 preprint](CradleWM-1.0-Preprint.pdf)** · [LaTeX](paper/stage30/source/article.tex) · [Download source](paper/stage30/CradleWM-Stage30-LaTeX.zip) · [Experiment code](research/stage30/) · [Table S1](research/stage30/Table-S1.pdf) · [Download the supplement](paper/stage30/review/CradleWM-Stage30-Anonymous-Supplement.zip)
 
-| Edition | What to read | Editable files |
-| --- | --- | --- |
-| [Short · 13 pages](paper/short/CradleWM-Short.pdf) | The eight-page main text follows a proposed rule from a failed prediction to a new instrument. Pages 6–7 test state recovery and selection at a fixed adoption rate. | [LaTeX](paper/short/source/article.tex) · [Download LaTeX ZIP](paper/short/CradleWM-Short-LaTeX.zip) |
-| [Long · 71 pages](paper/long/CradleWM-Long.pdf) | Study 24 on pp. 64–68 reconstructs a hidden magnetic state. Study 25 on pp. 69–71 tests bounded states, transfer and the choice of experiments. | [LaTeX](paper/long/source/article.tex) · [Download LaTeX ZIP](paper/long/CradleWM-Long-LaTeX.zip) |
+CradleWM is a biologically inspired world model that learns through **active falsification**. A child can drop an object to test an expectation about gravity and learn from the way it bounces. CradleWM uses a prediction to choose an experiment, then uses the result to revise the equation that carries the past into the future.
 
-[Research guide](research/studies.md) · [Reproduce Stage 25](research/stage25/README.md) · [Original benchmark](research/stage24/README.md) · [Earlier experiments](docs/earlier.md) · [Changelog](CHANGELOG.md)
+## What does a model learn from its own experiment?
 
-## How does a world model decide what to test?
+Try the same command twice, once from rest and once after four other commands. In a simulated duct, a pressure sensor read −0.672 and −0.068. A model that sees only the current command must give the same answer both times. CradleWM seeks out such differences and uses them to learn how much of the previous state to retain. A second instrument receives the learned computation and fits its own sensor readout.
 
-A child who sees an object pass through a solid wall may bang it against a surface. An object that seems to float invites a different experiment. CradleWM takes a cue from that selectivity. A failed prediction prompts the model to construct a rival explanation and choose an action that can distinguish the two. The state update that survives the test can travel to another instrument.
+In Stage 30 we varied which two challenge pairs the learner chose and whether it could revise its rules. The six conditions share 22 initial paths, four validation paths and three new paths at the receiving instrument. Each has 30 source paths in total. We changed the sensor basis while keeping the underlying process fixed.
+
+| How the challenge was chosen | Frozen rules | Editable rules | Drop in recipient MAE |
+| --- | ---: | ---: | ---: |
+| Random pair | 0.22496 | 0.21818 | 0.00678 |
+| Maximum ensemble disagreement | 0.22496 | 0.21746 | 0.00750 |
+| **Active falsification** | 0.22496 | **0.20988** | **0.01508** |
+
+Across 432 dynamic trials on six simulated devices, all three selectors produced identical recipient predictions with frozen rules. With revision enabled, active falsification reduced recipient error by **3.81%** relative to random exploration and **3.49%** relative to ensemble disagreement. The recipient could decline any offer. The averages include all such decisions.
+
+[Learning rule](research/stage30/revision.py) · [Prespecified comparisons](research/stage30/expected/main/primary.csv) · [Results by device](research/stage30/expected/main/per_design.csv) · [Rule histories](research/stage30/expected/main/lineage.csv) · [All 18 conditions](research/stage30/Table-S1.pdf)
+
+### Reproduce Stage 30
+
+From a fresh checkout, use Python and NumPy on CPU. The first command checks the public release. The second regenerates both study grids and compares the results with the published tables.
+
+~~~sh
+python -B research/verify_stage30.py
+python -B research/stage30/reproduce.py 6
+~~~
+
+The [reproduction guide](research/stage30/README.md) explains the output and the choice of worker count. The study writes its data to a local, ignored `runs/` directory and preserves existing runs. [Paper editions](paper/README.md) · [Research guide](research/studies.md) · [Changelog](CHANGELOG.md)
+
+## Earlier papers and experiments
+
+The Stage 25 [short paper](paper/short/CradleWM-Short.pdf) and [long paper](paper/long/CradleWM-Long.pdf) remain available with their [short](paper/short/CradleWM-Short-LaTeX.zip) and [long](paper/long/CradleWM-Long-LaTeX.zip) LaTeX bundles.
 
 Consider a simulated magnetic actuator. Two histories end with the same three commands. The initial model predicts equal final readings. The model's new rule predicts a gap of 1.828. The instrument reports 1.702. The [runnable example](research/stage24/replay24.py) shows how a single number carried through the history changes that prediction.
 
@@ -32,7 +54,7 @@ In the four resource families, representative probes beat random probes at a fix
 
 ## Original three-family benchmark
 
-The Stage 24 study covers 24 simulated settings across three device families. Each setting has three independent acquisitions. The short edition also reports a follow-up replay of the choice of experiment, with the fitted models held fixed.
+The Stage 24 study covers 24 simulated settings across three device families. Each setting has three independent acquisitions. The Stage 25 short edition also reports a follow-up replay of the choice of experiment, with the fitted models held fixed.
 
 | Test | Result | Evidence |
 | --- | --- | --- |
@@ -53,7 +75,7 @@ python -B research/stage24/aggregates24.py
 python -B research/verify_studies.py --replay
 ~~~
 
-The first two commands verify the 87 Stage 25 comparisons and regenerate one acquisition. The last command verifies the public files and study checks, rebuilds 72 Stage 24 fits and recomputes 9,216 conditional choices. This update includes code, study designs and aggregate results. Individual scores and fitted records stay out of the release. The [research guide](research/studies.md) links each study to its own simulator, comparison and results. The [original preprint URL](CradleWM-1.0-Preprint.pdf) serves the short edition. The original 1.0.0 package and its API remain available below.
+The first two commands verify the 87 Stage 25 comparisons and regenerate one acquisition. The last command verifies the public files and study checks, rebuilds 72 Stage 24 fits and recomputes 9,216 conditional choices. This update includes code, study designs and aggregate results. Individual scores and fitted records stay out of the release. The [research guide](research/studies.md) links each study to its own simulator, comparison and results. The [original preprint URL](CradleWM-1.0-Preprint.pdf) serves the current Stage 30 preprint. The original 1.0.0 package and its API remain available below.
 
 ## Earlier studies through Stage 13
 
@@ -133,7 +155,7 @@ The optional command `python -m stream.run` regenerates the historical streaming
   author = {Yang, Yuhang},
   title = {Beyond {JEPA}. {CradleWM} and a New Generation of World Models},
   year = {2026},
-  note = {Short research preprint, 21 December 2026},
+  note = {Research preprint through Stage 30, 22 December 2026},
   url = {https://github.com/m4ngod/CradleWM/blob/main/CradleWM-1.0-Preprint.pdf}
 }
 ```
@@ -154,6 +176,7 @@ The stream regression study includes a simulated brake and an aggregate referenc
 
 ## Earlier preprints
 
+* [Stage 25 short edition](paper/short/CradleWM-Short.pdf) and [long edition](paper/long/CradleWM-Long.pdf), 21 December 2026
 * [Beyond JEPA through Stage 13, 20 December 2026](https://github.com/m4ngod/CradleWM/blob/4c18f31b5968c0f7f31e56a93c7a123e77e8c789/CradleWM-1.0-Preprint.pdf)
 * [Beyond JEPA, expanded edition, 19 December 2026](https://github.com/m4ngod/CradleWM/blob/8d118d82093ce154ff64cdca604f5aa0f41926c7/CradleWM-1.0-Preprint.pdf)
 * [Beyond JEPA, shorter edition, 19 December 2026](https://github.com/m4ngod/CradleWM/blob/c5aa7c07cd41b439395dcc2f608761270affbf21/CradleWM-1.0-Preprint.pdf)

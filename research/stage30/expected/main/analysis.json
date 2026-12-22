@@ -1,0 +1,31 @@
+{
+  "batch": "main",
+  "designs": 6,
+  "settings_per_design": 12,
+  "repeats": 6,
+  "arms": 18,
+  "input_rows": 23328,
+  "modes": {
+    "dynamic": 1,
+    "instant": 2,
+    "affine": 0,
+    "overall": null
+  },
+  "seed": 300129,
+  "draws": 50000,
+  "rng": "PCG64",
+  "tie_tolerance": 1e-12,
+  "bootstrap": "Resample j within fixed f. Keep all r, modes and arms together.",
+  "weights": "Equal designs, equal settings within design, equal repeats and modes.",
+  "primary": "Dynamic R. Five Bonferroni percentile intervals, tails 0.005 each.",
+  "secondary": "Unadjusted 95% percentile intervals, tails 0.025 each.",
+  "effects": "R, forced and S are errors. Effects are control minus arm.",
+  "truth_by_mode": [
+    0,
+    2,
+    1
+  ],
+  "R_gain": "(active_freeze - active_edit) - (control_freeze - control_edit) in R.",
+  "counts": "Paired repeats and setting means. Overall averages modes first.",
+  "summaries": "Means over paired observations. Development is descriptive only. Fixed offers have diagnosis -1 and blank diagnosis_accuracy. selected_accuracy for these arms is the class match of a fixed offer."
+}
